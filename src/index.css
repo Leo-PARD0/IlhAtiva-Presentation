@@ -59,8 +59,8 @@
     --text-primary-rgb: 12 33 39;
     --text-secondary: #256374;
     --text-secondary-rgb: 37 99 116;
-    --text-tertiary: #40A6BF;
-    --text-tertiary-rgb: 64 166 191;
+    --text-tertiary: #475569;
+    --text-tertiary-rgb: 71 85 105;
     --text-inverse: #EDF5F7;
     --text-inverse-rgb: 237 245 247;
 
@@ -105,7 +105,7 @@
     --popover: 0 0% 99.6%;
     --popover-foreground: 193.3 52.9% 10%;
     --primary: 32 100% 50%;
-    --primary-foreground: 192 38.5% 94.9%;
+    --primary-foreground: 193.3 52.9% 10%;
     --secondary: 173 80.4% 50%;
     --secondary-foreground: 193.3 52.9% 10%;
     --muted: 36 60% 95.1%;

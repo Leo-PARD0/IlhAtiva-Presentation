@@ -93,6 +93,7 @@ export default {
   			mono: ['var(--font-mono)']
   		},
 		boxShadow: {
+			xs: '0 1px 2px 0 rgb(15 23 42 / 0.05)',
 			card: 'var(--shadow-card)',
 			button: 'var(--shadow-button)',
 			menu: 'var(--shadow-menu)'

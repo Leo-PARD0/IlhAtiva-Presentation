@@ -24,8 +24,8 @@ export default function PoloSwitch({ active }) {
             }
           >
             <span
-              className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em]"
-              style={{ color: isActive ? polo.color : "var(--text-secondary)" }}
+              className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.1em]"
+              style={{ color: polo.id === "vitoria" ? "#C2410C" : "#0F766E" }}
             >
               <span
                 className="h-2 w-2 rounded-full"
@@ -33,7 +33,7 @@ export default function PoloSwitch({ active }) {
               />
               {polo.name}
             </span>
-            <span className="mt-1 block text-[11px] leading-tight text-text-secondary">
+            <span className="mt-1 block text-sm font-medium leading-snug text-slate-800">
               {polo.role}
             </span>
           </button>

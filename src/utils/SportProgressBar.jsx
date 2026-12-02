@@ -55,11 +55,14 @@ export default function SportProgressBar({ epic = 1, color = "#FF8800", classNam
             <span
               key={item.id}
               className={cn(
-                "text-[10px] uppercase tracking-[0.2em] transition-colors",
-                isActive ? "font-semibold text-[#0C2127]" : "text-[#0C2127]/25",
+                "inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.1em] text-slate-600 transition-colors [text-shadow:0_1px_2px_rgba(255,255,255,1)]",
               )}
-              style={isActive ? { color } : undefined}
+              style={isActive ? { color: "#0F172A" } : undefined}
             >
+              <span
+                className="h-1.5 w-1.5 rounded-full"
+                style={{ background: isActive ? "#EA580C" : index % 2 === 0 ? "#C2410C" : "#0F766E" }}
+              />
               {item.label} · {item.title}
             </span>
           );

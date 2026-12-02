@@ -20,7 +20,7 @@ export default function BreathOverlay() {
             Ativa
           </span>
         </p>
-        <p className="mt-8 text-[11px] uppercase tracking-[0.55em] text-[#F5F5F0]/70">
+        <p className="mt-8 text-sm font-bold uppercase tracking-[0.3em] text-white">
           Modo respiro
         </p>
       </motion.div>

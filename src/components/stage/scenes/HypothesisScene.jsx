@@ -27,8 +27,7 @@ export default function HypothesisScene() {
       >
         <motion.div
           variants={cardVariants}
-          className="inline-flex w-fit items-center gap-2 rounded-full px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.3em]"
-          style={{ background: `${coral}1F`, color: coral }}
+          className="inline-flex w-fit items-center gap-2 rounded-full border border-slate-200/80 bg-white/90 px-4 py-1.5 text-sm font-bold uppercase tracking-[0.12em] text-slate-900 shadow-xs backdrop-blur-sm"
         >
           <span className="h-1.5 w-1.5 rounded-full" style={{ background: coral }} />
           Polo Vitória · vivência real
@@ -36,19 +35,22 @@ export default function HypothesisScene() {
 
         <motion.blockquote
           variants={cardVariants}
-          className="mt-8 max-w-[880px] font-display text-[3.4rem] font-semibold leading-[1.08] tracking-[-0.02em]"
+          className="mt-8 max-w-[880px] font-display text-[3.4rem] font-semibold leading-[1.08] tracking-[-0.02em] drop-shadow-[0_1px_8px_rgba(255,255,255,0.95)]"
         >
           “Chego com a bola debaixo do braço e a quadra tá tomada. Ou tá sem rede,
           sem luz, sem ninguém pra dividir o jogo.”
         </motion.blockquote>
 
-        <motion.p variants={cardVariants} className="mt-8 text-lg text-[#0C2127]/60">
+        <motion.p
+          variants={cardVariants}
+          className="mt-8 text-lg font-medium text-slate-800 [text-shadow:0_1px_2px_rgba(255,255,255,1)]"
+        >
           Camila, 29 · vôlei de areia · Praia Grande
         </motion.p>
 
         <motion.p
           variants={cardVariants}
-          className="mt-2 max-w-lg text-sm leading-relaxed text-[#0C2127]/35"
+          className="mt-2 max-w-lg text-sm font-medium leading-relaxed text-slate-800 [text-shadow:0_1px_2px_rgba(255,255,255,1)]"
         >
           A dor não é a falta de espaço. É chegar sem saber o que vai encontrar.
         </motion.p>

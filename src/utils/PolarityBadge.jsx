@@ -10,7 +10,7 @@ export default function PolarityBadge({ active = "vitoria", size = "md", classNa
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-1 rounded-full border border-border-subtle bg-surface-base p-1 shadow-card",
+        "inline-flex items-center gap-1 rounded-full border border-slate-200/90 bg-white/85 p-1 shadow-[0_8px_24px_-6px_rgba(15,23,42,0.08)] backdrop-blur-md",
         className,
       )}
     >
@@ -50,9 +50,9 @@ export default function PolarityBadge({ active = "vitoria", size = "md", classNa
               className={cn(
                 "relative font-display font-semibold tracking-tight",
                 isActive ? "text-petrol" : "text-text-secondary",
-                isLarge ? "text-base" : "text-xs",
+                "text-base",
               )}
-              style={{ color: isActive ? polo.foreground : undefined }}
+              style={{ color: isActive ? "#0C2127" : undefined }}
             >
               {polo.name}
             </span>

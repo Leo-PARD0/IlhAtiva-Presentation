@@ -24,15 +24,18 @@ export default function SceneGrid({ epic, activeScene, polo }) {
           >
             <div className="flex items-center justify-between">
               <span
-                className="font-mono text-[10px] uppercase tracking-[0.2em]"
-                style={{ color: isActive ? polo.color : "rgba(12, 33, 39,0.3)" }}
+                className="font-mono text-sm font-bold uppercase tracking-[0.08em]"
+                style={{
+                  color: isActive
+                    ? polo.id === "vitoria" ? "#C2410C" : "#0F766E"
+                    : "#475569",
+                }}
               >
                 MVP {scene.code}
               </span>
               {isActive ? (
                 <span
-                  className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.2em]"
-                  style={{ color: polo.color }}
+                  className="flex items-center gap-1.5 text-sm font-bold uppercase tracking-[0.08em] text-slate-900"
                 >
                   <span
                     className="h-1.5 w-1.5 animate-pulse rounded-full"
@@ -45,7 +48,7 @@ export default function SceneGrid({ epic, activeScene, polo }) {
             <p className="mt-1.5 font-display text-base font-semibold leading-tight">
               {scene.title}
             </p>
-            <p className="mt-1 text-[11px] leading-tight text-text-tertiary">{scene.hint}</p>
+            <p className="mt-1 text-sm leading-snug text-slate-800">{scene.hint}</p>
           </button>
         );
       })}

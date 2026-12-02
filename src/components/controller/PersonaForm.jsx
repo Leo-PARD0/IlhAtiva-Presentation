@@ -54,12 +54,12 @@ export default function PersonaForm() {
             >
               <div className="flex items-center justify-between">
                 <span
-                  className="text-[10px] font-bold uppercase tracking-[0.24em]"
-                  style={{ color }}
+                  className="text-sm font-bold uppercase tracking-[0.12em]"
+                  style={{ color: polo.id === "vitoria" ? "#C2410C" : "#0F766E" }}
                 >
                   Perfil 0{index + 1}
                 </span>
-                <span className="text-[9px] uppercase tracking-[0.2em] text-[#0C2127]/25">
+                <span className="text-sm font-bold uppercase tracking-[0.1em] text-slate-800">
                   {sent ? "no telão" : "vazio"}
                 </span>
               </div>
@@ -67,23 +67,25 @@ export default function PersonaForm() {
               <div className="mt-2.5 space-y-2">
                 {PERSONA_FIELDS.map((field) => (
                   <label key={field.key} className="block">
-                    <span className="text-[9px] uppercase tracking-[0.22em] text-[#0C2127]/35">
+                    <span className="text-sm font-semibold uppercase tracking-[0.08em] text-slate-800">
                       {field.label}
                     </span>
                     <input
                       value={draft[field.key]}
                       onChange={(event) => update(index, field.key, event.target.value)}
                       placeholder={PLACEHOLDERS[field.key]}
-                      className="mt-1 w-full rounded-control border border-border-default bg-surface-base px-3 py-2.5 text-base text-petrol placeholder:text-text-tertiary/70 focus:border-brand-secondary focus:outline-none"
+                      className="mt-1 w-full rounded-control border border-border-default bg-surface-base px-3 py-2.5 text-base text-petrol placeholder:text-slate-600 focus:border-brand-secondary focus:outline-none"
                     />
                   </label>
                 ))}
               </div>
 
               <label className="mt-2 block">
-                <span className="flex items-center justify-between text-[9px] uppercase tracking-[0.22em] text-[#0C2127]/35">
+                <span                 className="flex items-center justify-between text-sm font-semibold uppercase tracking-[0.08em] text-slate-800">
                   Barra de frustração
-                  <span style={{ color }}>{draft.frustration}%</span>
+                  <span style={{ color: polo.id === "vitoria" ? "#C2410C" : "#0F766E" }}>
+                    {draft.frustration}%
+                  </span>
                 </span>
                 <input
                   type="range"
@@ -99,7 +101,7 @@ export default function PersonaForm() {
               <button
                 onClick={() => actions.updatePersona(index, draft)}
                 className="mt-2.5 min-h-11 w-full rounded-control text-sm font-bold shadow-button"
-                style={{ background: color, color: polo.foreground }}
+                style={{ background: color, color: "#0F172A" }}
               >
                 Enviar ao telão
               </button>
@@ -110,7 +112,7 @@ export default function PersonaForm() {
 
       <button
         onClick={actions.clearPersonas}
-        className="min-h-10 w-full rounded-control border border-border-subtle bg-surface-base text-[10px] uppercase tracking-[0.2em] text-text-secondary"
+        className="min-h-11 w-full rounded-control border border-border-subtle bg-surface-base text-sm font-bold uppercase tracking-[0.1em] text-slate-900"
       >
         Limpar personas do telão
       </button>

@@ -53,16 +53,16 @@ function Btn({ active, color, onClick, children }) {
     <button
       onClick={onClick}
       className={cn(
-        "flex min-h-8 items-center gap-1 rounded-control border px-2.5 text-[11px] font-semibold transition",
+        "flex min-h-11 items-center gap-1 rounded-control border px-3 text-sm font-bold transition",
         active
           ? "border-transparent text-petrol"
-          : "border-border-subtle bg-surface-base text-text-secondary hover:border-border-default hover:text-petrol",
+          : "border-slate-200/80 bg-white/90 text-slate-700 shadow-xs backdrop-blur-sm hover:border-slate-300 hover:text-petrol",
       )}
       style={
         active
           ? {
               background: color ?? "#FEFEFE",
-              color: color === POLOS.vitoria.color ? POLOS.vitoria.foreground : "#0C2127",
+              color: "#0C2127",
             }
           : undefined
       }
@@ -75,7 +75,7 @@ function Btn({ active, color, onClick, children }) {
 function Row({ label, children }) {
   return (
     <div className="mt-2.5 flex items-start gap-2">
-      <span className="mt-2 w-11 shrink-0 text-[9px] font-bold uppercase tracking-[0.18em] text-[#0C2127]/30">
+      <span className="mt-2 w-16 shrink-0 text-sm font-bold uppercase tracking-[0.08em] text-slate-800">
         {label}
       </span>
       <div className="flex flex-wrap gap-1.5">{children}</div>
@@ -107,28 +107,28 @@ export default function StageDebugBar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
             transition={spring}
-            className="w-[452px] rounded-card border border-border-subtle bg-surface-base p-3 text-petrol shadow-card"
+            className="w-[452px] rounded-card border border-slate-200/90 bg-white/85 p-3 text-petrol shadow-[0_8px_24px_-6px_rgba(15,23,42,0.08)] backdrop-blur-md"
           >
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-[#0C2127]/45">
+                <p className="text-sm font-bold uppercase tracking-[0.12em] text-slate-900">
                   Barra de teste
                 </p>
-                <p className="mt-0.5 text-[11px] text-[#0C2127]/35">
+                <p className="mt-0.5 text-sm font-semibold text-slate-800">
                   MVP {scene.code} · {scene.title}
                 </p>
               </div>
               <div className="flex items-center gap-1.5">
                 <button
                   onClick={actions.reset}
-                  className="rounded-lg border border-[#0C2127]/15 px-2 py-1.5 text-[9px] font-bold uppercase tracking-[0.16em] text-[#0C2127]/40 hover:text-[#0C2127]"
+                  className="rounded-lg border border-slate-200/80 bg-white/90 px-2 py-1.5 text-sm font-bold uppercase tracking-[0.08em] text-slate-900 shadow-xs backdrop-blur-sm hover:border-slate-300"
                 >
                   reiniciar
                 </button>
                 <button
                   onClick={() => setOpen(false)}
                   aria-label="Fechar barra de teste"
-                  className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#0C2127]/15 text-[#0C2127]/50 hover:text-[#0C2127]"
+                  className="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200/80 bg-white/90 text-slate-700 shadow-xs backdrop-blur-sm hover:border-slate-300"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -218,7 +218,7 @@ export default function StageDebugBar() {
 
       <button
         onClick={() => setOpen((current) => !current)}
-        className="flex items-center gap-2 rounded-control border border-border-subtle bg-victoria px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-text-inverse shadow-button transition hover:translate-y-0.5"
+        className="flex min-h-11 items-center gap-2 rounded-control border border-slate-200/90 bg-white/90 px-3.5 py-2 text-sm font-bold uppercase tracking-[0.1em] text-slate-900 shadow-xs backdrop-blur-sm transition hover:translate-y-0.5"
       >
         <Bug className="h-3.5 w-3.5" style={{ color: polo.color }} />
         {open ? "fechar teste" : "testar telão"}

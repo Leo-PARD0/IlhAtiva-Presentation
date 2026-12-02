@@ -11,7 +11,7 @@ const NAV = [
 export default function PrototypeShell({ subtitle, title, activeTab = "spaces", children }) {
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-surface-light font-body text-petrol">
-      <div className="flex shrink-0 items-center justify-between px-5 pb-1 pt-3 text-[10px] font-semibold text-[#0C2127]/55">
+      <div className="flex shrink-0 items-center justify-between px-5 pb-1 pt-3 text-sm font-semibold text-slate-800">
         <span>9:41</span>
         <span className="flex items-center gap-1">
           <Signal className="h-3 w-3" />
@@ -21,10 +21,10 @@ export default function PrototypeShell({ subtitle, title, activeTab = "spaces", 
       </div>
 
       <header className="shrink-0 px-5 pt-1.5">
-        <p className="text-[9px] font-semibold uppercase tracking-[0.24em] text-[#0C2127]/35">
+        <p className="text-sm font-bold uppercase tracking-[0.1em] text-slate-800">
           {subtitle}
         </p>
-        <h1 className="mt-1 font-display text-[22px] font-extrabold leading-tight tracking-tight">
+        <h1 className="mt-1 font-display text-2xl font-extrabold leading-tight tracking-tight">
           {title}
         </h1>
       </header>
@@ -39,10 +39,10 @@ export default function PrototypeShell({ subtitle, title, activeTab = "spaces", 
               <span
                 key={item.id}
                 className={cn("flex flex-col items-center gap-1")}
-                style={{ color: isActive ? "#19E6CE" : "rgba(237,245,247,0.7)" }}
+                style={{ color: isActive ? "#19E6CE" : "#CBD5E1" }}
               >
                 <item.icon className="h-4 w-4" />
-                <span className="text-[9px] font-semibold">{item.label}</span>
+                <span className="text-sm font-semibold">{item.label}</span>
               </span>
             );
           })}

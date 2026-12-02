@@ -55,7 +55,7 @@ export default function VoiceBridgeScene({ story = 0, reveal = 0 }) {
           <AnimatePresence initial={false} mode="popLayout">
             {reveal >= 1 ? (
               <Card key="question" accent={coral} animationsEnabled={animationsEnabled}>
-                <p className="text-[10px] uppercase tracking-[0.3em]" style={{ color: coral }}>
+                <p className="text-sm font-bold uppercase tracking-[0.12em] text-orange-800">
                   Pergunta da pesquisa · Vitória
                 </p>
                 <p className="mt-3 font-display text-[1.6rem] font-semibold leading-snug">
@@ -66,13 +66,13 @@ export default function VoiceBridgeScene({ story = 0, reveal = 0 }) {
 
             {reveal >= 2 ? (
               <Card key="response" accent={coral} animationsEnabled={animationsEnabled}>
-                <p className="text-[10px] uppercase tracking-[0.3em]" style={{ color: coral }}>
+                <p className="text-sm font-bold uppercase tracking-[0.12em] text-orange-800">
                   Resposta da pesquisa · Vitória
                 </p>
                 <p className="mt-3 font-display text-[1.6rem] font-semibold leading-snug">
                   “{current.response}”
                 </p>
-                <p className="mt-3 text-[10px] uppercase tracking-[0.24em] text-[#0C2127]/35">
+                <p className="mt-3 text-sm font-bold uppercase tracking-[0.12em] text-slate-800">
                   {current.person}
                 </p>
               </Card>
@@ -80,10 +80,10 @@ export default function VoiceBridgeScene({ story = 0, reveal = 0 }) {
 
             {reveal >= 3 ? (
               <Card key="story" accent={cyan} animationsEnabled={animationsEnabled}>
-                <p className="text-[10px] uppercase tracking-[0.3em]" style={{ color: cyan }}>
+                <p className="text-sm font-bold uppercase tracking-[0.12em] text-teal-700">
                   História de usuário · Leo
                 </p>
-                <p className="mt-2.5 text-lg leading-snug text-[#0C2127]/80">
+                <p className="mt-2.5 text-lg leading-snug text-slate-700">
                   {current.story}
                 </p>
               </Card>
@@ -91,10 +91,10 @@ export default function VoiceBridgeScene({ story = 0, reveal = 0 }) {
 
             {reveal >= 4 ? (
               <Card key="feature" accent={cyan} animationsEnabled={animationsEnabled}>
-                <p className="text-[10px] uppercase tracking-[0.3em]" style={{ color: cyan }}>
+                <p className="text-sm font-bold uppercase tracking-[0.12em] text-teal-700">
                   Funcionalidade · Leo
                 </p>
-                <p className="mt-2.5 font-display text-xl font-semibold" style={{ color: cyan }}>
+                <p className="mt-2.5 font-display text-xl font-semibold text-teal-700">
                   {current.feature}
                 </p>
               </Card>

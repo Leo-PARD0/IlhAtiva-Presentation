@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useStageAnimationsEnabled } from "@/components/stage/StageAnimationContext";
+import { cn } from "@/lib/utils";
 
 const ISLAND_PATH =
   "M292 34 C340 44 372 82 366 126 C360 168 322 190 316 226 C310 262 336 292 330 330 C324 368 288 392 282 428 C276 464 300 494 274 530 C248 566 196 582 158 560 C120 538 112 492 128 452 C144 412 178 388 176 348 C174 308 138 284 146 240 C154 196 196 176 200 134 C204 92 244 24 292 34 Z";
@@ -17,7 +18,7 @@ export default function IlhaMap({ color = "#FF8800", className }) {
   return (
     <svg
       viewBox="0 0 520 640"
-      className={className}
+      className={cn("drop-shadow-xl ring-4 ring-white/80", className)}
       fill="none"
       role="img"
       aria-label="Mapa estilizado de Ilhabela com os espaços esportivos mapeados"
@@ -79,7 +80,7 @@ export default function IlhaMap({ color = "#FF8800", className }) {
             x={pin.x + 14}
             y={pin.y + 5}
             fill="#F5F5F0"
-            fontSize="13"
+            fontSize="16"
             fontFamily="Inter, sans-serif"
           >
             {pin.label}

@@ -10,7 +10,9 @@ function Field({ label, value, big }) {
 
   return (
     <div>
-      <p className="text-[10px] uppercase tracking-[0.3em] text-[#0C2127]/25">{label}</p>
+      <p className="text-sm font-bold uppercase tracking-[0.12em] text-slate-800">
+        {label}
+      </p>
       <AnimatePresence mode="wait">
         <motion.p
           key={value || `empty-${label}`}
@@ -26,7 +28,7 @@ function Field({ label, value, big }) {
             "mt-1.5 font-display leading-tight",
             big ? "text-[2.9rem] font-extrabold tracking-[-0.02em]" : "text-xl font-semibold",
           )}
-          style={{ color: value ? "#0C2127" : "rgba(12, 33, 39,0.35)" }}
+          style={{ color: value ? "#0F172A" : "#475569" }}
         >
           {value || "—"}
         </motion.p>
@@ -43,17 +45,16 @@ function PersonaCard({ persona, index, color }) {
 
   return (
     <KineticCard
-      accent={empty ? undefined : color}
+      accent={color}
       className={cn("relative flex h-full flex-col p-7", empty && "border-dashed")}
     >
       <div className="flex items-center justify-between">
         <span
-          className="rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.28em]"
-          style={{ background: `${color}1F`, color }}
+          className="rounded-full border border-slate-200/80 bg-white/90 px-3 py-1 text-sm font-bold uppercase tracking-[0.12em] text-slate-900 shadow-xs backdrop-blur-sm"
         >
           Perfil 0{index + 1}
         </span>
-        <span className="text-[10px] uppercase tracking-[0.28em] text-[#0C2127]/25">
+        <span className="text-sm font-bold uppercase tracking-[0.12em] text-slate-800">
           {empty ? "ficha em branco" : "ao vivo"}
         </span>
       </div>
@@ -67,12 +68,14 @@ function PersonaCard({ persona, index, color }) {
 
         <div>
           <div className="flex items-baseline justify-between">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-[#0C2127]/25">
+            <p className="text-sm font-bold uppercase tracking-[0.12em] text-slate-800">
               Barra de frustração
             </p>
             <span
               className="font-display text-sm font-bold"
-              style={{ color: level ? color : "rgba(12, 33, 39,0.35)" }}
+              style={{
+                color: level ? (color === POLOS.vitoria.color ? "#C2410C" : "#0F766E") : "#475569",
+              }}
             >
               {level}%
             </span>
@@ -114,14 +117,15 @@ export default function PersonaScoreboardScene({ personas = [] }) {
     <div className="flex h-full flex-col px-20 pb-2">
       <div className="flex shrink-0 items-end justify-between">
         <div>
-          <p className="text-[10px] uppercase tracking-[0.34em] text-[#0C2127]/30">
+          <p className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.12em] text-slate-800 [text-shadow:0_1px_2px_rgba(255,255,255,1)]">
+            <span className="h-1.5 w-1.5 rounded-full" style={{ background: POLOS.vitoria.color }} />
             Dinâmica com a plateia · ao vivo
           </p>
-          <h2 className="mt-3 font-display text-[3.4rem] font-extrabold leading-none tracking-[-0.03em]">
+          <h2 className="mt-3 font-display text-[3.4rem] font-extrabold leading-none tracking-[-0.03em] drop-shadow-[0_1px_8px_rgba(255,255,255,0.95)]">
             Quem entra em quadra
           </h2>
         </div>
-        <p className="max-w-xs text-right text-sm leading-relaxed text-[#0C2127]/35">
+        <p className="max-w-xs text-right text-sm leading-relaxed text-slate-700 [text-shadow:0_1px_10px_rgba(255,255,255,0.95)]">
           Duas fichas de atleta em branco. A plateia dita, o telão preenche.
         </p>
       </div>

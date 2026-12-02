@@ -19,29 +19,35 @@ export default function PrototypeScene({ story = 0, polo }) {
       >
         <motion.p
           variants={cardVariants}
-          className="text-[10px] uppercase tracking-[0.32em] text-[#0C2127]/30"
+          className="inline-flex items-center gap-2 rounded bg-[#F5F4F0]/90 px-2 py-0.5 text-sm font-bold uppercase tracking-[0.12em] text-slate-900 backdrop-blur-sm [text-shadow:0_1px_2px_rgba(255,255,255,1)]"
         >
+          <span className="h-1.5 w-1.5 rounded-full" style={{ background: accent }} />
           Ato 4 · MVP 4.3
         </motion.p>
-        <motion.h2
-          variants={cardVariants}
-          className="mt-3 font-display text-[3rem] font-extrabold leading-[0.95] tracking-[-0.03em]"
-        >
-          Protótipo em palco
-        </motion.h2>
-        <motion.p
-          variants={cardVariants}
-          className="mt-4 text-sm leading-relaxed text-[#0C2127]/40"
-        >
-          Navegação livre. O telão acompanha a tela do protótipo enquanto a conversa
-          acontece.
-        </motion.p>
+        <div className="relative isolate mt-3">
+          <div
+            aria-hidden="true"
+            className="absolute -inset-x-10 -inset-y-8 z-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.92)_0%,rgba(255,255,255,0.65)_55%,transparent_80%)] blur-md"
+          />
+          <motion.h2
+            variants={cardVariants}
+            className="relative z-10 font-display text-[3rem] font-extrabold leading-[0.95] tracking-[-0.03em] drop-shadow-[0_1px_8px_rgba(255,255,255,0.95)]"
+          >
+            Protótipo em palco
+          </motion.h2>
+          <motion.p
+            variants={cardVariants}
+            className="relative z-10 mt-4 text-sm leading-relaxed text-slate-700 [text-shadow:0_1px_10px_rgba(255,255,255,0.95)]"
+          >
+            Navegação livre. O telão acompanha a tela do protótipo enquanto a conversa
+            acontece.
+          </motion.p>
+        </div>
         <motion.div
           variants={cardVariants}
-          className="mt-5 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[10px] uppercase tracking-[0.24em]"
-          style={{ background: `${accent}14`, color: accent }}
+          className="mt-5 inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/90 px-3 py-1.5 text-sm font-bold uppercase tracking-[0.12em] text-slate-900 shadow-xs backdrop-blur-sm"
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-current" />
+          <span className="h-1.5 w-1.5 rounded-full" style={{ background: accent }} />
           {current.proto?.split("/").pop() ?? "Sem rota de protótipo"}
         </motion.div>
       </motion.div>
@@ -62,11 +68,15 @@ export default function PrototypeScene({ story = 0, polo }) {
       >
         <motion.p
           variants={cardVariants}
-          className="text-[10px] uppercase tracking-[0.32em] text-[#0C2127]/30"
+          className="inline-flex items-center gap-2 rounded bg-[#F5F4F0]/90 px-2 py-0.5 text-sm font-bold uppercase tracking-[0.12em] text-slate-900 backdrop-blur-sm [text-shadow:0_1px_2px_rgba(255,255,255,1)]"
         >
+          <span className="h-1.5 w-1.5 rounded-full bg-teal-500" />
           Experiência do esportista
         </motion.p>
-        <motion.h3 variants={cardVariants} className="mt-2 font-display text-2xl font-bold">
+        <motion.h3
+          variants={cardVariants}
+          className="mt-2 font-display text-2xl font-bold drop-shadow-[0_1px_8px_rgba(255,255,255,0.95)]"
+        >
           O que está em jogo
         </motion.h3>
         <div className="mt-4 space-y-2">
@@ -74,15 +84,14 @@ export default function PrototypeScene({ story = 0, polo }) {
             <motion.div
               key={tag.label}
               variants={cardVariants}
-              className="rounded-2xl border border-[#0C2127]/10 bg-[#0C2127]/[0.03] px-4 py-2.5"
+              className="rounded-2xl border border-slate-200/90 border-l-4 border-l-teal-500 bg-white/85 px-4 py-2.5 shadow-[0_8px_24px_-6px_rgba(15,23,42,0.08)] backdrop-blur-md"
             >
               <p
-                className="font-display text-sm font-semibold"
-                style={{ color: POLOS.leo.color }}
+                className="font-display text-sm font-semibold text-teal-700"
               >
                 {tag.label}
               </p>
-              <p className="mt-0.5 text-xs text-[#0C2127]/40">{tag.note}</p>
+              <p className="mt-0.5 text-sm text-slate-800">{tag.note}</p>
             </motion.div>
           ))}
         </div>

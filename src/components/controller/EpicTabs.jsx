@@ -30,16 +30,15 @@ export default function EpicTabs({ activeEpic, polo }) {
                 transition={{ type: "spring", stiffness: 350, damping: 25 }}
               />
             ) : null}
-            <span className="relative block text-[9px] font-bold uppercase tracking-[0.22em] opacity-60">
+            <span className="relative block text-sm font-bold uppercase tracking-[0.1em] text-slate-700">
               {epic.label}
             </span>
-            <span className="relative mt-1 block font-display text-[13px] font-semibold leading-tight">
+            <span className="relative mt-1 block font-display text-sm font-bold leading-tight text-slate-900">
               {epic.title}
             </span>
             <span
               className={cn(
-                "relative mt-1 block text-[10px] leading-tight",
-                isActive ? "text-text-secondary" : "text-text-tertiary",
+                "relative mt-1 block text-sm font-medium leading-tight text-slate-700",
               )}
             >
               {epic.subtitle}

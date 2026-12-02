@@ -24,11 +24,11 @@ export default function StoryPicker({ active, polo }) {
             }
           >
             <span
-              className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold"
+              className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold"
               style={
                 isActive
-                  ? { background: polo.color, color: polo.foreground }
-                  : { border: "1px solid rgba(12, 33, 39,0.15)", color: "rgba(12, 33, 39,0.4)" }
+                  ? { background: polo.color, color: "#0F172A" }
+                  : { border: "1px solid #CBD5E1", color: "#475569" }
               }
             >
               {index + 1}
@@ -37,11 +37,11 @@ export default function StoryPicker({ active, polo }) {
               <span className="block text-sm font-semibold leading-tight">
                 {story.feature}
               </span>
-              <span className="mt-1 block text-xs leading-snug text-text-secondary">
+              <span className="mt-1 block text-sm leading-snug text-slate-800">
                 “{story.response}”
               </span>
               {story.protoRoute ? (
-                <span className="mt-1.5 block font-mono text-[9px] uppercase tracking-[0.18em] text-[#0C2127]/25">
+                <span className="mt-1.5 block break-all font-mono text-sm font-semibold text-slate-700">
                   {story.protoRoute}
                 </span>
               ) : null}

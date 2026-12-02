@@ -8,7 +8,7 @@ export default function RevealPanel({ reveal, total, polo, labels, onReveal }) {
     <div className="rounded-card border border-border-subtle bg-container-primary p-4 shadow-card">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-[10px] uppercase tracking-[0.26em] text-[#0C2127]/35">
+          <p className="text-sm font-bold uppercase tracking-[0.1em] text-slate-800">
             Revelação passo a passo
           </p>
           <p className="mt-1 font-display text-lg font-semibold">
@@ -17,7 +17,7 @@ export default function RevealPanel({ reveal, total, polo, labels, onReveal }) {
         </div>
         <button
           onClick={actions.resetReveal}
-          className="min-h-9 rounded-control border border-border-subtle bg-surface-base px-3 text-[10px] uppercase tracking-[0.2em] text-text-secondary"
+          className="min-h-11 rounded-control border border-border-subtle bg-surface-base px-3 text-sm font-bold uppercase tracking-[0.1em] text-slate-900"
         >
           limpar
         </button>
@@ -36,8 +36,11 @@ export default function RevealPanel({ reveal, total, polo, labels, onReveal }) {
       <button
         onClick={onReveal ?? (() => actions.revealNext(total))}
         disabled={done}
-        className="mt-3 min-h-12 w-full rounded-control text-sm font-bold shadow-button transition disabled:opacity-40"
-        style={{ background: polo.color, color: polo.foreground, boxShadow: "var(--shadow-button)" }}
+        className="mt-3 min-h-12 w-full rounded-control text-sm font-bold text-slate-900 shadow-button transition disabled:cursor-not-allowed disabled:bg-slate-300"
+        style={{
+          background: done ? "#CBD5E1" : polo.color,
+          boxShadow: "var(--shadow-button)",
+        }}
       >
         {done ? "Tudo revelado" : `Revelar ${nextLabel ?? "próximo dado"}`}
       </button>

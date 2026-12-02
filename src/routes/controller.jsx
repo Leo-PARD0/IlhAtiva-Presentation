@@ -24,10 +24,10 @@ export const Route = createFileRoute("/controller")({
 function SectionLabel({ children, hint }) {
   return (
     <div className="mb-2 mt-6 flex items-baseline justify-between">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-text-secondary/60">
+      <p className="text-sm font-bold uppercase tracking-[0.12em] text-slate-900">
         {children}
       </p>
-      {hint ? <span className="text-[10px] text-text-tertiary/70">{hint}</span> : null}
+      {hint ? <span className="text-sm font-medium text-slate-700">{hint}</span> : null}
     </div>
   );
 }
