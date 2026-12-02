@@ -6,6 +6,7 @@ import { defineConfig } from "vite";
 function presentationLanSyncPlugin() {
   return {
     name: "presentation-lan-sync",
+    apply: "serve",
     configureServer(server) {
       server.ws.on("ilhativa:state", (state) => {
         if (!state || typeof state !== "object" || Array.isArray(state)) return;
