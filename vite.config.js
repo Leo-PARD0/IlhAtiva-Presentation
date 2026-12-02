@@ -3,13 +3,12 @@ import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
-<<<<<<< HEAD
 const repositoryName = process.env.GITHUB_REPOSITORY?.split("/")[1];
 const base =
   process.env.GITHUB_ACTIONS === "true" && repositoryName
     ? `/${repositoryName}/`
     : "/";
-=======
+
 function presentationLanSyncPlugin() {
   return {
     name: "presentation-lan-sync",
@@ -22,7 +21,6 @@ function presentationLanSyncPlugin() {
     },
   };
 }
->>>>>>> main
 
 export default defineConfig({
   base,
