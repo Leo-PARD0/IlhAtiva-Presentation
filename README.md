@@ -42,6 +42,10 @@ npm run preview
 
 O build gera os arquivos estáticos em `dist/`; `npm run preview` os serve localmente para conferir o resultado.
 
+## Publicar no GitHub Pages
+
+O workflow `.github/workflows/deploy-pages.yml` compila e publica a aplicação ao receber alterações na branch `github-pages`. Em **Settings > Pages > Build and deployment**, selecione **GitHub Actions** como origem. O workflow publica a saída compilada do Vite, não os arquivos-fonte React.
+
 ## Orador por cena
 
 Edite [`src/config/presentation-speakers.yaml`](./src/config/presentation-speakers.yaml) para definir o orador (`vitoria` ou `leo`) por ato e cena. `defaultSpeaker` define o orador inicial e o usado ao reiniciar a apresentação. Quando uma cena não estiver listada ou tiver um orador inválido, o sistema mantém o orador atual.
