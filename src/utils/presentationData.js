@@ -55,11 +55,13 @@ export const ACKNOWLEDGMENTS = [
   },
 ];
 
+const publicAsset = (path) => `${import.meta.env.BASE_URL}${path}`;
+
 export const IMAGES = {
-  hero: "/images/hero-court.svg",
-  sketchPhones: "/images/sketch-phones.svg",
-  sketchMap: "/images/sketch-map.svg",
-  sketchFlow: "/images/sketch-flow.svg",
+  hero: publicAsset("images/hero-court.svg"),
+  sketchPhones: publicAsset("images/sketch-phones.svg"),
+  sketchMap: publicAsset("images/sketch-map.svg"),
+  sketchFlow: publicAsset("images/sketch-flow.svg"),
 };
 
 export const METRICS = [
