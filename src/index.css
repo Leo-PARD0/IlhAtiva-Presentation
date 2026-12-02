@@ -167,3 +167,28 @@
     color: var(--text-primary);
   }
 }
+
+@media (max-height: 560px) {
+  .controller-act-group {
+    padding: 4px 8px;
+  }
+
+  .controller-act-group > div:first-child {
+    height: 12px;
+    margin-bottom: 2px;
+  }
+
+  .controller-scene-card {
+    padding: 6px;
+  }
+
+  .controller-scene-title {
+    margin-top: 4px;
+    -webkit-line-clamp: 1;
+    font-size: 0.75rem;
+  }
+
+  .controller-scene-hint {
+    display: none;
+  }
+}
