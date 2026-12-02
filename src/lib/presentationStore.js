@@ -163,12 +163,27 @@ export const actions = {
   },
   setScene(sceneId) {
     const epic = epicOfScene(sceneId);
-    setState((current) => ({
-      scene: sceneId,
-      epic: epic.id,
-      reveal: 0,
-      polo: getConfiguredSpeaker(epic.id, sceneId, current.polo),
-    }));
+    setState((current) => {
+      const target = {
+        epic: epic.id,
+        scene: sceneId,
+        reveal: 0,
+        polo: getConfiguredSpeaker(epic.id, sceneId, current.polo),
+      };
+
+      if (current.pendingTransition?.epic === epic.id) {
+        return { pendingTransition: target };
+      }
+
+      if (current.epic !== epic.id) {
+        return {
+          epicTick: current.epicTick + 1,
+          pendingTransition: target,
+        };
+      }
+
+      return { ...target, pendingTransition: null };
+    });
   },
   setPolo(polo) {
     setState({ polo });
