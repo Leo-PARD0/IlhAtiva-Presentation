@@ -19,6 +19,7 @@ export const defaultState = {
   epic: 0,
   scene: "1.1",
   polo: DEFAULT_SPEAKER,
+  presentationStartedAt: null,
   reveal: 0,
   breath: false,
   epicTick: 0,
@@ -132,6 +133,10 @@ export function setState(patch) {
 }
 
 export const actions = {
+  startTimer() {
+    if (state.presentationStartedAt) return;
+    setState({ presentationStartedAt: Date.now() });
+  },
   setEpic(epicId) {
     const epic = EPICS.find((item) => item.id === epicId) ?? EPICS[0];
     const first = epic.scenes[0];
@@ -207,12 +212,15 @@ export const actions = {
     setState({ personas: [emptyPersona(), emptyPersona()] });
   },
   reset() {
+    const presentationStartedAt = Date.now();
     setState((current) => ({
+      presentationStartedAt,
       epicTick: current.epicTick + 1,
       pendingTransition: {
         epic: defaultState.epic,
         scene: defaultState.scene,
         polo: defaultState.polo,
+        presentationStartedAt,
         reveal: defaultState.reveal,
         breath: defaultState.breath,
         story: defaultState.story,

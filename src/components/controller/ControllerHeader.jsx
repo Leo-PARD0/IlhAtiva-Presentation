@@ -1,50 +1,52 @@
-import { Eye, EyeOff } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { useEffect, useState } from "react";
+import { Clock3 } from "lucide-react";
 import { actions } from "@/lib/presentationStore";
 
-export default function ControllerHeader({ breath, polo, epic, scene }) {
-  return (
-    <header className="sticky top-0 z-30 -mx-5 mb-4 border-b border-border-subtle bg-surface-base/90 px-5 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6">
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="font-display text-lg font-extrabold tracking-tight">
-            Ilh
-            <span style={{ color: polo.id === "vitoria" ? "#C2410C" : "#0F766E" }}>
-              Ativa
-            </span>
-          </span>
-          <span className="hidden items-center gap-1.5 rounded-full border border-border-subtle bg-white/95 px-2.5 py-1 text-sm font-bold uppercase tracking-[0.08em] text-slate-900 sm:flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#1C424A]" />
-            sincronizado
-          </span>
-        </div>
+function formatDuration(seconds) {
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  const remainingSeconds = seconds % 60;
 
-        <button
-          onClick={actions.toggleBreath}
-          className={cn(
-            "flex min-h-11 items-center gap-2 rounded-control px-3.5 text-sm font-bold uppercase tracking-[0.1em] transition",
-            breath
-              ? "bg-victoria text-slate-900 shadow-button"
-              : "border border-border-subtle bg-surface-base text-text-secondary hover:border-border-default",
-          )}
-        >
-          {breath ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
-          Respiro
-        </button>
+  return [hours, minutes, remainingSeconds]
+    .map((value) => String(value).padStart(2, "0"))
+    .join(":");
+}
+
+export default function ControllerHeader({ polo, startedAt }) {
+  const [now, setNow] = useState(Date.now);
+
+  useEffect(() => {
+    actions.startTimer();
+    const interval = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(interval);
+  }, []);
+
+  const elapsed = startedAt
+    ? Math.max(0, Math.floor((now - startedAt) / 1000))
+    : 0;
+
+  return (
+    <header className="relative z-10 flex h-[clamp(46px,8.85dvh,68px)] shrink-0 items-center justify-between border-b border-border-subtle bg-surface-base/90 px-5 backdrop-blur-xl sm:px-8">
+      <div className="flex min-w-0 items-center gap-3">
+        <span className="shrink-0 font-display text-xl font-extrabold tracking-tight">
+          Ilh
+          <span style={{ color: polo.id === "vitoria" ? "#C2410C" : "#0F766E" }}>
+            Ativa
+          </span>
+        </span>
+        <span className="flex items-center gap-2 rounded-full border border-border-subtle bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-slate-800">
+          <span className="h-2 w-2 rounded-full bg-emerald-500" />
+          sincronizado
+        </span>
       </div>
 
-      <div className="mt-2 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.1em]">
+      <div className="flex shrink-0 items-center gap-2.5 rounded-control border border-border-subtle bg-white px-3.5 py-2">
+        <Clock3 className="h-4 w-4 text-slate-600" aria-hidden="true" />
         <span
-          className="rounded-full px-2 py-0.5 font-semibold"
-          style={{
-            background: `${polo.color}1F`,
-            color: polo.id === "vitoria" ? "#C2410C" : "#0F766E",
-          }}
+          className="font-mono text-lg font-bold tabular-nums tracking-[0.08em] text-petrol"
+          aria-label="Tempo corrido da apresentação"
         >
-          {epic.label}
-        </span>
-        <span className="truncate text-slate-900">
-          MVP {scene.code} · {scene.title}
+          {formatDuration(elapsed)}
         </span>
       </div>
     </header>

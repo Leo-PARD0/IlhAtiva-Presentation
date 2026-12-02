@@ -41,51 +41,48 @@ export default function PersonaForm() {
   };
 
   return (
-    <div className="space-y-2">
-      <div className="grid gap-2 sm:grid-cols-2">
-        {drafts.map((draft, index) => {
-          const polo = index === 0 ? POLOS.vitoria : POLOS.leo;
-          const { color } = polo;
-          const sent = Boolean(personas[index]?.name);
-          return (
-            <div
-              key={index}
-              className="rounded-card border border-border-subtle bg-container-secondary p-3.5"
-            >
-              <div className="flex items-center justify-between">
-                <span
-                  className="text-sm font-bold uppercase tracking-[0.12em]"
-                  style={{ color: polo.id === "vitoria" ? "#C2410C" : "#0F766E" }}
-                >
-                  Perfil 0{index + 1}
-                </span>
-                <span className="text-sm font-bold uppercase tracking-[0.1em] text-slate-800">
-                  {sent ? "no telão" : "vazio"}
-                </span>
-              </div>
+    <div className="flex h-full shrink-0 items-stretch gap-2">
+      {drafts.map((draft, index) => {
+        const polo = index === 0 ? POLOS.vitoria : POLOS.leo;
+        const { color } = polo;
+        const sent = Boolean(personas[index]?.name);
+        return (
+          <div
+            key={index}
+            className="flex h-full w-[620px] shrink-0 flex-col justify-between rounded-card border border-border-subtle bg-container-secondary px-3 py-2"
+          >
+            <div className="flex items-center justify-between">
+              <span
+                className="text-[10px] font-bold uppercase tracking-[0.12em]"
+                style={{ color: polo.id === "vitoria" ? "#C2410C" : "#0F766E" }}
+              >
+                Perfil 0{index + 1}
+              </span>
+              <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-slate-700">
+                {sent ? "no telão" : "vazio"}
+              </span>
+            </div>
 
-              <div className="mt-2.5 space-y-2">
-                {PERSONA_FIELDS.map((field) => (
-                  <label key={field.key} className="block">
-                    <span className="text-sm font-semibold uppercase tracking-[0.08em] text-slate-800">
-                      {field.label}
-                    </span>
-                    <input
-                      value={draft[field.key]}
-                      onChange={(event) => update(index, field.key, event.target.value)}
-                      placeholder={PLACEHOLDERS[field.key]}
-                      className="mt-1 w-full rounded-control border border-border-default bg-surface-base px-3 py-2.5 text-base text-petrol placeholder:text-slate-600 focus:border-brand-secondary focus:outline-none"
-                    />
-                  </label>
-                ))}
-              </div>
-
-              <label className="mt-2 block">
-                <span                 className="flex items-center justify-between text-sm font-semibold uppercase tracking-[0.08em] text-slate-800">
-                  Barra de frustração
-                  <span style={{ color: polo.id === "vitoria" ? "#C2410C" : "#0F766E" }}>
-                    {draft.frustration}%
+            <div className="grid grid-cols-4 gap-1.5">
+              {PERSONA_FIELDS.map((field) => (
+                <label key={field.key} className="min-w-0">
+                  <span className="block truncate text-[9px] font-semibold uppercase tracking-[0.06em] text-slate-700">
+                    {field.label}
                   </span>
+                  <input
+                    value={draft[field.key]}
+                    onChange={(event) => update(index, field.key, event.target.value)}
+                    placeholder={PLACEHOLDERS[field.key]}
+                    className="mt-0.5 h-8 w-full rounded-control border border-border-default bg-surface-base px-2 text-xs text-petrol placeholder:text-slate-500 focus:border-brand-secondary focus:outline-none"
+                  />
+                </label>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-3">
+              <label className="flex min-w-0 flex-1 items-center gap-2">
+                <span className="shrink-0 text-[9px] font-semibold uppercase tracking-[0.06em] text-slate-700">
+                  Frustração <b style={{ color }}>{draft.frustration}%</b>
                 </span>
                 <input
                   type="range"
@@ -93,28 +90,26 @@ export default function PersonaForm() {
                   max="100"
                   value={draft.frustration}
                   onChange={(event) => update(index, "frustration", Number(event.target.value))}
-                  className="mt-2 w-full"
+                  className="min-w-0 flex-1"
                   style={{ accentColor: color }}
                 />
               </label>
-
               <button
                 onClick={() => actions.updatePersona(index, draft)}
-                className="mt-2.5 min-h-11 w-full rounded-control text-sm font-bold shadow-button"
+                className="min-h-8 shrink-0 rounded-control px-3 text-[10px] font-bold uppercase tracking-[0.06em] shadow-button"
                 style={{ background: color, color: "#0F172A" }}
               >
-                Enviar ao telão
+                Enviar
               </button>
             </div>
-          );
-        })}
-      </div>
-
+          </div>
+        );
+      })}
       <button
         onClick={actions.clearPersonas}
-        className="min-h-11 w-full rounded-control border border-border-subtle bg-surface-base text-sm font-bold uppercase tracking-[0.1em] text-slate-900"
+        className="h-full w-[112px] shrink-0 rounded-card border border-border-subtle bg-surface-base px-3 text-[10px] font-bold uppercase tracking-[0.06em] text-slate-700"
       >
-        Limpar personas do telão
+        Limpar personas
       </button>
     </div>
   );
