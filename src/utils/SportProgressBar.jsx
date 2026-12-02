@@ -3,14 +3,18 @@ import { cn } from "@/lib/utils";
 import { EPICS } from "@/utils/presentationData";
 import { spring } from "@/utils/motion";
 
-export default function SportProgressBar({ epic = 1, color = "#FF8800", className }) {
+export default function SportProgressBar({ epic = 0, color = "#FF8800", className }) {
   const total = EPICS.length;
-  const progress = ((epic - 1) / (total - 1)) * 100;
+  const activeIndex = Math.max(
+    0,
+    EPICS.findIndex((item) => item.id === epic),
+  );
+  const progress = total > 1 ? (activeIndex / (total - 1)) * 100 : 0;
 
   return (
     <div className={cn("relative px-20 pb-7 pt-4", className)}>
       <div className="relative h-12">
-        <div className="absolute inset-x-0 top-7 h-[3px] rounded-full bg-[#0B2027]/10" />
+        <div className="absolute inset-x-0 top-7 h-[3px] rounded-full bg-[#0C2127]/10" />
         <motion.div
           className="absolute left-0 top-7 h-[3px] rounded-full"
           style={{ background: color }}
@@ -21,7 +25,7 @@ export default function SportProgressBar({ epic = 1, color = "#FF8800", classNam
 
         {EPICS.map((item, index) => {
           const left = (index / (total - 1)) * 100;
-          const done = index + 1 <= epic;
+          const done = index <= activeIndex;
           return (
             <span
               key={item.id}
@@ -29,7 +33,7 @@ export default function SportProgressBar({ epic = 1, color = "#FF8800", classNam
               style={{
                 left: `${left}%`,
                 background: done ? color : "#F5F5F0",
-                boxShadow: "0 0 0 2px #0B2027",
+                boxShadow: "0 0 0 2px #D9D9BF",
               }}
             />
           );
@@ -42,24 +46,30 @@ export default function SportProgressBar({ epic = 1, color = "#FF8800", classNam
           transition={spring}
         >
           <span
-            className="block h-3.5 w-3.5 rounded-full border-2 border-[#0B2027]"
+            className="block h-3.5 w-3.5 rounded-full border-2 border-border-default"
             style={{ background: color }}
           />
         </motion.span>
       </div>
 
-      <div className="grid grid-cols-4">
+      <div
+        className="grid"
+        style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}
+      >
         {EPICS.map((item, index) => {
-          const isActive = index + 1 === epic;
+          const isActive = index === activeIndex;
           return (
             <span
               key={item.id}
               className={cn(
-                "text-[10px] uppercase tracking-[0.2em] transition-colors",
-                isActive ? "font-semibold text-[#0B2027]" : "text-[#0B2027]/25",
+                "inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.1em] text-slate-600 transition-colors [text-shadow:0_1px_2px_rgba(255,255,255,1)]",
               )}
-              style={isActive ? { color } : undefined}
+              style={isActive ? { color: "#0F172A" } : undefined}
             >
+              <span
+                className="h-1.5 w-1.5 rounded-full"
+                style={{ background: isActive ? "#EA580C" : index % 2 === 0 ? "#C2410C" : "#0F766E" }}
+              />
               {item.label} · {item.title}
             </span>
           );

@@ -1,13 +1,14 @@
 import { actions } from "@/lib/presentationStore";
 
-export default function RevealPanel({ reveal, total, polo }) {
+export default function RevealPanel({ reveal, total, polo, labels, onReveal }) {
   const done = reveal >= total;
+  const nextLabel = labels?.[reveal];
 
   return (
-    <div className="rounded-2xl border border-[#0B2027]/10 bg-[#0B2027]/[0.03] p-4">
+    <div className="rounded-card border border-border-subtle bg-container-primary p-4 shadow-card">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-[10px] uppercase tracking-[0.26em] text-[#0B2027]/35">
+          <p className="text-sm font-bold uppercase tracking-[0.1em] text-slate-800">
             Revelação passo a passo
           </p>
           <p className="mt-1 font-display text-lg font-semibold">
@@ -16,7 +17,7 @@ export default function RevealPanel({ reveal, total, polo }) {
         </div>
         <button
           onClick={actions.resetReveal}
-          className="min-h-9 rounded-full border border-[#0B2027]/10 px-3 text-[10px] uppercase tracking-[0.2em] text-[#0B2027]/40"
+          className="min-h-11 rounded-control border border-border-subtle bg-surface-base px-3 text-sm font-bold uppercase tracking-[0.1em] text-slate-900"
         >
           limpar
         </button>
@@ -27,18 +28,21 @@ export default function RevealPanel({ reveal, total, polo }) {
           <span
             key={index}
             className="h-1.5 flex-1 rounded-full transition-colors"
-            style={{ background: index < reveal ? polo.color : "rgba(11, 32, 39,0.1)" }}
+            style={{ background: index < reveal ? polo.color : "rgba(12, 33, 39,0.1)" }}
           />
         ))}
       </div>
 
       <button
-        onClick={() => actions.revealNext(total)}
+        onClick={onReveal ?? (() => actions.revealNext(total))}
         disabled={done}
-        className="mt-3 min-h-12 w-full rounded-xl text-sm font-bold transition disabled:opacity-40"
-        style={{ background: polo.color, color: "#0B2027" }}
+        className="mt-3 min-h-12 w-full rounded-control text-sm font-bold text-slate-900 shadow-button transition disabled:cursor-not-allowed disabled:bg-slate-300"
+        style={{
+          background: done ? "#CBD5E1" : polo.color,
+          boxShadow: "var(--shadow-button)",
+        }}
       >
-        {done ? "Tudo revelado" : "Revelar próximo dado"}
+        {done ? "Tudo revelado" : `Revelar ${nextLabel ?? "próximo dado"}`}
       </button>
     </div>
   );

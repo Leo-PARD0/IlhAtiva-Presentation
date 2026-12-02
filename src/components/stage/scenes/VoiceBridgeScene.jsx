@@ -1,81 +1,122 @@
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowDown } from "lucide-react";
 import KineticCard from "@/utils/KineticCard";
 import PhoneMockup from "@/utils/PhoneMockup";
 import { POLOS, STORIES } from "@/utils/presentationData";
-import { cardVariants, staggerContainer } from "@/utils/motion";
+import { spring } from "@/utils/motion";
+import { useStageAnimationsEnabled } from "@/components/stage/StageAnimationContext";
 
-function Connector() {
+const CARD_INITIAL = { opacity: 0, y: 28, scale: 0.97 };
+const CARD_VISIBLE = { opacity: 1, y: 0, scale: 1 };
+const CARD_EXIT = { opacity: 0, y: -18, scale: 0.98 };
+
+function Card({ children, accent, animationsEnabled }) {
   return (
-    <div className="flex justify-center">
-      <motion.span
-        variants={cardVariants}
-        animate={{ y: [0, 4, 0] }}
-        transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <ArrowDown className="h-4 w-4 text-[#0B2027]/20" />
-      </motion.span>
-    </div>
+    <KineticCard
+      layout
+      initial={animationsEnabled ? CARD_INITIAL : false}
+      animate={CARD_VISIBLE}
+      exit={CARD_EXIT}
+      transition={animationsEnabled ? spring : { duration: 0 }}
+      accent={accent}
+      className="p-6"
+    >
+      {children}
+    </KineticCard>
   );
 }
 
-export default function VoiceBridgeScene({ story = 0 }) {
+export default function VoiceBridgeScene({ story = 0, reveal = 0 }) {
+  const animationsEnabled = useStageAnimationsEnabled();
   const current = STORIES[story] ?? STORIES[0];
   const coral = POLOS.vitoria.color;
   const cyan = POLOS.leo.color;
+  const [phoneVisible, setPhoneVisible] = useState(false);
+
+  useEffect(() => {
+    setPhoneVisible(false);
+    if (reveal < 4 || !current.proto) return undefined;
+
+    const timer = window.setTimeout(() => setPhoneVisible(true), 550);
+    return () => window.clearTimeout(timer);
+  }, [current.id, current.proto, reveal]);
 
   return (
-    <div className="grid h-full grid-cols-[1.08fr_0.92fr] items-center gap-8 px-20 pb-2">
-      <AnimatePresence mode="wait">
+    <div className="relative h-full w-full overflow-hidden">
+      <div className="absolute left-[800px] top-1/2 -translate-y-1/2">
         <motion.div
-          key={current.id}
-          variants={staggerContainer(0.08)}
-          initial="hidden"
-          animate="show"
-          exit={{ opacity: 0, y: -16, transition: { duration: 0.2 } }}
-          className="flex flex-col gap-2.5"
+          className="flex w-[760px] flex-col gap-4"
+          animate={{
+            x: reveal >= 4 ? -700 : -380,
+            width: reveal >= 4 ? 700 : 760,
+          }}
+          transition={animationsEnabled ? spring : { duration: 0 }}
         >
-          <KineticCard accent={coral} className="p-6">
-            <p className="text-[10px] uppercase tracking-[0.3em]" style={{ color: coral }}>
-              Fala da pesquisa · Vitória
-            </p>
-            <p className="mt-3 font-display text-[1.6rem] font-semibold leading-snug">
-              “{current.quote}”
-            </p>
-            <p className="mt-3 text-[10px] uppercase tracking-[0.24em] text-[#0B2027]/35">
-              {current.person}
-            </p>
-          </KineticCard>
+          <AnimatePresence initial={false} mode="popLayout">
+            {reveal >= 1 ? (
+              <Card key="question" accent={coral} animationsEnabled={animationsEnabled}>
+                <p className="text-sm font-bold uppercase tracking-[0.12em] text-orange-800">
+                  Pergunta da pesquisa · Vitória
+                </p>
+                <p className="mt-3 font-display text-[1.6rem] font-semibold leading-snug">
+                  “{current.question}”
+                </p>
+              </Card>
+            ) : null}
 
-          <Connector />
+            {reveal >= 2 ? (
+              <Card key="response" accent={coral} animationsEnabled={animationsEnabled}>
+                <p className="text-sm font-bold uppercase tracking-[0.12em] text-orange-800">
+                  Resposta da pesquisa · Vitória
+                </p>
+                <p className="mt-3 font-display text-[1.6rem] font-semibold leading-snug">
+                  “{current.response}”
+                </p>
+                <p className="mt-3 text-sm font-bold uppercase tracking-[0.12em] text-slate-800">
+                  {current.person}
+                </p>
+              </Card>
+            ) : null}
 
-          <KineticCard className="p-6">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-[#0B2027]/30">
-              História de usuário · Leo
-            </p>
-            <p className="mt-2.5 text-lg leading-snug text-[#0B2027]/80">{current.story}</p>
-          </KineticCard>
+            {reveal >= 3 ? (
+              <Card key="story" accent={cyan} animationsEnabled={animationsEnabled}>
+                <p className="text-sm font-bold uppercase tracking-[0.12em] text-teal-700">
+                  História de usuário · Leo
+                </p>
+                <p className="mt-2.5 text-lg leading-snug text-slate-700">
+                  {current.story}
+                </p>
+              </Card>
+            ) : null}
 
-          <Connector />
-
-          <KineticCard accent={cyan} className="p-6">
-            <p className="text-[10px] uppercase tracking-[0.3em]" style={{ color: cyan }}>
-              Funcionalidade resultante
-            </p>
-            <p className="mt-2.5 font-display text-xl font-semibold" style={{ color: cyan }}>
-              {current.feature}
-            </p>
-          </KineticCard>
+            {reveal >= 4 ? (
+              <Card key="feature" accent={cyan} animationsEnabled={animationsEnabled}>
+                <p className="text-sm font-bold uppercase tracking-[0.12em] text-teal-700">
+                  Funcionalidade · Leo
+                </p>
+                <p className="mt-2.5 font-display text-xl font-semibold text-teal-700">
+                  {current.feature}
+                </p>
+              </Card>
+            ) : null}
+          </AnimatePresence>
         </motion.div>
-      </AnimatePresence>
+      </div>
 
-      <div className="flex h-full items-center justify-center">
-        <PhoneMockup
-          layoutId="stage-phone"
-          src={current.proto}
-          width={252}
-          enterFrom="-100vh"
-        />
+      <div className="absolute right-[100px] top-1/2 -translate-y-1/2">
+        <AnimatePresence>
+          {phoneVisible ? (
+            <motion.div
+              key={current.id}
+              initial={animationsEnabled ? { opacity: 0, x: 48 } : false}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 32 }}
+              transition={animationsEnabled ? spring : { duration: 0 }}
+            >
+              <PhoneMockup layoutId="stage-phone" src={current.proto} width={390} />
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
       </div>
     </div>
   );

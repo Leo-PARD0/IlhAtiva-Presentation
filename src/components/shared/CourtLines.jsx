@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-export default function CourtLines({ color = "#0B2027", accent, className }) {
+export default function CourtLines({ color = "#0C2127", accent, className }) {
   return (
     <div
       aria-hidden="true"
@@ -9,7 +9,7 @@ export default function CourtLines({ color = "#0B2027", accent, className }) {
       <svg
         viewBox="0 0 1600 900"
         preserveAspectRatio="xMidYMid slice"
-        className="h-full w-full"
+        className="h-full w-full opacity-40"
         fill="none"
       >
         <g stroke={color} strokeWidth="3" opacity="0.11">

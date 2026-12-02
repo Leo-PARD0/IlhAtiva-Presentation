@@ -1,8 +1,10 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { EPICS, epicOfScene, findScene } from "@/utils/presentationData";
+import { DEFAULT_SPEAKER, getConfiguredSpeaker } from "@/utils/presentationSpeakers";
 
 export const STORAGE_KEY = "ilhativa-stage-v1";
 const CHANNEL_NAME = "ilhativa-stage";
+const LAN_STATE_EVENT = "ilhativa:state";
 
 const emptyPersona = () => ({
   name: "",
@@ -14,12 +16,14 @@ const emptyPersona = () => ({
 });
 
 export const defaultState = {
-  epic: 1,
+  epic: 0,
   scene: "1.1",
-  polo: "vitoria",
+  polo: DEFAULT_SPEAKER,
   reveal: 0,
   breath: false,
   epicTick: 0,
+  pendingTransition: null,
+  sceneAnimationsEnabled: true,
   story: 0,
   personas: [emptyPersona(), emptyPersona()],
 };
@@ -34,6 +38,20 @@ const isBrowser = () => typeof window !== "undefined";
 
 function emit() {
   listeners.forEach((listener) => listener());
+}
+
+function receiveLanState(nextState) {
+  if (!nextState || typeof nextState !== "object" || Array.isArray(nextState)) return;
+  state = { ...state, ...nextState };
+  persist(state);
+  emit();
+}
+
+if (import.meta.hot) {
+  import.meta.hot.on(LAN_STATE_EVENT, receiveLanState);
+  import.meta.hot.dispose(() => {
+    import.meta.hot.off(LAN_STATE_EVENT, receiveLanState);
+  });
 }
 
 function persist(next) {
@@ -89,7 +107,13 @@ export function hydrate() {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (raw) {
-      state = { ...defaultState, ...JSON.parse(raw) };
+      const savedState = JSON.parse(raw);
+      const savedScene = findScene(savedState?.scene);
+      state = {
+        ...defaultState,
+        ...savedState,
+        ...(savedScene ? { epic: epicOfScene(savedScene.id).id } : {}),
+      };
       emit();
     }
   } catch {
@@ -103,6 +127,7 @@ export function setState(patch) {
   state = { ...state, ...next };
   persist(state);
   if (channel) channel.postMessage({ type: "state", state });
+  if (import.meta.hot) import.meta.hot.send(LAN_STATE_EVENT, state);
   emit();
 }
 
@@ -111,28 +136,43 @@ export const actions = {
     const epic = EPICS.find((item) => item.id === epicId) ?? EPICS[0];
     const first = epic.scenes[0];
     setState((current) => ({
-      epic: epic.id,
-      scene: first.id,
-      reveal: 0,
       epicTick: current.epicTick + 1,
-      polo: first.polo && first.polo !== "both" ? first.polo : current.polo,
+      pendingTransition: {
+        epic: epic.id,
+        scene: first.id,
+        reveal: 0,
+        polo: getConfiguredSpeaker(epic.id, first.id, current.polo),
+      },
     }));
   },
+  completeTransition(trigger) {
+    if (!state.pendingTransition || state.epicTick !== trigger) return;
+    setState({
+      ...state.pendingTransition,
+      pendingTransition: null,
+      sceneAnimationsEnabled: false,
+    });
+  },
+  completeSceneTransition() {
+    setState({ sceneAnimationsEnabled: true });
+  },
   setScene(sceneId) {
-    const scene = findScene(sceneId);
     const epic = epicOfScene(sceneId);
     setState((current) => ({
       scene: sceneId,
       epic: epic.id,
       reveal: 0,
-      polo: scene && scene.polo !== "both" ? scene.polo : current.polo,
+      polo: getConfiguredSpeaker(epic.id, sceneId, current.polo),
     }));
   },
   setPolo(polo) {
     setState({ polo });
   },
-  revealNext(limit = 99) {
-    setState((current) => ({ reveal: Math.min(current.reveal + 1, limit) }));
+  revealNext(limit = 99, polo) {
+    setState((current) => ({
+      reveal: Math.min(current.reveal + 1, limit),
+      ...(polo ? { polo } : {}),
+    }));
   },
   resetReveal() {
     setState({ reveal: 0 });
@@ -141,7 +181,11 @@ export const actions = {
     setState((current) => ({ breath: !current.breath }));
   },
   setStory(index) {
-    setState({ story: index });
+    setState((current) => ({
+      story: index,
+      reveal: 0,
+      polo: getConfiguredSpeaker(current.epic, current.scene, current.polo),
+    }));
   },
   updatePersona(index, persona) {
     setState((current) => ({
@@ -164,9 +208,16 @@ export const actions = {
   },
   reset() {
     setState((current) => ({
-      ...defaultState,
-      personas: [emptyPersona(), emptyPersona()],
       epicTick: current.epicTick + 1,
+      pendingTransition: {
+        epic: defaultState.epic,
+        scene: defaultState.scene,
+        polo: defaultState.polo,
+        reveal: defaultState.reveal,
+        breath: defaultState.breath,
+        story: defaultState.story,
+        personas: [emptyPersona(), emptyPersona()],
+      },
     }));
   },
 };

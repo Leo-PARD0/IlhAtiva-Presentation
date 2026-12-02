@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { usePresentation } from "@/lib/presentationStore";
-import { POLOS, findEpic, findScene } from "@/utils/presentationData";
+import { actions, usePresentation } from "@/lib/presentationStore";
+import { EPICS, POLOS, findEpic, findScene } from "@/utils/presentationData";
 import TopographicBackground from "@/components/shared/TopographicBackground";
 import ControllerHeader from "@/components/controller/ControllerHeader";
 import PoloSwitch from "@/components/controller/PoloSwitch";
@@ -24,10 +24,10 @@ export const Route = createFileRoute("/controller")({
 function SectionLabel({ children, hint }) {
   return (
     <div className="mb-2 mt-6 flex items-baseline justify-between">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#0B2027]/35">
+      <p className="text-sm font-bold uppercase tracking-[0.12em] text-slate-900">
         {children}
       </p>
-      {hint ? <span className="text-[10px] text-[#0B2027]/20">{hint}</span> : null}
+      {hint ? <span className="text-sm font-medium text-slate-700">{hint}</span> : null}
     </div>
   );
 }
@@ -39,15 +39,15 @@ function ControllerPage() {
   const scene = findScene(state.scene) ?? epic.scenes[0];
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#F5F5F0] font-body text-[#0B2027]">
+    <div className="relative min-h-screen overflow-hidden bg-surface-light font-body text-petrol">
       <TopographicBackground accent={polo.color} intensity={0.8} />
-      <div className="relative mx-auto max-w-3xl px-4 pb-12 sm:px-6">
+      <div className="relative mx-auto max-w-3xl px-5 pb-12 sm:px-6">
         <ControllerHeader breath={state.breath} polo={polo} epic={epic} scene={scene} />
 
         <SectionLabel hint="define a cor do telão">Polo ativo</SectionLabel>
         <PoloSwitch active={state.polo} />
 
-        <SectionLabel hint="4 atos">Épicos</SectionLabel>
+        <SectionLabel hint={`${EPICS.length} atos`}>Épicos</SectionLabel>
         <EpicTabs activeEpic={state.epic} polo={polo} />
 
         <SectionLabel hint={epic.subtitle}>Cenas do ato</SectionLabel>
@@ -56,7 +56,18 @@ function ControllerPage() {
         {scene.steps ? (
           <>
             <SectionLabel hint={`${scene.title}`}>Revelar dados</SectionLabel>
-            <RevealPanel reveal={state.reveal} total={scene.steps} polo={polo} />
+            <RevealPanel
+              reveal={state.reveal}
+              total={scene.steps}
+              labels={scene.revealLabels}
+              polo={polo}
+              onReveal={() =>
+                actions.revealNext(
+                  scene.steps,
+                  state.reveal >= 2 ? "leo" : "vitoria",
+                )
+              }
+            />
           </>
         ) : null}
 

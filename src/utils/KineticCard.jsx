@@ -15,20 +15,13 @@ export default function KineticCard({
     <Component
       variants={variants}
       className={cn(
-        "relative overflow-hidden rounded-2xl border-2 border-[#0B2027] bg-white shadow-[4px_4px_0px_#0B2027]",
+        "relative overflow-hidden rounded-card border border-slate-200/90 bg-white/85 shadow-[0_8px_24px_-6px_rgba(15,23,42,0.08)] backdrop-blur-md",
+        accent && "border-l-4",
         className,
       )}
+      style={accent ? { borderLeftColor: accent } : undefined}
       {...rest}
     >
-      {accent ? (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-1.5"
-          style={{
-            background: accent,
-          }}
-        />
-      ) : null}
       {children}
     </Component>
   );

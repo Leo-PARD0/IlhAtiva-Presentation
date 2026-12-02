@@ -10,7 +10,7 @@ export default function PolarityBadge({ active = "vitoria", size = "md", classNa
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-1 rounded-full border-2 border-[#0B2027] bg-white p-1",
+        "inline-flex items-center gap-1 rounded-full border border-slate-200/90 bg-white/85 p-1 shadow-[0_8px_24px_-6px_rgba(15,23,42,0.08)] backdrop-blur-md",
         className,
       )}
     >
@@ -37,7 +37,7 @@ export default function PolarityBadge({ active = "vitoria", size = "md", classNa
             <motion.span
               className="relative h-2 w-2 rounded-full"
               style={{
-                background: isActive ? "#0B2027" : polo.color,
+                background: isActive ? "#0C2127" : polo.color,
               }}
               animate={isActive ? { scale: [1, 1.35, 1] } : { scale: 1 }}
               transition={
@@ -49,9 +49,10 @@ export default function PolarityBadge({ active = "vitoria", size = "md", classNa
             <span
               className={cn(
                 "relative font-display font-semibold tracking-tight",
-                isActive ? "text-[#0B2027]" : "text-[#0B2027]/45",
-                isLarge ? "text-base" : "text-xs",
+                isActive ? "text-petrol" : "text-text-secondary",
+                "text-base",
               )}
+              style={{ color: isActive ? "#0C2127" : undefined }}
             >
               {polo.name}
             </span>

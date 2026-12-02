@@ -10,16 +10,31 @@ export default {
   		borderRadius: {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',
-  			sm: 'calc(var(--radius) - 4px)'
+			sm: 'calc(var(--radius) - 4px)',
+			card: 'var(--radius-card)',
+			control: 'var(--radius-control)',
+			full: 'var(--radius-full)'
   		},
   		colors: {
-			"surface-light": "#F5F5F0",
-			"petrol": "#0B2027",
-			"petrol-deep": "#0A3D44",
-			"victoria": "#FF8800",
-			"leo": "#1AB394",
-			"territory": "#177A6E",
-			"sun": "#FFD166",
+			"surface-light": "rgb(var(--surface-light-rgb) / <alpha-value>)",
+			"surface-base": "rgb(var(--surface-base-rgb) / <alpha-value>)",
+			"surface-menu": "rgb(var(--surface-menu-rgb) / <alpha-value>)",
+			"container-primary": "rgb(var(--container-primary-rgb) / <alpha-value>)",
+			"container-secondary": "rgb(var(--container-secondary-rgb) / <alpha-value>)",
+			"container-accent": "rgb(var(--container-accent-rgb) / <alpha-value>)",
+			"petrol": "rgb(var(--petrol-rgb) / <alpha-value>)",
+			"petrol-deep": "rgb(var(--petrol-deep-rgb) / <alpha-value>)",
+			"victoria": "rgb(var(--victoria-rgb) / <alpha-value>)",
+			"leo": "rgb(var(--leo-rgb) / <alpha-value>)",
+			"territory": "rgb(var(--territory-rgb) / <alpha-value>)",
+			"sun": "rgb(var(--sun-rgb) / <alpha-value>)",
+			"text-primary": "rgb(var(--text-primary-rgb) / <alpha-value>)",
+			"text-secondary": "rgb(var(--text-secondary-rgb) / <alpha-value>)",
+			"text-tertiary": "rgb(var(--text-tertiary-rgb) / <alpha-value>)",
+			"text-inverse": "rgb(var(--text-inverse-rgb) / <alpha-value>)",
+			"border-subtle": "rgb(var(--border-subtle-rgb) / <alpha-value>)",
+			"border-default": "rgb(var(--border-default-rgb) / <alpha-value>)",
+			"border-strong": "rgb(var(--border-strong-rgb) / <alpha-value>)",
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {
@@ -77,6 +92,12 @@ export default {
   			display: ['var(--font-display)'],
   			mono: ['var(--font-mono)']
   		},
+		boxShadow: {
+			xs: '0 1px 2px 0 rgb(15 23 42 / 0.05)',
+			card: 'var(--shadow-card)',
+			button: 'var(--shadow-button)',
+			menu: 'var(--shadow-menu)'
+		},
   		keyframes: {
   			'accordion-down': {
   				from: {

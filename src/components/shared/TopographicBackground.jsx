@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 export default function TopographicBackground({
-  color = "#177A6E",
+  color = "#1C424A",
   accent,
   className,
   intensity = 1,

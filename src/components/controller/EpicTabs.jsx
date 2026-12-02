@@ -5,7 +5,7 @@ import { EPICS } from "@/utils/presentationData";
 
 export default function EpicTabs({ activeEpic, polo }) {
   return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
       {EPICS.map((epic) => {
         const isActive = activeEpic === epic.id;
         return (
@@ -13,30 +13,32 @@ export default function EpicTabs({ activeEpic, polo }) {
             key={epic.id}
             onClick={() => actions.setEpic(epic.id)}
             className={cn(
-              "relative min-h-[84px] overflow-hidden rounded-2xl border px-3 py-2.5 text-left transition",
+              "relative min-h-[84px] overflow-hidden rounded-card border px-3 py-2.5 text-left transition",
               isActive
-                ? "border-transparent text-[#0B2027]"
-                : "border-[#0B2027]/10 bg-[#0B2027]/[0.02] text-[#0B2027]/70 hover:border-[#0B2027]/20",
+                ? "border-transparent text-petrol"
+                : "border-border-subtle bg-surface-base text-text-secondary hover:border-border-default",
             )}
           >
             {isActive ? (
               <motion.span
                 layoutId="epic-tab"
                 className="absolute inset-0"
-                style={{ background: polo.gradient }}
+                style={{
+                  background: polo.soft,
+                  boxShadow: `inset 0 0 0 1px ${polo.color}`,
+                }}
                 transition={{ type: "spring", stiffness: 350, damping: 25 }}
               />
             ) : null}
-            <span className="relative block text-[9px] font-bold uppercase tracking-[0.22em] opacity-60">
+            <span className="relative block text-sm font-bold uppercase tracking-[0.1em] text-slate-700">
               {epic.label}
             </span>
-            <span className="relative mt-1 block font-display text-[13px] font-semibold leading-tight">
+            <span className="relative mt-1 block font-display text-sm font-bold leading-tight text-slate-900">
               {epic.title}
             </span>
             <span
               className={cn(
-                "relative mt-1 block text-[10px] leading-tight",
-                isActive ? "text-[#0B2027]/60" : "text-[#0B2027]/30",
+                "relative mt-1 block text-sm font-medium leading-tight text-slate-700",
               )}
             >
               {epic.subtitle}
