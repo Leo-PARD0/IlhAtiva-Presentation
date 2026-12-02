@@ -5,7 +5,7 @@ import { EPICS } from "@/utils/presentationData";
 
 export default function EpicTabs({ activeEpic, polo }) {
   return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
       {EPICS.map((epic) => {
         const isActive = activeEpic === epic.id;
         return (

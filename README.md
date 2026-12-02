@@ -46,6 +46,10 @@ O build gera os arquivos estáticos em `dist/`; `npm run preview` os serve local
 
 Edite [`src/config/presentation-speakers.yaml`](./src/config/presentation-speakers.yaml) para definir o orador (`vitoria` ou `leo`) por ato e cena. `defaultSpeaker` define o orador inicial e o usado ao reiniciar a apresentação. Quando uma cena não estiver listada ou tiver um orador inválido, o sistema mantém o orador atual.
 
+## Ato de apresentações e agradecimentos
+
+O Ato 0 começa pela cena de abertura 1.1, segue com os cards de Leonardo e Vitória e termina com os agradecimentos ao SESC, ao Instituto Joga Junto e à Prefeitura de Ilhabela (estabelecimento IETEC). Atualize os dados biográficos e o caminho da foto no array `PRESENTERS` de [`src/utils/presentationData.js`](./src/utils/presentationData.js); enquanto estiverem vazios, os campos aparecem como “A preencher”.
+
 ## Backup local no Windows
 
 Execute `snapshot-project.bat` com dois cliques na raiz deste repositório. O menu pergunta se deseja criar ou restaurar um snapshot; não precisa passar argumentos. Cada cópia do `.bat` opera somente no repositório em cuja raiz está e grava os snapshots em `../_project-snapshots/<nome-do-repositorio>/`.

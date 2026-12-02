@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { actions, usePresentation } from "@/lib/presentationStore";
-import { POLOS, findEpic, findScene } from "@/utils/presentationData";
+import { EPICS, POLOS, findEpic, findScene } from "@/utils/presentationData";
 import TopographicBackground from "@/components/shared/TopographicBackground";
 import ControllerHeader from "@/components/controller/ControllerHeader";
 import PoloSwitch from "@/components/controller/PoloSwitch";
@@ -47,7 +47,7 @@ function ControllerPage() {
         <SectionLabel hint="define a cor do telão">Polo ativo</SectionLabel>
         <PoloSwitch active={state.polo} />
 
-        <SectionLabel hint="4 atos">Épicos</SectionLabel>
+        <SectionLabel hint={`${EPICS.length} atos`}>Épicos</SectionLabel>
         <EpicTabs activeEpic={state.epic} polo={polo} />
 
         <SectionLabel hint={epic.subtitle}>Cenas do ato</SectionLabel>

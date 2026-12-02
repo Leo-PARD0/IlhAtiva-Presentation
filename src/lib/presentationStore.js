@@ -1,5 +1,5 @@
 import { useEffect, useSyncExternalStore } from "react";
-import { EPICS, epicOfScene } from "@/utils/presentationData";
+import { EPICS, epicOfScene, findScene } from "@/utils/presentationData";
 import { DEFAULT_SPEAKER, getConfiguredSpeaker } from "@/utils/presentationSpeakers";
 
 export const STORAGE_KEY = "ilhativa-stage-v1";
@@ -16,7 +16,7 @@ const emptyPersona = () => ({
 });
 
 export const defaultState = {
-  epic: 1,
+  epic: 0,
   scene: "1.1",
   polo: DEFAULT_SPEAKER,
   reveal: 0,
@@ -107,7 +107,13 @@ export function hydrate() {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (raw) {
-      state = { ...defaultState, ...JSON.parse(raw) };
+      const savedState = JSON.parse(raw);
+      const savedScene = findScene(savedState?.scene);
+      state = {
+        ...defaultState,
+        ...savedState,
+        ...(savedScene ? { epic: epicOfScene(savedScene.id).id } : {}),
+      };
       emit();
     }
   } catch {

@@ -1,11 +1,21 @@
 defaultSpeaker: vitoria
 
 epics:
-  "1":
+  "0":
     scenes:
       "1.1": vitoria
+      "0.1": leo
+      "0.2": vitoria
+      "0.3": vitoria
+      "0.4": vitoria
+      "0.5": vitoria
+  "1":
+    scenes:
       "1.2": vitoria
-      "1.3": leo
+      "1.3": vitoria
+      "1.4": vitoria
+      "1.5": vitoria
+      "1.6": leo
   "2":
     scenes:
       "2.1": leo

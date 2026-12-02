@@ -3,9 +3,13 @@ import { cn } from "@/lib/utils";
 import { EPICS } from "@/utils/presentationData";
 import { spring } from "@/utils/motion";
 
-export default function SportProgressBar({ epic = 1, color = "#FF8800", className }) {
+export default function SportProgressBar({ epic = 0, color = "#FF8800", className }) {
   const total = EPICS.length;
-  const progress = ((epic - 1) / (total - 1)) * 100;
+  const activeIndex = Math.max(
+    0,
+    EPICS.findIndex((item) => item.id === epic),
+  );
+  const progress = total > 1 ? (activeIndex / (total - 1)) * 100 : 0;
 
   return (
     <div className={cn("relative px-20 pb-7 pt-4", className)}>
@@ -21,7 +25,7 @@ export default function SportProgressBar({ epic = 1, color = "#FF8800", classNam
 
         {EPICS.map((item, index) => {
           const left = (index / (total - 1)) * 100;
-          const done = index + 1 <= epic;
+          const done = index <= activeIndex;
           return (
             <span
               key={item.id}
@@ -48,9 +52,12 @@ export default function SportProgressBar({ epic = 1, color = "#FF8800", classNam
         </motion.span>
       </div>
 
-      <div className="grid grid-cols-4">
+      <div
+        className="grid"
+        style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}
+      >
         {EPICS.map((item, index) => {
-          const isActive = index + 1 === epic;
+          const isActive = index === activeIndex;
           return (
             <span
               key={item.id}

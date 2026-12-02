@@ -72,7 +72,7 @@ export default function OpeningScene({ polo }) {
           className="mt-8 inline-flex items-center gap-2 rounded bg-[#F5F4F0]/90 px-2 py-0.5 text-sm font-bold uppercase tracking-[0.12em] text-slate-900 backdrop-blur-sm [text-shadow:0_1px_2px_rgba(255,255,255,1)]"
         >
           <span className="h-1.5 w-1.5 rounded-full" style={{ background: active.color }} />
-          Ato 1 · O Jogo Travado
+          Ato 0 · Apresentações e agradecimentos
         </motion.p>
       </motion.div>
 

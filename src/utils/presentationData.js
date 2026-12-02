@@ -24,6 +24,37 @@ export const POLOS = {
   },
 };
 
+export const PRESENTERS = [
+  {
+    sceneId: "0.1",
+    name: "Leonardo",
+    polo: "leo",
+    photo: null,
+    age: null,
+    role: null,
+    education: null,
+  },
+  {
+    sceneId: "0.2",
+    name: "Vitória",
+    polo: "vitoria",
+    photo: null,
+    age: null,
+    role: null,
+    education: null,
+  },
+];
+
+export const ACKNOWLEDGMENTS = [
+  { sceneId: "0.3", name: "SESC" },
+  { sceneId: "0.4", name: "Instituto Joga Junto" },
+  {
+    sceneId: "0.5",
+    name: "Prefeitura de Ilhabela",
+    establishment: "IETEC",
+  },
+];
+
 export const IMAGES = {
   hero: "/images/hero-court.svg",
   sketchPhones: "/images/sketch-phones.svg",
@@ -154,10 +185,10 @@ export const PERSONA_FIELDS = [
 
 export const EPICS = [
   {
-    id: 1,
-    label: "Ato 1",
-    title: "O Jogo Travado",
-    subtitle: "Problema & Pesquisa",
+    id: 0,
+    label: "Ato 0",
+    title: "Apresentações e agradecimentos",
+    subtitle: "Abertura & reconhecimento",
     scenes: [
       {
         id: "1.1",
@@ -166,14 +197,72 @@ export const EPICS = [
         hint: "Standby · mapa de Ilhabela",
       },
       {
+        id: "0.1",
+        code: "0.1",
+        title: "Leonardo",
+        hint: "Apresentação",
+      },
+      {
+        id: "0.2",
+        code: "0.2",
+        title: "Vitória",
+        hint: "Apresentação",
+      },
+      {
+        id: "0.3",
+        code: "0.3",
+        title: "SESC",
+        hint: "Agradecimento",
+      },
+      {
+        id: "0.4",
+        code: "0.4",
+        title: "Instituto Joga Junto",
+        hint: "Agradecimento",
+      },
+      {
+        id: "0.5",
+        code: "0.5",
+        title: "Prefeitura de Ilhabela",
+        hint: "Estabelecimento IETEC · agradecimento",
+      },
+    ],
+  },
+  {
+    id: 1,
+    label: "Ato 1",
+    title: "O que é UX?",
+    subtitle: "Experiência & problema",
+    scenes: [
+      {
         id: "1.2",
         code: "1.2",
-        title: "A Hipótese",
-        hint: "Foto + fala da Vitória",
+        title: "O que é UX?",
+        hint: "Pergunta de abertura · explicação da palestrante",
       },
       {
         id: "1.3",
         code: "1.3",
+        title: "UX além das telas",
+        hint: "Quatro exemplos do cotidiano",
+        steps: 4,
+        revealLabels: ["o carro", "esta apresentação", "a praça", "o café"],
+      },
+      {
+        id: "1.4",
+        code: "1.4",
+        title: "Dificuldades vividas",
+        hint: "Experiências da Vitória como esportista na ilha",
+      },
+      {
+        id: "1.5",
+        code: "1.5",
+        title: "A Hipótese",
+        hint: "Foto + fala da Vitória",
+      },
+      {
+        id: "1.6",
+        code: "1.6",
         title: "A Realidade em Dados",
         hint: "Big numbers sob comando",
         steps: METRICS.length,
