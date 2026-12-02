@@ -2,8 +2,10 @@ import { motion } from "framer-motion";
 import PhoneMockup from "@/utils/PhoneMockup";
 import { POLOS, STORIES, UX_TAGS } from "@/utils/presentationData";
 import { cardVariants, staggerContainer } from "@/utils/motion";
+import { useStageAnimationsEnabled } from "@/components/stage/StageAnimationContext";
 
 export default function PrototypeScene({ story = 0, polo }) {
+  const animationsEnabled = useStageAnimationsEnabled();
   const current = STORIES[story] ?? STORIES[0];
   const accent = POLOS[polo]?.color ?? POLOS.leo.color;
 
@@ -12,12 +14,12 @@ export default function PrototypeScene({ story = 0, polo }) {
       <motion.div
         variants={staggerContainer(0.08)}
         initial="hidden"
-        animate="show"
+        animate={animationsEnabled ? "show" : "hidden"}
         className="absolute left-16 top-1/2 w-[300px] -translate-y-1/2"
       >
         <motion.p
           variants={cardVariants}
-          className="text-[10px] uppercase tracking-[0.32em] text-[#0B2027]/30"
+          className="text-[10px] uppercase tracking-[0.32em] text-[#0C2127]/30"
         >
           Ato 4 · MVP 4.3
         </motion.p>
@@ -29,7 +31,7 @@ export default function PrototypeScene({ story = 0, polo }) {
         </motion.h2>
         <motion.p
           variants={cardVariants}
-          className="mt-4 text-sm leading-relaxed text-[#0B2027]/40"
+          className="mt-4 text-sm leading-relaxed text-[#0C2127]/40"
         >
           Navegação livre. O telão acompanha a tela do protótipo enquanto a conversa
           acontece.
@@ -40,7 +42,7 @@ export default function PrototypeScene({ story = 0, polo }) {
           style={{ background: `${accent}14`, color: accent }}
         >
           <span className="h-1.5 w-1.5 rounded-full bg-current" />
-          {current.proto.split("/").pop()}
+          {current.proto?.split("/").pop() ?? "Sem rota de protótipo"}
         </motion.div>
       </motion.div>
 
@@ -55,12 +57,12 @@ export default function PrototypeScene({ story = 0, polo }) {
       <motion.div
         variants={staggerContainer(0.08, 0.15)}
         initial="hidden"
-        animate="show"
+        animate={animationsEnabled ? "show" : "hidden"}
         className="absolute right-16 top-1/2 w-[352px] -translate-y-1/2"
       >
         <motion.p
           variants={cardVariants}
-          className="text-[10px] uppercase tracking-[0.32em] text-[#0B2027]/30"
+          className="text-[10px] uppercase tracking-[0.32em] text-[#0C2127]/30"
         >
           Experiência do esportista
         </motion.p>
@@ -72,7 +74,7 @@ export default function PrototypeScene({ story = 0, polo }) {
             <motion.div
               key={tag.label}
               variants={cardVariants}
-              className="rounded-2xl border border-[#0B2027]/10 bg-[#0B2027]/[0.03] px-4 py-2.5"
+              className="rounded-2xl border border-[#0C2127]/10 bg-[#0C2127]/[0.03] px-4 py-2.5"
             >
               <p
                 className="font-display text-sm font-semibold"
@@ -80,7 +82,7 @@ export default function PrototypeScene({ story = 0, polo }) {
               >
                 {tag.label}
               </p>
-              <p className="mt-0.5 text-xs text-[#0B2027]/40">{tag.note}</p>
+              <p className="mt-0.5 text-xs text-[#0C2127]/40">{tag.note}</p>
             </motion.div>
           ))}
         </div>

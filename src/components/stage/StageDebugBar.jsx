@@ -53,12 +53,19 @@ function Btn({ active, color, onClick, children }) {
     <button
       onClick={onClick}
       className={cn(
-        "flex min-h-8 items-center gap-1 rounded-lg border px-2.5 text-[11px] font-semibold transition",
+        "flex min-h-8 items-center gap-1 rounded-control border px-2.5 text-[11px] font-semibold transition",
         active
-          ? "border-transparent text-[#0B2027]"
-          : "border-[#0B2027]/15 text-[#0B2027]/60 hover:border-[#0B2027]/35 hover:text-[#0B2027]",
+          ? "border-transparent text-petrol"
+          : "border-border-subtle bg-surface-base text-text-secondary hover:border-border-default hover:text-petrol",
       )}
-      style={active ? { background: color ?? "#FFFFFF" } : undefined}
+      style={
+        active
+          ? {
+              background: color ?? "#FEFEFE",
+              color: color === POLOS.vitoria.color ? POLOS.vitoria.foreground : "#0C2127",
+            }
+          : undefined
+      }
     >
       {children}
     </button>
@@ -68,7 +75,7 @@ function Btn({ active, color, onClick, children }) {
 function Row({ label, children }) {
   return (
     <div className="mt-2.5 flex items-start gap-2">
-      <span className="mt-2 w-11 shrink-0 text-[9px] font-bold uppercase tracking-[0.18em] text-[#0B2027]/30">
+      <span className="mt-2 w-11 shrink-0 text-[9px] font-bold uppercase tracking-[0.18em] text-[#0C2127]/30">
         {label}
       </span>
       <div className="flex flex-wrap gap-1.5">{children}</div>
@@ -100,28 +107,28 @@ export default function StageDebugBar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
             transition={spring}
-            className="w-[452px] rounded-2xl border-2 border-[#0B2027] bg-[#F5F5F0] p-3 text-[#0B2027] shadow-[4px_4px_0px_#0B2027]"
+            className="w-[452px] rounded-card border border-border-subtle bg-surface-base p-3 text-petrol shadow-card"
           >
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-[#0B2027]/45">
+                <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-[#0C2127]/45">
                   Barra de teste
                 </p>
-                <p className="mt-0.5 text-[11px] text-[#0B2027]/35">
+                <p className="mt-0.5 text-[11px] text-[#0C2127]/35">
                   MVP {scene.code} · {scene.title}
                 </p>
               </div>
               <div className="flex items-center gap-1.5">
                 <button
                   onClick={actions.reset}
-                  className="rounded-lg border border-[#0B2027]/15 px-2 py-1.5 text-[9px] font-bold uppercase tracking-[0.16em] text-[#0B2027]/40 hover:text-[#0B2027]"
+                  className="rounded-lg border border-[#0C2127]/15 px-2 py-1.5 text-[9px] font-bold uppercase tracking-[0.16em] text-[#0C2127]/40 hover:text-[#0C2127]"
                 >
                   reiniciar
                 </button>
                 <button
                   onClick={() => setOpen(false)}
                   aria-label="Fechar barra de teste"
-                  className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#0B2027]/15 text-[#0B2027]/50 hover:text-[#0B2027]"
+                  className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#0C2127]/15 text-[#0C2127]/50 hover:text-[#0C2127]"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -172,13 +179,21 @@ export default function StageDebugBar() {
             </Row>
 
             <Row label="Ações">
-              <Btn color={polo.color} onClick={() => actions.revealNext(METRICS.length)}>
+              <Btn
+                color={polo.color}
+                onClick={() =>
+                  actions.revealNext(
+                    scene.steps ?? METRICS.length,
+                    scene.id === "3.1" ? (state.reveal >= 2 ? "leo" : "vitoria") : undefined,
+                  )
+                }
+              >
                 + revelar
               </Btn>
               <Btn color={POLOS.vitoria.color} onClick={fillPersonas}>
                 preencher personas
               </Btn>
-              <Btn active={state.breath} color="#FFD166" onClick={actions.toggleBreath}>
+              <Btn active={state.breath} color="#FFB200" onClick={actions.toggleBreath}>
                 modo respiro
               </Btn>
             </Row>
@@ -203,7 +218,7 @@ export default function StageDebugBar() {
 
       <button
         onClick={() => setOpen((current) => !current)}
-        className="flex items-center gap-2 rounded-full border-2 border-[#0B2027] bg-[#FFD166] px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#0B2027] shadow-[3px_3px_0px_#0B2027] transition hover:translate-y-0.5"
+        className="flex items-center gap-2 rounded-control border border-border-subtle bg-victoria px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-text-inverse shadow-button transition hover:translate-y-0.5"
       >
         <Bug className="h-3.5 w-3.5" style={{ color: polo.color }} />
         {open ? "fechar teste" : "testar telão"}

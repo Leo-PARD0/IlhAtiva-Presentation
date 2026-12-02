@@ -1,0 +1,23 @@
+# Exemplos para a apresentação. Substituir por dados reais da pesquisa quando disponíveis.
+stories:
+  - id: s1
+    question: "O que pode fazer você desistir de ir até uma quadra?"
+    answer: "Eu saio de casa sem saber se a quadra tá livre. Quando chego, tem fila."
+    person: "Camila, 29 · vôlei de areia · Praia Grande"
+    userStory: "Como esportista que joga depois do trabalho, quero saber em tempo real se o espaço está livre, para não perder a viagem."
+    feature: "Status ao vivo dos espaços + reserva de horário"
+    route: "/mapa"
+  - id: s2
+    question: "O que costuma dificultar a organização de uma partida?"
+    answer: "A gente marca no grupo, mas ninguém sabe quem levou a rede."
+    person: "Diego, 34 · futebol society · Perequê"
+    userStory: "Como organizador da pelada, quero combinar o jogo e dividir o material, para o grupo não desistir no meio do caminho."
+    feature: "Grupos, escalação e checklist de material"
+    route: "/ativos/novo"
+  - id: s3
+    question: "O que torna difícil começar a praticar um esporte novo?"
+    answer: "Queria começar no basquete, mas não conheço ninguém que jogue no meu horário."
+    person: "Rafa, 22 · basquete · Itaquanduba"
+    userStory: "Como iniciante, quero encontrar grupos do meu nível e horário, para entrar em quadra sem constrangimento."
+    feature: "Match por nível + convites abertos"
+    route: "/"

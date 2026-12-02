@@ -12,20 +12,20 @@ export default function PoloSwitch({ active }) {
             key={polo.id}
             onClick={() => actions.setPolo(polo.id)}
             className={cn(
-              "relative min-h-[72px] overflow-hidden rounded-2xl border-2 p-3 text-left transition",
+              "relative min-h-[72px] overflow-hidden rounded-card border p-3 text-left transition",
               isActive
-                ? "shadow-[3px_3px_0px_#0B2027]"
-                : "border-[#0B2027]/15 bg-white hover:border-[#0B2027]/40",
+                ? "shadow-card"
+                : "border-border-subtle bg-surface-base hover:border-border-default",
             )}
             style={
               isActive
-                ? { background: `${polo.color}1F`, borderColor: polo.color }
+                ? { background: polo.soft, borderColor: polo.color }
                 : undefined
             }
           >
             <span
               className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em]"
-              style={{ color: isActive ? polo.color : "rgba(11, 32, 39,0.35)" }}
+              style={{ color: isActive ? polo.color : "var(--text-secondary)" }}
             >
               <span
                 className="h-2 w-2 rounded-full"
@@ -33,7 +33,7 @@ export default function PoloSwitch({ active }) {
               />
               {polo.name}
             </span>
-            <span className="mt-1 block text-[11px] leading-tight text-[#0B2027]/45">
+            <span className="mt-1 block text-[11px] leading-tight text-text-secondary">
               {polo.role}
             </span>
           </button>

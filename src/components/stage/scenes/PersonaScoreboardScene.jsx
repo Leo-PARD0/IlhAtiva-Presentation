@@ -3,23 +3,30 @@ import { cn } from "@/lib/utils";
 import KineticCard from "@/utils/KineticCard";
 import { POLOS } from "@/utils/presentationData";
 import { elastic, spring } from "@/utils/motion";
+import { useStageAnimationsEnabled } from "@/components/stage/StageAnimationContext";
 
 function Field({ label, value, big }) {
+  const animationsEnabled = useStageAnimationsEnabled();
+
   return (
     <div>
-      <p className="text-[10px] uppercase tracking-[0.3em] text-[#0B2027]/25">{label}</p>
+      <p className="text-[10px] uppercase tracking-[0.3em] text-[#0C2127]/25">{label}</p>
       <AnimatePresence mode="wait">
         <motion.p
           key={value || `empty-${label}`}
           initial={{ opacity: 0, scale: 0.6, y: 10 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
+          animate={
+            animationsEnabled
+              ? { opacity: 1, scale: 1, y: 0 }
+              : { opacity: 0, scale: 0.6, y: 10 }
+          }
           exit={{ opacity: 0, scale: 0.92 }}
           transition={elastic}
           className={cn(
             "mt-1.5 font-display leading-tight",
             big ? "text-[2.9rem] font-extrabold tracking-[-0.02em]" : "text-xl font-semibold",
           )}
-          style={{ color: value ? "#0B2027" : "rgba(11, 32, 39,0.35)" }}
+          style={{ color: value ? "#0C2127" : "rgba(12, 33, 39,0.35)" }}
         >
           {value || "—"}
         </motion.p>
@@ -29,6 +36,7 @@ function Field({ label, value, big }) {
 }
 
 function PersonaCard({ persona, index, color }) {
+  const animationsEnabled = useStageAnimationsEnabled();
   const level = Math.max(0, Math.min(100, Number(persona.frustration) || 0));
   const empty =
     !persona.name && !persona.sport && !persona.frequency && !persona.barreira;
@@ -45,7 +53,7 @@ function PersonaCard({ persona, index, color }) {
         >
           Perfil 0{index + 1}
         </span>
-        <span className="text-[10px] uppercase tracking-[0.28em] text-[#0B2027]/25">
+        <span className="text-[10px] uppercase tracking-[0.28em] text-[#0C2127]/25">
           {empty ? "ficha em branco" : "ao vivo"}
         </span>
       </div>
@@ -59,23 +67,23 @@ function PersonaCard({ persona, index, color }) {
 
         <div>
           <div className="flex items-baseline justify-between">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-[#0B2027]/25">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-[#0C2127]/25">
               Barra de frustração
             </p>
             <span
               className="font-display text-sm font-bold"
-              style={{ color: level ? color : "rgba(11, 32, 39,0.35)" }}
+              style={{ color: level ? color : "rgba(12, 33, 39,0.35)" }}
             >
               {level}%
             </span>
           </div>
-          <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-[#0B2027]/10">
+          <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-[#0C2127]/10">
             <motion.div
               className="h-full rounded-full"
               style={{ background: `linear-gradient(90deg, ${color}77, ${color})` }}
               initial={false}
-              animate={{ width: `${level}%` }}
-              transition={spring}
+              animate={{ width: animationsEnabled ? `${level}%` : "0%" }}
+              transition={animationsEnabled ? spring : { duration: 0 }}
             />
           </div>
         </div>
@@ -90,7 +98,7 @@ function PersonaCard({ persona, index, color }) {
             className="pointer-events-none absolute inset-0 rounded-3xl"
             style={{ boxShadow: `inset 0 0 0 2px ${color}` }}
             initial={{ opacity: 0.9 }}
-            animate={{ opacity: 0 }}
+            animate={{ opacity: animationsEnabled ? 0 : 0.9 }}
             transition={{ duration: 1.2 }}
           />
         )}
@@ -106,14 +114,14 @@ export default function PersonaScoreboardScene({ personas = [] }) {
     <div className="flex h-full flex-col px-20 pb-2">
       <div className="flex shrink-0 items-end justify-between">
         <div>
-          <p className="text-[10px] uppercase tracking-[0.34em] text-[#0B2027]/30">
+          <p className="text-[10px] uppercase tracking-[0.34em] text-[#0C2127]/30">
             Dinâmica com a plateia · ao vivo
           </p>
           <h2 className="mt-3 font-display text-[3.4rem] font-extrabold leading-none tracking-[-0.03em]">
             Quem entra em quadra
           </h2>
         </div>
-        <p className="max-w-xs text-right text-sm leading-relaxed text-[#0B2027]/35">
+        <p className="max-w-xs text-right text-sm leading-relaxed text-[#0C2127]/35">
           Duas fichas de atleta em branco. A plateia dita, o telão preenche.
         </p>
       </div>

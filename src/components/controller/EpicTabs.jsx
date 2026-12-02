@@ -13,17 +13,20 @@ export default function EpicTabs({ activeEpic, polo }) {
             key={epic.id}
             onClick={() => actions.setEpic(epic.id)}
             className={cn(
-              "relative min-h-[84px] overflow-hidden rounded-2xl border px-3 py-2.5 text-left transition",
+              "relative min-h-[84px] overflow-hidden rounded-card border px-3 py-2.5 text-left transition",
               isActive
-                ? "border-transparent text-[#0B2027]"
-                : "border-[#0B2027]/10 bg-[#0B2027]/[0.02] text-[#0B2027]/70 hover:border-[#0B2027]/20",
+                ? "border-transparent text-petrol"
+                : "border-border-subtle bg-surface-base text-text-secondary hover:border-border-default",
             )}
           >
             {isActive ? (
               <motion.span
                 layoutId="epic-tab"
                 className="absolute inset-0"
-                style={{ background: polo.gradient }}
+                style={{
+                  background: polo.soft,
+                  boxShadow: `inset 0 0 0 1px ${polo.color}`,
+                }}
                 transition={{ type: "spring", stiffness: 350, damping: 25 }}
               />
             ) : null}
@@ -36,7 +39,7 @@ export default function EpicTabs({ activeEpic, polo }) {
             <span
               className={cn(
                 "relative mt-1 block text-[10px] leading-tight",
-                isActive ? "text-[#0B2027]/60" : "text-[#0B2027]/30",
+                isActive ? "text-text-secondary" : "text-text-tertiary",
               )}
             >
               {epic.subtitle}

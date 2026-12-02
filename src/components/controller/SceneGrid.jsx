@@ -11,21 +11,21 @@ export default function SceneGrid({ epic, activeScene, polo }) {
             key={scene.id}
             onClick={() => actions.setScene(scene.id)}
             className={cn(
-              "relative min-h-[92px] rounded-2xl border p-3.5 text-left transition",
+              "relative min-h-[92px] rounded-card border p-3.5 text-left transition",
               isActive
                 ? "border-transparent"
-                : "border-[#0B2027]/10 bg-[#0B2027]/[0.02] hover:border-[#0B2027]/20",
+                : "border-border-subtle bg-surface-base hover:border-border-default",
             )}
             style={
               isActive
-                ? { background: `${polo.color}1A`, boxShadow: `inset 0 0 0 1.5px ${polo.color}` }
+                ? { background: polo.soft, boxShadow: `inset 0 0 0 1px ${polo.color}` }
                 : undefined
             }
           >
             <div className="flex items-center justify-between">
               <span
                 className="font-mono text-[10px] uppercase tracking-[0.2em]"
-                style={{ color: isActive ? polo.color : "rgba(11, 32, 39,0.3)" }}
+                style={{ color: isActive ? polo.color : "rgba(12, 33, 39,0.3)" }}
               >
                 MVP {scene.code}
               </span>
@@ -45,7 +45,7 @@ export default function SceneGrid({ epic, activeScene, polo }) {
             <p className="mt-1.5 font-display text-base font-semibold leading-tight">
               {scene.title}
             </p>
-            <p className="mt-1 text-[11px] leading-tight text-[#0B2027]/35">{scene.hint}</p>
+            <p className="mt-1 text-[11px] leading-tight text-text-tertiary">{scene.hint}</p>
           </button>
         );
       })}

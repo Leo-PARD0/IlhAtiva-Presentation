@@ -2,87 +2,157 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  :root {
-    --surface-light: #F5F5F0;
-    --petrol: #0B2027;
-    --petrol-deep: #0A3D44;
-    --victoria: #FF8800;
-    --leo: #1AB394;
-    --territory: #177A6E;
-    --sun: #FFD166;
-    --background: 60 20% 95.1%;
-    --foreground: 197 56% 9.8%;
-    --card: 60 20% 95.1%;
-    --card-foreground: 197 56% 9.8%;
-    --popover: 60 20% 95.1%;
-    --popover-foreground: 197 56% 9.8%;
-    --primary: 197 56% 9.8%;
-    --primary-foreground: 60 20% 95.1%;
-    --secondary: 168 75% 40.2%;
-    --secondary-foreground: 197 56% 9.8%;
-    --muted: 60 20% 91%;
-    --muted-foreground: 197 25% 35%;
-    --accent: 42 100% 70%;
-    --accent-foreground: 197 56% 9.8%;
-    --destructive: 32 100% 50%;
-    --destructive-foreground: 196 56% 10%;
-    --border: 197 56% 9.8%;
-    --input: 197 56% 9.8%;
-    --ring: 168 75% 40.2%;
-    --chart-1: 32 100% 50%;
-    --chart-2: 168 75% 40.2%;
-    --chart-3: 173 68% 28.4%;
-    --chart-4: 42 100% 70%;
-    --chart-5: 197 56% 9.8%;
-    --radius: 0.5rem;
-    --font-heading: "Sora", ui-sans-serif, system-ui, sans-serif;
-    --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
-    --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-    --sidebar-background: 60 20% 95.1%;
-    --sidebar-foreground: 197 56% 9.8%;
-    --sidebar-primary: 197 56% 9.8%;
-    --sidebar-primary-foreground: 60 20% 95.1%;
-    --sidebar-accent: 42 100% 70%;
-    --sidebar-accent-foreground: 197 56% 9.8%;
-    --sidebar-border: 197 56% 9.8%;
-    --sidebar-ring: 168 75% 40.2%;
-  }
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/inter-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
 
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Rubik";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 900;
+  src: url("/fonts/rubik-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Rubik";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 900;
+  src: url("/fonts/rubik-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@layer base {
+  :root,
   .dark {
+    --surface-light: #F5F5F0;
+    --surface-light-rgb: 245 245 240;
+    --surface-base: #FEFEFE;
+    --surface-base-rgb: 254 254 254;
+    --surface-base2: #F5F5F0;
+    --surface-menu: #1C424A;
+    --surface-menu-rgb: 28 66 74;
+    --container-primary: #FAF4EB;
+    --container-primary-rgb: 250 244 235;
+    --container-secondary: #F2FDFC;
+    --container-secondary-rgb: 242 253 252;
+    --container-accent: #F8F3E7;
+    --container-accent-rgb: 248 243 231;
+
+    --text-primary: #0C2127;
+    --text-primary-rgb: 12 33 39;
+    --text-secondary: #256374;
+    --text-secondary-rgb: 37 99 116;
+    --text-tertiary: #40A6BF;
+    --text-tertiary-rgb: 64 166 191;
+    --text-inverse: #EDF5F7;
+    --text-inverse-rgb: 237 245 247;
+
+    --brand-primary: #FF8800;
+    --brand-primary-rgb: 255 136 0;
+    --brand-primary-strong: #CC6D00;
+    --brand-primary-strong-rgb: 204 109 0;
+    --brand-primary-subtle: #FFE7CC;
+    --brand-primary-subtle-rgb: 255 231 204;
+    --brand-secondary: #19E6CE;
+    --brand-secondary-rgb: 25 230 206;
+    --brand-accent: #FFB200;
+    --brand-accent-rgb: 255 178 0;
+    --success: #15C1AD;
+    --success-rgb: 21 193 173;
+    --error: #C52020;
+    --error-rgb: 197 32 32;
+    --border-subtle: #D9D9BF;
+    --border-subtle-rgb: 217 217 191;
+    --border-default: #C6C69F;
+    --border-default-rgb: 198 198 159;
+    --border-strong: #9F9F60;
+    --border-strong-rgb: 159 159 96;
+
+    --petrol: var(--text-primary);
+    --petrol-rgb: var(--text-primary-rgb);
+    --petrol-deep: var(--surface-menu);
+    --petrol-deep-rgb: var(--surface-menu-rgb);
+    --victoria: var(--brand-primary);
+    --victoria-rgb: var(--brand-primary-rgb);
+    --leo: var(--brand-secondary);
+    --leo-rgb: var(--brand-secondary-rgb);
+    --territory: var(--surface-menu);
+    --territory-rgb: var(--surface-menu-rgb);
+    --sun: var(--brand-accent);
+    --sun-rgb: var(--brand-accent-rgb);
+
     --background: 60 20% 95.1%;
-    --foreground: 197 56% 9.8%;
-    --card: 60 20% 95.1%;
-    --card-foreground: 197 56% 9.8%;
-    --popover: 60 20% 95.1%;
-    --popover-foreground: 197 56% 9.8%;
-    --primary: 197 56% 9.8%;
-    --primary-foreground: 60 20% 95.1%;
-    --secondary: 168 75% 40.2%;
-    --secondary-foreground: 197 56% 9.8%;
-    --muted: 60 20% 91%;
-    --muted-foreground: 197 25% 35%;
-    --accent: 42 100% 70%;
-    --accent-foreground: 197 56% 9.8%;
-    --destructive: 32 100% 50%;
-    --destructive-foreground: 196 56% 10%;
-    --border: 197 56% 9.8%;
-    --input: 197 56% 9.8%;
-    --ring: 168 75% 40.2%;
+    --foreground: 193.3 52.9% 10%;
+    --card: 0 0% 99.6%;
+    --card-foreground: 193.3 52.9% 10%;
+    --popover: 0 0% 99.6%;
+    --popover-foreground: 193.3 52.9% 10%;
+    --primary: 32 100% 50%;
+    --primary-foreground: 192 38.5% 94.9%;
+    --secondary: 173 80.4% 50%;
+    --secondary-foreground: 193.3 52.9% 10%;
+    --muted: 36 60% 95.1%;
+    --muted-foreground: 192.9 51.6% 30%;
+    --accent: 41.9 100% 50%;
+    --accent-foreground: 193.3 52.9% 10%;
+    --destructive: 0 72.1% 44.9%;
+    --destructive-foreground: 192 38.5% 94.9%;
+    --border: 60 25.5% 80%;
+    --input: 60 25.5% 70%;
+    --ring: 173 80.4% 50%;
     --chart-1: 32 100% 50%;
-    --chart-2: 168 75% 40.2%;
-    --chart-3: 173 68% 28.4%;
-    --chart-4: 42 100% 70%;
-    --chart-5: 197 56% 9.8%;
-    --sidebar-background: 60 20% 95.1%;
-    --sidebar-foreground: 197 56% 9.8%;
-    --sidebar-primary: 197 56% 9.8%;
-    --sidebar-primary-foreground: 60 20% 95.1%;
-    --sidebar-accent: 42 100% 70%;
-    --sidebar-accent-foreground: 197 56% 9.8%;
-    --sidebar-border: 197 56% 9.8%;
-    --sidebar-ring: 168 75% 40.2%;
+    --chart-2: 173 80.4% 50%;
+    --chart-3: 190.4 45.1% 20%;
+    --chart-4: 41.9 100% 50%;
+    --chart-5: 193.3 52.9% 10%;
+
+    --radius: 0.75rem;
+    --radius-card: 0.625rem;
+    --radius-control: 1.25rem;
+    --radius-full: 9999px;
+
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-2-5: 0.625rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+
+    --shadow-button: 0 4px 4px rgba(0, 0, 0, 0.18), 0 8px 16px rgba(0, 0, 0, 0.12);
+    --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.18);
+    --shadow-menu: 0 -10px 18px rgba(0, 0, 0, 0.24);
+
+    --font-heading: "Rubik", "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Rubik", "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+    --sidebar-background: 190.4 45.1% 20%;
+    --sidebar-foreground: 192 38.5% 94.9%;
+    --sidebar-primary: 32 100% 50%;
+    --sidebar-primary-foreground: 192 38.5% 94.9%;
+    --sidebar-accent: 173 80.4% 50%;
+    --sidebar-accent-foreground: 193.3 52.9% 10%;
+    --sidebar-border: 190.4 45.1% 30%;
+    --sidebar-ring: 173 80.4% 50%;
   }
 }
 
@@ -94,6 +164,6 @@
   body {
     @apply bg-background text-foreground font-body;
     background-color: var(--surface-light);
-    color: var(--petrol);
+    color: var(--text-primary);
   }
 }

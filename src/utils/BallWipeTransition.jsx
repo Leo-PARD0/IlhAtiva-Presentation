@@ -1,15 +1,67 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useAnimationControls } from "framer-motion";
 
-export default function BallWipeTransition({ trigger }) {
+export default function BallWipeTransition({ trigger, onCover, onExit }) {
   const [activeTrigger, setActiveTrigger] = useState(null);
+  const controls = useAnimationControls();
+  const initialBallState = {
+    y: -1050,
+    rotate: -250,
+    scaleX: 0.85,
+    scaleY: 1.1,
+  };
+  const coverScale =
+    typeof window === "undefined"
+      ? 30
+      : Math.max(30, (window.innerWidth / 170) * 1.02, (window.innerHeight / 85) * 1.02);
 
   useEffect(() => {
     if (!trigger) return undefined;
     setActiveTrigger(trigger);
-    const timeout = setTimeout(() => setActiveTrigger(null), 1550);
-    return () => clearTimeout(timeout);
+    return undefined;
   }, [trigger]);
+
+  useEffect(() => {
+    if (activeTrigger === null) return undefined;
+
+    let cancelled = false;
+    controls.set(initialBallState);
+
+    const animateBall = async () => {
+      await controls.start({
+        y: [-1050, 0, 0, -170, 0],
+        rotate: [-250, 0, 28, 180, 420],
+        scaleX: [0.85, 1, 1.15, 0.96, coverScale],
+        scaleY: [1.1, 1, 0.85, 1.05, coverScale],
+        transition: {
+          duration: 1.14,
+          times: [0, 0.32 / 0.76, 0.38 / 0.76, 0.53 / 0.76, 1],
+          ease: ["easeIn", "linear", "easeOut", "easeIn"],
+        },
+      });
+
+      if (cancelled) return;
+      onCover?.(activeTrigger);
+
+      await controls.start({
+        rotate: 540,
+        scaleX: 0,
+        scaleY: 0,
+        transition: { duration: 0.36, ease: "easeOut" },
+      });
+
+      if (!cancelled) {
+        onExit?.(activeTrigger);
+        setActiveTrigger((current) => (current === activeTrigger ? null : current));
+      }
+    };
+
+    animateBall();
+    return () => {
+      cancelled = true;
+      controls.stop();
+    };
+  }, [activeTrigger, controls, coverScale, onCover, onExit]);
 
   return (
     <AnimatePresence>
@@ -26,23 +78,8 @@ export default function BallWipeTransition({ trigger }) {
             <motion.div
               aria-hidden="true"
               className="h-[180px] w-[180px]"
-              initial={{
-                y: -1050,
-                rotate: -250,
-                scaleX: 0.85,
-                scaleY: 1.1,
-              }}
-              animate={{
-                y: [-1050, 0, 0, -170, 0, 0],
-                rotate: [-250, 0, 28, 180, 420, 540],
-                scaleX: [0.85, 1, 1.15, 0.96, 30, 0],
-                scaleY: [1.1, 1, 0.85, 1.05, 30, 0],
-              }}
-              transition={{
-                duration: 1.5,
-                times: [0, 0.32, 0.38, 0.53, 0.76, 1],
-                ease: ["easeIn", "linear", "easeOut", "easeIn", "easeOut"],
-              }}
+              initial={initialBallState}
+              animate={controls}
             >
               <svg viewBox="0 0 180 180" className="h-full w-full">
                 <defs>
@@ -55,13 +92,13 @@ export default function BallWipeTransition({ trigger }) {
                   cy="90"
                   r="85"
                   fill="#FF8800"
-                  stroke="#0B2027"
+                  stroke="#0C2127"
                   strokeWidth="5"
                 />
                 <g
                   clipPath="url(#basketball-shape)"
                   fill="none"
-                  stroke="#0B2027"
+                  stroke="#0C2127"
                   strokeWidth="5"
                   strokeLinecap="round"
                 >

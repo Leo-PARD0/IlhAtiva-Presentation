@@ -10,7 +10,7 @@ export default function SportProgressBar({ epic = 1, color = "#FF8800", classNam
   return (
     <div className={cn("relative px-20 pb-7 pt-4", className)}>
       <div className="relative h-12">
-        <div className="absolute inset-x-0 top-7 h-[3px] rounded-full bg-[#0B2027]/10" />
+        <div className="absolute inset-x-0 top-7 h-[3px] rounded-full bg-[#0C2127]/10" />
         <motion.div
           className="absolute left-0 top-7 h-[3px] rounded-full"
           style={{ background: color }}
@@ -29,7 +29,7 @@ export default function SportProgressBar({ epic = 1, color = "#FF8800", classNam
               style={{
                 left: `${left}%`,
                 background: done ? color : "#F5F5F0",
-                boxShadow: "0 0 0 2px #0B2027",
+                boxShadow: "0 0 0 2px #D9D9BF",
               }}
             />
           );
@@ -42,7 +42,7 @@ export default function SportProgressBar({ epic = 1, color = "#FF8800", classNam
           transition={spring}
         >
           <span
-            className="block h-3.5 w-3.5 rounded-full border-2 border-[#0B2027]"
+            className="block h-3.5 w-3.5 rounded-full border-2 border-border-default"
             style={{ background: color }}
           />
         </motion.span>
@@ -56,7 +56,7 @@ export default function SportProgressBar({ epic = 1, color = "#FF8800", classNam
               key={item.id}
               className={cn(
                 "text-[10px] uppercase tracking-[0.2em] transition-colors",
-                isActive ? "font-semibold text-[#0B2027]" : "text-[#0B2027]/25",
+                isActive ? "font-semibold text-[#0C2127]" : "text-[#0C2127]/25",
               )}
               style={isActive ? { color } : undefined}
             >

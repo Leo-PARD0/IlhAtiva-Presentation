@@ -23,7 +23,7 @@ export default function GroupScreen() {
 
   return (
     <PrototypeShell subtitle="Seu grupo" title="Pelada do Perequê" activeTab="groups">
-      <div className="rounded-2xl border-2 border-[#0B2027] bg-[#0A3D44] p-4 text-[#F5F5F0] shadow-[4px_4px_0px_#0B2027]">
+      <div className="rounded-card bg-surface-menu p-4 text-text-inverse shadow-card">
         <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#F5F5F0]/75">
           <Clock className="h-3 w-3" />
           Hoje · 19h30
@@ -49,7 +49,7 @@ export default function GroupScreen() {
         </div>
       </div>
 
-      <p className="mt-4 text-[9px] font-semibold uppercase tracking-[0.22em] text-[#0B2027]/35">
+      <p className="mt-4 text-[9px] font-semibold uppercase tracking-[0.22em] text-[#0C2127]/35">
         Material do jogo
       </p>
       <div className="mt-2 space-y-1.5">
@@ -59,14 +59,14 @@ export default function GroupScreen() {
             <button
               key={item.id}
               onClick={() => toggle(item.id)}
-              className="flex w-full items-center justify-between rounded-xl border border-[#0B2027]/10 bg-white px-3 py-2.5 text-left shadow-sm"
+              className="flex w-full items-center justify-between rounded-xl border border-[#0C2127]/10 bg-white px-3 py-2.5 text-left shadow-sm"
             >
               <span className="flex items-center gap-2.5">
                 <span
                   className={cn(
                     "flex h-5 w-5 items-center justify-center rounded-md border",
                     checked
-                      ? "border-[#177A6E] bg-[#177A6E] text-[#F5F5F0]"
+                      ? "border-[#1C424A] bg-[#1C424A] text-[#F5F5F0]"
                       : "border-black/15 text-transparent",
                   )}
                 >
@@ -74,7 +74,7 @@ export default function GroupScreen() {
                 </span>
                 <span className="text-[12px] font-semibold">{item.label}</span>
               </span>
-              <span className="text-[10px] text-[#0B2027]/40">{item.owner}</span>
+              <span className="text-[10px] text-[#0C2127]/40">{item.owner}</span>
             </button>
           );
         })}
@@ -83,10 +83,10 @@ export default function GroupScreen() {
       <button
         onClick={() => setConfirmed(true)}
         className={cn(
-          "mt-4 w-full rounded-xl border-2 border-[#0B2027] py-3 text-[12px] font-bold transition",
+          "mt-4 w-full rounded-control py-3 text-[12px] font-bold shadow-button transition",
           confirmed
-            ? "bg-[#FFD166] text-[#0B2027]"
-            : "bg-[#177A6E] text-[#F5F5F0]",
+            ? "bg-brand-accent text-petrol"
+            : "bg-victoria text-text-inverse",
         )}
       >
         {confirmed ? "Presença confirmada ✓" : "Confirmar presença"}

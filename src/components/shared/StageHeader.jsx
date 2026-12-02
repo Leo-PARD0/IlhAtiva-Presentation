@@ -10,16 +10,16 @@ export default function StageHeader({ epic, scene, polo = "vitoria" }) {
         <span className="font-display text-xl font-extrabold tracking-tight">
           Ilh<span style={{ color: active.color }}>Ativa</span>
         </span>
-        <span className="h-5 w-px bg-[#0B2027]/15" />
-        <span className="rounded-full border border-[#0B2027]/10 bg-[#0B2027]/[0.04] px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#0B2027]/60">
+        <span className="h-5 w-px bg-[#0C2127]/15" />
+        <span className="rounded-full border border-border-subtle bg-surface-base px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.28em] text-text-secondary">
           {epic.label} · {epic.title}
         </span>
-        <span className="text-[10px] uppercase tracking-[0.28em] text-[#0B2027]/25">
+        <span className="text-[10px] uppercase tracking-[0.28em] text-text-tertiary">
           MVP {scene.code} · {scene.title}
         </span>
       </div>
       <div className="flex items-center gap-4">
-        <span className="text-[10px] uppercase tracking-[0.28em] text-[#0B2027]/25">
+        <span className="text-[10px] uppercase tracking-[0.28em] text-text-tertiary">
           {active.role}
         </span>
         <PolarityBadge active={polo} size="lg" />

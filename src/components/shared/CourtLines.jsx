@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-export default function CourtLines({ color = "#0B2027", accent, className }) {
+export default function CourtLines({ color = "#0C2127", accent, className }) {
   return (
     <div
       aria-hidden="true"

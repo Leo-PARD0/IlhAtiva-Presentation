@@ -15,7 +15,7 @@ export default function KineticCard({
     <Component
       variants={variants}
       className={cn(
-        "relative overflow-hidden rounded-2xl border-2 border-[#0B2027] bg-white shadow-[4px_4px_0px_#0B2027]",
+        "relative overflow-hidden rounded-card border border-border-subtle bg-surface-base shadow-card",
         className,
       )}
       {...rest}

@@ -44,12 +44,13 @@ export default function PersonaForm() {
     <div className="space-y-2">
       <div className="grid gap-2 sm:grid-cols-2">
         {drafts.map((draft, index) => {
-          const color = index === 0 ? POLOS.vitoria.color : POLOS.leo.color;
+          const polo = index === 0 ? POLOS.vitoria : POLOS.leo;
+          const { color } = polo;
           const sent = Boolean(personas[index]?.name);
           return (
             <div
               key={index}
-              className="rounded-2xl border border-[#0B2027]/10 bg-[#0B2027]/[0.03] p-3.5"
+              className="rounded-card border border-border-subtle bg-container-secondary p-3.5"
             >
               <div className="flex items-center justify-between">
                 <span
@@ -58,7 +59,7 @@ export default function PersonaForm() {
                 >
                   Perfil 0{index + 1}
                 </span>
-                <span className="text-[9px] uppercase tracking-[0.2em] text-[#0B2027]/25">
+                <span className="text-[9px] uppercase tracking-[0.2em] text-[#0C2127]/25">
                   {sent ? "no telão" : "vazio"}
                 </span>
               </div>
@@ -66,21 +67,21 @@ export default function PersonaForm() {
               <div className="mt-2.5 space-y-2">
                 {PERSONA_FIELDS.map((field) => (
                   <label key={field.key} className="block">
-                    <span className="text-[9px] uppercase tracking-[0.22em] text-[#0B2027]/35">
+                    <span className="text-[9px] uppercase tracking-[0.22em] text-[#0C2127]/35">
                       {field.label}
                     </span>
                     <input
                       value={draft[field.key]}
                       onChange={(event) => update(index, field.key, event.target.value)}
                       placeholder={PLACEHOLDERS[field.key]}
-                      className="mt-1 w-full rounded-xl border border-[#0B2027]/10 bg-[#F5F5F0]/70 px-3 py-2.5 text-base text-[#0B2027] placeholder:text-[#0B2027]/20 focus:border-[#0B2027]/30 focus:outline-none"
+                      className="mt-1 w-full rounded-control border border-border-default bg-surface-base px-3 py-2.5 text-base text-petrol placeholder:text-text-tertiary/70 focus:border-brand-secondary focus:outline-none"
                     />
                   </label>
                 ))}
               </div>
 
               <label className="mt-2 block">
-                <span className="flex items-center justify-between text-[9px] uppercase tracking-[0.22em] text-[#0B2027]/35">
+                <span className="flex items-center justify-between text-[9px] uppercase tracking-[0.22em] text-[#0C2127]/35">
                   Barra de frustração
                   <span style={{ color }}>{draft.frustration}%</span>
                 </span>
@@ -97,8 +98,8 @@ export default function PersonaForm() {
 
               <button
                 onClick={() => actions.updatePersona(index, draft)}
-                className="mt-2.5 min-h-11 w-full rounded-xl text-sm font-bold"
-                style={{ background: color, color: "#0B2027" }}
+                className="mt-2.5 min-h-11 w-full rounded-control text-sm font-bold shadow-button"
+                style={{ background: color, color: polo.foreground }}
               >
                 Enviar ao telão
               </button>
@@ -109,7 +110,7 @@ export default function PersonaForm() {
 
       <button
         onClick={actions.clearPersonas}
-        className="min-h-10 w-full rounded-xl border border-[#0B2027]/10 text-[10px] uppercase tracking-[0.2em] text-[#0B2027]/35"
+        className="min-h-10 w-full rounded-control border border-border-subtle bg-surface-base text-[10px] uppercase tracking-[0.2em] text-text-secondary"
       >
         Limpar personas do telão
       </button>

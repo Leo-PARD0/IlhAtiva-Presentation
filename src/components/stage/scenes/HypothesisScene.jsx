@@ -2,9 +2,11 @@ import { motion } from "framer-motion";
 import { Image } from "@/components/ui/image";
 import { IMAGES, POLOS } from "@/utils/presentationData";
 import { cardVariants, staggerContainer } from "@/utils/motion";
+import { useStageAnimationsEnabled } from "@/components/stage/StageAnimationContext";
 
 export default function HypothesisScene() {
   const coral = POLOS.vitoria.color;
+  const animationsEnabled = useStageAnimationsEnabled();
 
   return (
     <div className="relative h-full w-full overflow-hidden">
@@ -20,7 +22,7 @@ export default function HypothesisScene() {
       <motion.div
         variants={staggerContainer(0.08)}
         initial="hidden"
-        animate="show"
+        animate={animationsEnabled ? "show" : "hidden"}
         className="relative flex h-full flex-col justify-center px-24"
       >
         <motion.div
@@ -40,13 +42,13 @@ export default function HypothesisScene() {
           sem luz, sem ninguém pra dividir o jogo.”
         </motion.blockquote>
 
-        <motion.p variants={cardVariants} className="mt-8 text-lg text-[#0B2027]/60">
+        <motion.p variants={cardVariants} className="mt-8 text-lg text-[#0C2127]/60">
           Camila, 29 · vôlei de areia · Praia Grande
         </motion.p>
 
         <motion.p
           variants={cardVariants}
-          className="mt-2 max-w-lg text-sm leading-relaxed text-[#0B2027]/35"
+          className="mt-2 max-w-lg text-sm leading-relaxed text-[#0C2127]/35"
         >
           A dor não é a falta de espaço. É chegar sem saber o que vai encontrar.
         </motion.p>

@@ -15,3 +15,14 @@ This is a local, offline-first presentation app built with React, Vite, and TanS
 - `npm run lint` checks the JavaScript and JSX.
 - `npm run build` creates the static site in `dist/`.
 - The app has no backend, account/session requirement, or runtime dependency on external services.
+
+## Cross-repository contract
+
+The `contract/` directory is the synchronization boundary with the sibling `ilha-ativa` repository. Keep the same directory structure and shared contract instructions in both repositories.
+
+- Write requests and implementation instructions from this repository to `contract/output/`.
+- Before the other Copilot reads a local output, copy that file verbatim to the sibling repository's `contract/input/`.
+- When the other Copilot responds, it must write its response to the sibling repository's `contract/output/`. Read and back up that response verbatim in this repository's `contract/input/` before acting on it.
+- The sibling repository follows the reciprocal flow: its output is backed up in this repository's input, and this repository's output is backed up in its input.
+- Keep timestamped messages; do not overwrite or rewrite backups. The `README.md` files in the contract folders document the flow.
+- Do not patch the sibling application as a local workaround. Request changes through `contract/output/` and wait for an explicit response describing what was implemented, what could not be implemented, and verification results.

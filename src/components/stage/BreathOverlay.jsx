@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 export default function BreathOverlay() {
   return (
     <motion.div
-      className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-[#0A3D44] text-[#F5F5F0]"
+      className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-[#1C424A] text-[#F5F5F0]"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -16,7 +16,7 @@ export default function BreathOverlay() {
       >
         <p className="font-display text-8xl font-extrabold tracking-[-0.04em]">
           Ilh
-          <span className="text-[#FFD166]">
+          <span className="text-[#FFB200]">
             Ativa
           </span>
         </p>

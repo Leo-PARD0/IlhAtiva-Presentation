@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
+import StageAnimationContext from "@/components/stage/StageAnimationContext";
 import OpeningScene from "@/components/stage/scenes/OpeningScene";
 import HypothesisScene from "@/components/stage/scenes/HypothesisScene";
 import DataRealityScene from "@/components/stage/scenes/DataRealityScene";
@@ -21,7 +22,7 @@ const SCENES = {
   "4.3": PrototypeScene,
 };
 
-export default function StageScene({ state }) {
+export default function StageScene({ state, animationsEnabled = true }) {
   const Scene = SCENES[state.scene] ?? OpeningScene;
 
   return (
@@ -31,11 +32,13 @@ export default function StageScene({ state }) {
           key={state.scene}
           className="absolute inset-0"
           initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
+          animate={animationsEnabled ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
           exit={{ opacity: 0, y: -14 }}
           transition={{ duration: 0.32, ease: "easeOut" }}
         >
-          <Scene {...state} />
+          <StageAnimationContext.Provider value={animationsEnabled}>
+            <Scene {...state} />
+          </StageAnimationContext.Provider>
         </motion.div>
       </AnimatePresence>
     </div>

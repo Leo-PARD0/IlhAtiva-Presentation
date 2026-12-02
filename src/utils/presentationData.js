@@ -1,21 +1,26 @@
+import { parse } from "yaml";
+import storiesYaml from "@/config/presentation-stories.yaml?raw";
+
 export const POLOS = {
   vitoria: {
     id: "vitoria",
     name: "Vitória",
     role: "Experiência da Comunidade",
     color: "#FF8800",
-    to: "#FFD166",
-    gradient: "linear-gradient(135deg, #FF8800, #FFD166)",
+    to: "#FFB200",
+    gradient: "linear-gradient(135deg, #FF8800, #FFB200)",
     soft: "rgba(255, 136, 0, 0.14)",
+    foreground: "#EDF5F7",
   },
   leo: {
     id: "leo",
     name: "Leo",
     role: "Solução Tecnológica & UX",
-    color: "#1AB394",
-    to: "#177A6E",
-    gradient: "linear-gradient(135deg, #1AB394, #177A6E)",
-    soft: "rgba(26, 179, 148, 0.14)",
+    color: "#19E6CE",
+    to: "#1C424A",
+    gradient: "linear-gradient(135deg, #19E6CE, #1C424A)",
+    soft: "rgba(25, 230, 206, 0.14)",
+    foreground: "#0C2127",
   },
 };
 
@@ -85,35 +90,24 @@ export const PROFILES = [
   },
 ];
 
-export const STORIES = [
-  {
-    id: "s1",
-    quote: "Eu saio de casa sem saber se a quadra tá livre. Quando chego, tem fila.",
-    person: "Camila, 29 · vôlei de areia · Praia Grande",
-    story:
-      "Como esportista que joga depois do trabalho, quero saber em tempo real se o espaço está livre, para não perder a viagem.",
-    feature: "Status ao vivo dos espaços + reserva de horário",
-    proto: "/prototipo/tela-1",
-  },
-  {
-    id: "s2",
-    quote: "A gente marca no grupo, mas ninguém sabe quem levou a rede.",
-    person: "Diego, 34 · futebol society · Perequê",
-    story:
-      "Como organizador da pelada, quero combinar o jogo e dividir o material, para o grupo não desistir no meio do caminho.",
-    feature: "Grupos, escalação e checklist de material",
-    proto: "/prototipo/tela-2",
-  },
-  {
-    id: "s3",
-    quote: "Queria começar no basquete, mas não conheço ninguém que jogue no meu horário.",
-    person: "Rafa, 22 · basquete · Itaquanduba",
-    story:
-      "Como iniciante, quero encontrar grupos do meu nível e horário, para entrar em quadra sem constrangimento.",
-    feature: "Match por nível + convites abertos",
-    proto: "/prototipo/tela-3",
-  },
-];
+const ILHA_ATIVA_BASE_URL = (
+  import.meta.env.VITE_ILHA_ATIVA_BASE_URL ?? "http://127.0.0.1:5174/ilha-ativa"
+).replace(/\/+$/, "");
+
+const buildPrototypeUrl = (route) => {
+  if (!route) return undefined;
+  const separator = route.includes("?") ? "&" : "?";
+  return `${ILHA_ATIVA_BASE_URL}${route}${separator}embed=presentation`;
+};
+
+export const STORIES = parse(storiesYaml).stories.map((story) => ({
+  ...story,
+  story: story.userStory,
+  response: story.answer,
+  quote: story.answer,
+  proto: buildPrototypeUrl(story.route),
+  protoRoute: story.route ?? null,
+}));
 
 export const UX_TAGS = [
   {
@@ -170,21 +164,18 @@ export const EPICS = [
         code: "1.1",
         title: "Tela de Abertura",
         hint: "Standby · mapa de Ilhabela",
-        polo: "both",
       },
       {
         id: "1.2",
         code: "1.2",
         title: "A Hipótese",
         hint: "Foto + fala da Vitória",
-        polo: "vitoria",
       },
       {
         id: "1.3",
         code: "1.3",
         title: "A Realidade em Dados",
         hint: "Big numbers sob comando",
-        polo: "leo",
         steps: METRICS.length,
       },
     ],
@@ -200,14 +191,12 @@ export const EPICS = [
         code: "2.1",
         title: "Síntese de Dados",
         hint: "Bruto → padrão → oportunidade",
-        polo: "leo",
       },
       {
         id: "2.2",
         code: "2.2",
         title: "Placar de Personas",
         hint: "Dinâmica com a plateia",
-        polo: "both",
       },
     ],
   },
@@ -221,8 +210,9 @@ export const EPICS = [
         id: "3.1",
         code: "3.1",
         title: "Ponte Voz → Funcionalidade",
-        hint: "Fala, história e protótipo",
-        polo: "both",
+        hint: "Pergunta → resposta → história → funcionalidade",
+        steps: 4,
+        revealLabels: ["pergunta", "resposta", "história de usuário", "funcionalidade"],
       },
     ],
   },
@@ -237,21 +227,18 @@ export const EPICS = [
         code: "4.1",
         title: "Papel e Caneta",
         hint: "Mesa de rascunhos",
-        polo: "leo",
       },
       {
         id: "4.2",
         code: "4.2",
         title: "Antes e Depois",
         hint: "Papel × tela final",
-        polo: "leo",
       },
       {
         id: "4.3",
         code: "4.3",
         title: "Protótipo em Palco",
         hint: "Celular em destaque",
-        polo: "leo",
       },
     ],
   },
