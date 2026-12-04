@@ -32,7 +32,7 @@ export default function SportProgressBar({ epic = 0, color = "#FF8800", classNam
               className="absolute top-7 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full"
               style={{
                 left: `${left}%`,
-                background: done ? color : "#F5F5F0",
+                background: done ? color : "var(--surface-light)",
                 boxShadow: "0 0 0 2px #D9D9BF",
               }}
             />

@@ -1,131 +1,325 @@
-import { parse } from "yaml";
-import storiesYaml from "@/config/presentation-stories.yaml?raw";
+import {
+  mergeConfig,
+  readYamlConfig,
+  resolvePresentationAsset,
+} from "@/utils/presentationConfig";
+import { resolvePrototypeBaseUrl } from "@/utils/prototypeUrl";
 
-export const POLOS = {
-  vitoria: {
-    id: "vitoria",
-    name: "Vitória",
-    role: "Experiência da Comunidade",
-    color: "#FF8800",
-    to: "#FFB200",
-    gradient: "linear-gradient(135deg, #FF8800, #FFB200)",
-    soft: "rgba(255, 136, 0, 0.14)",
-    foreground: "#EDF5F7",
+const mock = readYamlConfig("presentation-mock.yaml");
+const presentation = [
+  "presentation-scenes.yaml",
+  "presentation-presenters.yaml",
+  "presentation-opening.yaml",
+  "presentation-ux.yaml",
+  "presentation-research.yaml",
+  "presentation-visuals.yaml",
+  "presentation-wireframes.yaml",
+  "presentation-athletes.yaml",
+  "presentation-audience.yaml",
+  "presentation-stories.yaml",
+  "presentation-prototype.yaml",
+].reduce(
+  (config, fileName) => mergeConfig(config, readYamlConfig(fileName)),
+  mock,
+);
+const athletesConfig = presentation.athletes;
+const storiesConfig = presentation.stories;
+const prototypeConfig = presentation.prototype;
+const audienceQuestions = mergeConfig(
+  mock.audience?.topics,
+  presentation.topics,
+);
+const audienceTestSets = mergeConfig(
+  mock.audienceTestSets?.sets,
+  readYamlConfig("presentation-audience-test-sets.yaml").sets,
+);
+const archetypes = mergeConfig(
+  mock.arquetipos,
+  readYamlConfig("arquetipos.yaml").arquetipos,
+);
+const configuredActs = mergeConfig(
+  mock.acts,
+  readYamlConfig("acts.yaml").acts,
+);
+
+if (!Array.isArray(audienceQuestions)) {
+  throw new Error('Expected "topics" to be a list in presentation-audience.yaml.');
+}
+
+audienceQuestions.forEach((topic) => {
+  if (
+    !topic ||
+    typeof topic.id !== "string" ||
+    !topic.id.trim() ||
+    typeof topic.title !== "string" ||
+    !topic.title.trim() ||
+    !Array.isArray(topic.questions) ||
+    topic.questions.length === 0
+  ) {
+    throw new Error(
+      'Each audience topic in presentation-audience.yaml needs an id, title, and questions.',
+    );
+  }
+
+  topic.questions.forEach((question) => {
+    if (
+      !question ||
+      typeof question.id !== "string" ||
+      !question.id.trim() ||
+      typeof question.variable !== "string" ||
+      !question.variable.trim() ||
+      typeof question.text !== "string" ||
+      !question.text.trim()
+    ) {
+      throw new Error(
+        `Each question in audience topic "${topic.id}" needs an id, variable, and text.`,
+      );
+    }
+  });
+});
+
+const audienceResponseVariables = audienceQuestions.flatMap((topic) =>
+  topic.questions.map((question) => question.variable),
+);
+if (new Set(audienceResponseVariables).size !== audienceResponseVariables.length) {
+  throw new Error("Audience response variables must be unique.");
+}
+
+if (!Array.isArray(audienceTestSets) || audienceTestSets.length === 0) {
+  throw new Error(
+    'Expected "sets" to contain at least one group in presentation-audience-test-sets.yaml.',
+  );
+}
+
+const audienceTestSetIds = new Set();
+audienceTestSets.forEach((testSet) => {
+  if (
+    !testSet ||
+    typeof testSet.id !== "string" ||
+    !testSet.id.trim() ||
+    audienceTestSetIds.has(testSet.id) ||
+    typeof testSet.nome !== "string" ||
+    !testSet.nome.trim() ||
+    typeof testSet.descricao !== "string" ||
+    !testSet.descricao.trim() ||
+    !Number.isInteger(testSet.total_pessoas) ||
+    testSet.total_pessoas <= 0 ||
+    !testSet.respostas ||
+    typeof testSet.respostas !== "object" ||
+    Array.isArray(testSet.respostas)
+  ) {
+    throw new Error(
+      `Invalid audience test set configuration: ${testSet?.id ?? "unknown"}.`,
+    );
+  }
+
+  audienceTestSetIds.add(testSet.id);
+  const responseVariables = Object.keys(testSet.respostas);
+  if (
+    responseVariables.length !== audienceResponseVariables.length ||
+    audienceResponseVariables.some(
+      (variable) => !Object.prototype.hasOwnProperty.call(testSet.respostas, variable),
+    )
+  ) {
+    throw new Error(
+      `Audience test set "${testSet.id}" must define every response variable exactly once.`,
+    );
+  }
+
+  responseVariables.forEach((variable) => {
+    const count = testSet.respostas[variable];
+    if (
+      !audienceResponseVariables.includes(variable) ||
+      !Number.isInteger(count) ||
+      count < 0 ||
+      count > testSet.total_pessoas
+    ) {
+      throw new Error(
+        `Invalid response count for "${variable}" in audience test set "${testSet.id}".`,
+      );
+    }
+  });
+});
+
+if (!Array.isArray(archetypes) || archetypes.length !== 6) {
+  throw new Error('Expected "arquetipos" to contain six personas in arquetipos.yaml.');
+}
+
+const validArchetypeVariables = new Set([
+  ...audienceResponseVariables,
+  "dor_q_8_b",
+]);
+archetypes.forEach((archetype) => {
+  if (
+    !archetype ||
+    typeof archetype.id !== "string" ||
+    !archetype.id.trim() ||
+    typeof archetype.nome !== "string" ||
+    !archetype.nome.trim() ||
+    typeof archetype.subtitulo !== "string" ||
+    !archetype.subtitulo.trim() ||
+    !["coletivo", "outdoor_infra"].includes(archetype.eixo) ||
+    !archetype.pesos ||
+    typeof archetype.pesos !== "object" ||
+    Array.isArray(archetype.pesos) ||
+    !Array.isArray(archetype.dores_associadas)
+  ) {
+    throw new Error(`Invalid archetype configuration: ${archetype?.id ?? "unknown"}.`);
+  }
+
+  Object.entries(archetype.pesos).forEach(([variable, weight]) => {
+    if (!validArchetypeVariables.has(variable) || !Number.isFinite(weight) || weight < 0) {
+      throw new Error(`Invalid weight variable "${variable}" in archetype "${archetype.id}".`);
+    }
+  });
+
+  archetype.dores_associadas.forEach((pain) => {
+    if (
+      !pain ||
+      !validArchetypeVariables.has(pain.variavel) ||
+      typeof pain.texto !== "string" ||
+      !pain.texto.trim()
+    ) {
+      throw new Error(`Invalid associated pain in archetype "${archetype.id}".`);
+    }
+  });
+});
+
+export const POLOS = presentation.polos;
+export const PRESENTERS = presentation.presenters.map((presenter) => ({
+  ...presenter,
+  photo: resolvePresentationAsset(presenter.photo, { allowMissing: true }),
+}));
+export const ACKNOWLEDGMENTS = presentation.acknowledgments;
+export const SCENE_CONTENT = {
+  ...presentation.sceneContent,
+  "1.4": {
+    ...presentation.sceneContent["1.4"],
+    difficulties: presentation.sceneContent["1.4"].difficulties.map((item) => ({
+      ...item,
+      image: resolvePresentationAsset(item.image),
+    })),
   },
-  leo: {
-    id: "leo",
-    name: "Leo",
-    role: "Solução Tecnológica & UX",
-    color: "#19E6CE",
-    to: "#1C424A",
-    gradient: "linear-gradient(135deg, #19E6CE, #1C424A)",
-    soft: "rgba(25, 230, 206, 0.14)",
-    foreground: "#0C2127",
+  "1.5": {
+    ...presentation.sceneContent["1.5"],
+    image: resolvePresentationAsset(presentation.sceneContent["1.5"].image),
+  },
+  "4.2": {
+    ...presentation.sceneContent["4.2"],
+    sketchImage: resolvePresentationAsset(
+      presentation.sceneContent["4.2"].sketchImage,
+    ),
   },
 };
-
-export const PRESENTERS = [
-  {
-    sceneId: "0.1",
-    name: "Leonardo",
-    polo: "leo",
-    photo: null,
-    age: null,
-    role: null,
-    education: null,
-  },
-  {
-    sceneId: "0.2",
-    name: "Vitória",
-    polo: "vitoria",
-    photo: null,
-    age: null,
-    role: null,
-    education: null,
-  },
-];
-
-export const ACKNOWLEDGMENTS = [
-  { sceneId: "0.3", name: "SESC" },
-  { sceneId: "0.4", name: "Instituto Joga Junto" },
-  {
-    sceneId: "0.5",
-    name: "Prefeitura de Ilhabela",
-    establishment: "IETEC",
-  },
-];
-
-const publicAsset = (path) => `${import.meta.env.BASE_URL}${path}`;
-
-export const IMAGES = {
-  hero: publicAsset("images/hero-court.svg"),
-  sketchPhones: publicAsset("images/sketch-phones.svg"),
-  sketchMap: publicAsset("images/sketch-map.svg"),
-  sketchFlow: publicAsset("images/sketch-flow.svg"),
+export const METRICS = presentation.metrics;
+export const RAW_SIGNALS = presentation.rawSignals;
+export const PATTERNS = presentation.patterns;
+export const ATHLETES = athletesConfig.map((athlete) => ({
+  ...athlete,
+  photo: resolvePresentationAsset(athlete.photo),
+}));
+export const SKETCHES = presentation.sketches.map((sketch) => ({
+  ...sketch,
+  src: resolvePresentationAsset(sketch.image),
+}));
+export const UX_TAGS = presentation.uxTags;
+export const PERSONA_FIELDS = presentation.personaFields;
+export const DEBUG_PERSONA_SETS = presentation.debugPersonaSets;
+export const PROTOTYPE_DATA = prototypeConfig;
+export const ARCHETYPES = archetypes;
+export const AUDIENCE_RESPONSE_VARIABLES = audienceResponseVariables;
+export const AUDIENCE_TEST_SETS = audienceTestSets;
+export const AUDIENCE_TOTAL_SCENE = {
+  id: "2.3",
+  code: "2.3",
+  title: "Pessoas na sala",
+  hint: "Total de participantes para calcular os gráficos",
 };
+export const AUDIENCE_DASHBOARD_SCENE = {
+  id: "2.12",
+  code: "2.12",
+  title: "Dados brutos da sala",
+  hint: "Respostas da plateia em gráficos",
+};
+export const AUDIENCE_PERSONAS_SCENE = {
+  id: "2.13",
+  code: "2.13",
+  title: "Personas da sala",
+  hint: "Dois arquétipos calculados a partir das respostas",
+};
+export const AUDIENCE_TOPICS = audienceQuestions.map((topic, index) => {
+  const sceneId = `2.${index + 4}`;
+  const questionCountLabel =
+    topic.questions.length === 1 ? "pergunta" : "perguntas";
+  return {
+    ...topic,
+    sceneId,
+    code: sceneId,
+    hint: `${topic.questions.length} ${questionCountLabel} da plateia`,
+  };
+});
+export const EPICS = presentation.epics.map((epic) => {
+  if (String(epic.id) !== "2") return epic;
 
-export const METRICS = [
-  {
-    value: "78%",
-    label: "já perderam viagem até a quadra",
-    foot: "espaço ocupado ao chegar",
-  },
-  {
-    value: "64%",
-    label: "têm dificuldade para fechar time",
-    foot: "grupos incompletos",
-  },
-  {
-    value: "82%",
-    label: "não sabem a agenda oficial dos espaços",
-    foot: "informação só no WhatsApp",
-  },
-];
+  const audienceScenes = AUDIENCE_TOPICS.map((topic) => ({
+    id: topic.sceneId,
+    code: topic.code,
+    title: topic.title,
+    hint: topic.hint,
+  }));
 
-export const RAW_SIGNALS = [
-  "312 respostas",
-  "84 falas na qualitativa",
-  "9 espaços mapeados",
-  "5 modalidades",
-  "27 grupos de WhatsApp",
-];
+  return {
+    ...epic,
+    scenes: [
+      ...epic.scenes.filter((scene) => scene.id !== "2.3"),
+      AUDIENCE_TOTAL_SCENE,
+      ...audienceScenes,
+      AUDIENCE_DASHBOARD_SCENE,
+      AUDIENCE_PERSONAS_SCENE,
+    ],
+  };
+});
+if (!Array.isArray(configuredActs)) {
+  throw new Error('Expected "acts" to be a list in acts.yaml.');
+}
 
-export const PATTERNS = [
-  {
-    title: "Informação fragmentada",
-    copy: "Cada grupo guarda um pedaço da verdade sobre a quadra.",
-  },
-  {
-    title: "Ocupação invisível",
-    copy: "Quem chega não sabe quem está lá, nem até quando.",
-  },
-  {
-    title: "Grupos fechados",
-    copy: "Quem é de fora não encontra com quem jogar.",
-  },
-];
+const configuredActDurations = new Map();
+configuredActs.forEach((act) => {
+  if (
+    !act ||
+    !Number.isInteger(act.id) ||
+    !Number.isInteger(act.plannedSeconds) ||
+    act.plannedSeconds <= 0 ||
+    configuredActDurations.has(act.id)
+  ) {
+    throw new Error(`Invalid act duration configuration: ${act?.id ?? "unknown"}.`);
+  }
+  configuredActDurations.set(act.id, act.plannedSeconds);
+});
 
-export const PROFILES = [
-  {
-    role: "A organizadora",
-    name: "Camila",
-    detail: "vôlei de areia · Praia Grande",
-  },
-  {
-    role: "O capitão da pelada",
-    name: "Diego",
-    detail: "futebol society · Perequê",
-  },
-  {
-    role: "A iniciante",
-    name: "Rafa",
-    detail: "basquete · Itaquanduba",
-  },
-];
+export const ACT_DURATIONS = Object.fromEntries(
+  EPICS.map((epic) => {
+    const plannedSeconds = configuredActDurations.get(epic.id);
+    if (!plannedSeconds) {
+      throw new Error(`Missing planned duration for act "${epic.id}" in acts.yaml.`);
+    }
+    return [epic.id, plannedSeconds];
+  }),
+);
 
-const ILHA_ATIVA_BASE_URL = (
-  import.meta.env.VITE_ILHA_ATIVA_BASE_URL ?? "http://127.0.0.1:5174/ilha-ativa"
-).replace(/\/+$/, "");
+export const IMAGES = Object.fromEntries(
+  Object.entries(presentation.images).map(([name, path]) => [
+    name,
+    resolvePresentationAsset(path),
+  ]),
+);
+
+const ILHA_ATIVA_BASE_URL = resolvePrototypeBaseUrl(
+  import.meta.env.VITE_ILHA_ATIVA_BASE_URL ?? "http://127.0.0.1:5174/ilha-ativa",
+  import.meta.env.DEV && typeof window !== "undefined"
+    ? window.location.hostname
+    : undefined,
+);
 
 const buildPrototypeUrl = (route) => {
   if (!route) return undefined;
@@ -133,7 +327,7 @@ const buildPrototypeUrl = (route) => {
   return `${ILHA_ATIVA_BASE_URL}${route}${separator}embed=presentation`;
 };
 
-export const STORIES = parse(storiesYaml).stories.map((story) => ({
+export const STORIES = storiesConfig.map((story) => ({
   ...story,
   story: story.userStory,
   response: story.answer,
@@ -141,199 +335,6 @@ export const STORIES = parse(storiesYaml).stories.map((story) => ({
   proto: buildPrototypeUrl(story.route),
   protoRoute: story.route ?? null,
 }));
-
-export const UX_TAGS = [
-  {
-    label: "Status antes da viagem",
-    note: "a quadra livre aparece antes de sair de casa",
-  },
-  {
-    label: "Time completo em 2 toques",
-    note: "convidar quem joga no mesmo horário",
-  },
-  {
-    label: "Confiança de quem é de fora",
-    note: "nível e convites abertos, sem panelinha",
-  },
-];
-
-export const SKETCHES = [
-  {
-    src: IMAGES.sketchMap,
-    caption: "Mapa de espaços",
-    note: "Onde a informação vive hoje",
-    rotate: -1.6,
-  },
-  {
-    src: IMAGES.sketchFlow,
-    caption: "Fluxo de reserva",
-    note: "Do desejo ao check-in em 3 toques",
-    rotate: 1.2,
-  },
-  {
-    src: IMAGES.sketchPhones,
-    caption: "Telas em papel",
-    note: "Testadas com 4 esportistas",
-    rotate: -0.9,
-  },
-];
-
-export const PERSONA_FIELDS = [
-  { key: "name", label: "Nome" },
-  { key: "sport", label: "Esporte" },
-  { key: "frequency", label: "Frequência" },
-  { key: "barreira", label: "Principal barreira" },
-];
-
-export const EPICS = [
-  {
-    id: 0,
-    label: "Ato 0",
-    title: "Apresentações e agradecimentos",
-    subtitle: "Abertura & reconhecimento",
-    scenes: [
-      {
-        id: "1.1",
-        code: "1.1",
-        title: "Tela de Abertura",
-        hint: "Standby · mapa de Ilhabela",
-      },
-      {
-        id: "0.1",
-        code: "0.1",
-        title: "Leonardo",
-        hint: "Apresentação",
-      },
-      {
-        id: "0.2",
-        code: "0.2",
-        title: "Vitória",
-        hint: "Apresentação",
-      },
-      {
-        id: "0.3",
-        code: "0.3",
-        title: "SESC",
-        hint: "Agradecimento",
-      },
-      {
-        id: "0.4",
-        code: "0.4",
-        title: "Instituto Joga Junto",
-        hint: "Agradecimento",
-      },
-      {
-        id: "0.5",
-        code: "0.5",
-        title: "Prefeitura de Ilhabela",
-        hint: "Estabelecimento IETEC · agradecimento",
-      },
-    ],
-  },
-  {
-    id: 1,
-    label: "Ato 1",
-    title: "O que é UX?",
-    subtitle: "Experiência & problema",
-    scenes: [
-      {
-        id: "1.2",
-        code: "1.2",
-        title: "O que é UX?",
-        hint: "Pergunta de abertura · explicação da palestrante",
-      },
-      {
-        id: "1.3",
-        code: "1.3",
-        title: "UX além das telas",
-        hint: "Quatro exemplos do cotidiano",
-        steps: 4,
-        revealLabels: ["o carro", "esta apresentação", "a praça", "o café"],
-      },
-      {
-        id: "1.4",
-        code: "1.4",
-        title: "Dificuldades vividas",
-        hint: "Experiências da Vitória como esportista na ilha",
-      },
-      {
-        id: "1.5",
-        code: "1.5",
-        title: "A Hipótese",
-        hint: "Foto + fala da Vitória",
-      },
-      {
-        id: "1.6",
-        code: "1.6",
-        title: "A Realidade em Dados",
-        hint: "Big numbers sob comando",
-        steps: METRICS.length,
-      },
-    ],
-  },
-  {
-    id: 2,
-    label: "Ato 2",
-    title: "Quem Entra em Quadra?",
-    subtitle: "Síntese & Personas ao Vivo",
-    scenes: [
-      {
-        id: "2.1",
-        code: "2.1",
-        title: "Síntese de Dados",
-        hint: "Bruto → padrão → oportunidade",
-      },
-      {
-        id: "2.2",
-        code: "2.2",
-        title: "Placar de Personas",
-        hint: "Dinâmica com a plateia",
-      },
-    ],
-  },
-  {
-    id: 3,
-    label: "Ato 3",
-    title: "Da Arquibancada ao App",
-    subtitle: "Histórias de Usuário & Telas",
-    scenes: [
-      {
-        id: "3.1",
-        code: "3.1",
-        title: "Ponte Voz → Funcionalidade",
-        hint: "Pergunta → resposta → história → funcionalidade",
-        steps: 4,
-        revealLabels: ["pergunta", "resposta", "história de usuário", "funcionalidade"],
-      },
-    ],
-  },
-  {
-    id: 4,
-    label: "Ato 4",
-    title: "Mão na Massa",
-    subtitle: "Wireframe & Protótipo",
-    scenes: [
-      {
-        id: "4.1",
-        code: "4.1",
-        title: "Papel e Caneta",
-        hint: "Mesa de rascunhos",
-      },
-      {
-        id: "4.2",
-        code: "4.2",
-        title: "Antes e Depois",
-        hint: "Papel × tela final",
-      },
-      {
-        id: "4.3",
-        code: "4.3",
-        title: "Protótipo em Palco",
-        hint: "Celular em destaque",
-      },
-    ],
-  },
-];
 
 export const findEpic = (id) => EPICS.find((epic) => epic.id === id) ?? EPICS[0];
 

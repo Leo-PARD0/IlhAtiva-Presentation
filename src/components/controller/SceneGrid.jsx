@@ -34,7 +34,7 @@ export default function SceneGrid({ activeScene, polo }) {
                 <span className="text-[9px] font-bold uppercase">ato</span>
               </div>
             ) : null}
-            <section className="controller-act-group flex h-full min-h-0 max-h-[19rem] flex-col rounded-xl border-2 border-dashed border-border-default bg-white/45 px-3 py-2">
+            <section className="controller-act-group flex h-full min-h-0 max-h-[19rem] flex-col rounded-xl border-2 border-dashed border-border-default bg-surface-base/45 px-3 py-2">
               <div className="mb-1 flex h-4 shrink-0 items-baseline gap-2 px-1">
                 <span className="text-xs font-extrabold uppercase tracking-[0.12em] text-slate-700">
                   {epic.label}
@@ -56,38 +56,31 @@ export default function SceneGrid({ activeScene, polo }) {
                         onClick={() => actions.setScene(scene.id)}
                         aria-current={isActive ? "step" : undefined}
                         className={cn(
-                          "controller-scene-card h-[clamp(72px,19.8dvh,152px)] min-h-0 w-[216px] rounded-card border p-2.5 text-left shadow-sm transition duration-200 hover:-translate-y-0.5",
+                          "controller-scene-card h-[clamp(72px,19.8dvh,152px)] min-h-0 w-[216px] rounded-control border p-2.5 text-left transition duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#19E6CE] active:translate-y-0 active:shadow-sm",
                           isActive
-                            ? "border-transparent text-petrol shadow-card"
+                            ? "border-transparent shadow-button hover:brightness-95"
                             : "border-border-subtle bg-surface-base text-slate-800 hover:border-border-default",
                         )}
                         style={
                           isActive
-                            ? {
-                                background: polo.soft,
-                                boxShadow: `inset 0 0 0 1px ${polo.color}, var(--shadow-card)`,
-                              }
+                            ? { background: polo.color, color: polo.foreground }
                             : undefined
                         }
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span
-                            className="font-mono text-xs font-bold uppercase tracking-[0.08em]"
-                            style={{
-                              color: isActive
-                                ? polo.id === "vitoria"
-                                  ? "#C2410C"
-                                  : "#0F766E"
-                                : "#475569",
-                            }}
+                            className={cn(
+                              "font-mono text-xs font-bold uppercase tracking-[0.08em]",
+                              isActive ? "opacity-90" : "text-slate-600",
+                            )}
                           >
                             MVP {scene.code}
                           </span>
                           {isActive ? (
-                            <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.08em] text-slate-800">
+                            <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.08em]">
                               <span
                                 className="h-1.5 w-1.5 animate-pulse rounded-full"
-                                style={{ background: polo.color }}
+                                style={{ background: polo.foreground }}
                               />
                               no ar
                             </span>
@@ -96,7 +89,12 @@ export default function SceneGrid({ activeScene, polo }) {
                         <p className="controller-scene-title mt-2 line-clamp-2 font-display text-base font-semibold leading-tight">
                           {scene.title}
                         </p>
-                        <p className="controller-scene-hint mt-1.5 line-clamp-2 text-xs leading-snug text-slate-700">
+                        <p
+                          className={cn(
+                            "controller-scene-hint mt-1.5 line-clamp-2 text-xs leading-snug",
+                            isActive ? "opacity-90" : "text-slate-700",
+                          )}
+                        >
                           {scene.hint}
                         </p>
                       </button>

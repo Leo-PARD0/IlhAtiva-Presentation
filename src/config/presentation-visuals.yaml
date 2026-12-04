@@ -1,0 +1,4 @@
+# Slides 1.1, 1.4, 1.5, 2.2, and 4.1-4.2: shared map and image fallbacks.
+images:
+  fallback: assets/image-fallback.svg
+  topographicFallback: assets/ilhabela-topografico-fallback.svg

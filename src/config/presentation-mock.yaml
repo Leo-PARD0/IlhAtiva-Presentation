@@ -1,0 +1,876 @@
+# Fallback for every domain-specific YAML when its data is absent or empty.
+# Affects the same slides as those files: acts 0–4, including audience slides 2.4–2.13.
+# Sections are grouped by domain; sceneContent keys identify individual slides.
+polos:
+  vitoria:
+    id: vitoria
+    name: Vitória
+    role: Experiência da Comunidade
+    color: "#FF8800"
+    to: "#FFB200"
+    gradient: "linear-gradient(135deg, #FF8800, #FFB200)"
+    soft: "rgba(255, 136, 0, 0.14)"
+    foreground: "#EDF5F7"
+  leo:
+    id: leo
+    name: Leo
+    role: Solução Tecnológica & UX
+    color: "#19E6CE"
+    to: "#1C424A"
+    gradient: "linear-gradient(135deg, #19E6CE, #1C424A)"
+    soft: "rgba(25, 230, 206, 0.14)"
+    foreground: "#0C2127"
+
+# Slides 0.1–0.2: presenter cards.
+presenters:
+  - sceneId: "0.1"
+    name: Leonardo Ezequiel Blanco Pagliari
+    polo: leo
+    photo: assets/Leo-Perfil.jpg
+    age: '25 anos'
+    role: 'Facilitador de QA e Análise de Dados'
+    education: 'Bacharelado em tecnologia da informação (cursando)'
+  - sceneId: "0.2"
+    name: Vitória
+    polo: vitoria
+    photo: ""
+    age: null
+    role: null
+    education: null
+
+# Slides 0.3–0.5: acknowledgments.
+acknowledgments:
+  - sceneId: "0.3"
+    name: SESC
+  - sceneId: "0.4"
+    name: Instituto Joga Junto
+  - sceneId: "0.5"
+    name: Prefeitura de Ilhabela
+    establishment: IETEC
+
+# Slides listed by act and scene: speaker accents and labels.
+speakers:
+  defaultSpeaker: vitoria
+  epics:
+    "0":
+      scenes:
+        "1.1": vitoria
+        "0.1": leo
+        "0.2": vitoria
+        "0.3": vitoria
+        "0.4": vitoria
+        "0.5": vitoria
+    "1":
+      scenes:
+        "1.2": vitoria
+        "1.3": vitoria
+        "1.4": vitoria
+        "1.5": vitoria
+        "1.6": leo
+    "2":
+      scenes:
+        "2.1": leo
+        "2.2": vitoria
+        "2.3": vitoria
+    "3":
+      scenes:
+        "3.1": vitoria
+        "3.2": vitoria
+        "3.3": vitoria
+    "4":
+      scenes:
+        "4.1": leo
+        "4.2": leo
+        "4.3": leo
+
+# Slides that use shared image fallbacks.
+images:
+  fallback: assets/image-fallback.svg
+  topographicFallback: assets/ilhabela-topografico-fallback.svg
+
+# Slide 4.1: sketchbook cards.
+sketches:
+  - image: assets/sketch-map.svg
+    caption: Mapa de espaços
+    note: Onde a informação vive hoje
+    rotate: -1.6
+  - image: assets/sketch-flow.svg
+    caption: Fluxo de reserva
+    note: Do desejo ao check-in em 3 toques
+    rotate: 1.2
+  - image: assets/sketch-phones.svg
+    caption: Telas em papel
+    note: Testadas com 4 esportistas
+    rotate: -0.9
+
+# Slide 1.6: research metrics.
+metrics:
+  - value: "78%"
+    label: já perderam viagem até a quadra
+    foot: espaço ocupado ao chegar
+  - value: "64%"
+    label: têm dificuldade para fechar time
+    foot: grupos incompletos
+  - value: "82%"
+    label: não sabem a agenda oficial dos espaços
+    foot: informação só no WhatsApp
+
+# Slide 2.1: research signals.
+rawSignals:
+  - 312 respostas
+  - 84 falas na qualitativa
+  - 9 espaços mapeados
+  - 5 modalidades
+  - 27 grupos de WhatsApp
+
+# Slide 2.1: synthesized behavior patterns.
+patterns:
+  - title: Informação fragmentada
+    copy: Cada grupo guarda um pedaço da verdade sobre a quadra.
+  - title: Ocupação invisível
+    copy: Quem chega não sabe quem está lá, nem até quando.
+  - title: Grupos fechados
+    copy: Quem é de fora não encontra com quem jogar.
+
+# Slide 2.2: athlete profiles.
+athletes:
+  - name: Atleta 01
+    age: null
+    sport: Esporte de exemplo
+    persona: Perfil de demonstração
+    photo: ""
+  - name: Atleta 02
+    age: null
+    sport: Esporte de exemplo
+    persona: Perfil de demonstração
+    photo: ""
+  - name: Atleta 03
+    age: null
+    sport: Esporte de exemplo
+    persona: Perfil de demonstração
+    photo: ""
+
+# Slides 3.1–3.3 and 4.2: user stories and before/after content.
+stories:
+  - id: s1
+    question: O que pode fazer você desistir de ir até uma quadra?
+    answer: Eu saio de casa sem saber se a quadra tá livre. Quando chego, tem fila.
+    person: Camila, 29 · vôlei de areia · Praia Grande
+    userStory: Como esportista que joga depois do trabalho, quero saber em tempo real se o espaço está livre, para não perder a viagem.
+    feature: Status ao vivo dos espaços + reserva de horário
+    route: /mapa
+  - id: s2
+    question: O que costuma dificultar a organização de uma partida?
+    answer: A gente marca no grupo, mas ninguém sabe quem levou a rede.
+    person: Diego, 34 · futebol society · Perequê
+    userStory: Como organizador da pelada, quero combinar o jogo e dividir o material, para o grupo não desistir no meio do caminho.
+    feature: Grupos, escalação e checklist de material
+    route: /ativos/novo
+  - id: s3
+    question: O que torna difícil começar a praticar um esporte novo?
+    answer: Queria começar no basquete, mas não conheço ninguém que jogue no meu horário.
+    person: Rafa, 22 · basquete · Itaquanduba
+    userStory: Como iniciante, quero encontrar grupos do meu nível e horário, para entrar em quadra sem constrangimento.
+    feature: Match por nível + convites abertos
+    route: /
+
+# Test-only persona fixtures for the Ato 2 controller; not shown directly on a slide.
+debugPersonaSets:
+  - - name: Camila
+      sport: Vôlei de areia
+      frequency: 3x por semana
+      barreira: Chegar e a quadra estar ocupada
+      frustration: 82
+    - name: Diego
+      sport: Futebol society
+      frequency: 2x por semana
+      barreira: Fechar time e levar o material
+      frustration: 64
+  - - name: Rafa
+      sport: Basquete
+      frequency: 1x por semana
+      barreira: Não conhecer grupos do meu nível
+      frustration: 71
+    - name: Marina
+      sport: Beach tennis
+      frequency: 4x por semana
+      barreira: A agenda dos espaços muda sem aviso
+      frustration: 58
+
+# Slide 4.3 and the /prototipo demo routes.
+prototype:
+  shell:
+    time: "9:41"
+    navigation:
+      - id: home
+        label: Início
+      - id: spaces
+        label: Espaços
+      - id: groups
+        label: Grupos
+      - id: profile
+        label: Perfil
+  spaces:
+    subtitle: Ilhabela · Praia Grande
+    title: Espaços ao vivo
+    nearbyLabel: Perto de você
+    nearbyDetail: espaços em 3 km
+    bookedLabel: Reservado ✓
+    reserveLabel: Reservar
+    footer: Status atualizado por quem está na quadra.
+    spaces:
+      - id: praia-grande
+        name: Quadra de Areia · Praia Grande
+        status: Livre agora
+        tone: green
+        distance: 350 m
+        detail: Livre até 21h
+        sports: [Vôlei, Futevôlei]
+      - id: pereque
+        name: Arena do Perequê
+        status: Ocupado · libera 19h
+        tone: amber
+        distance: 1,2 km
+        detail: 2 grupos na fila
+        sports: [Society]
+      - id: itaquanduba
+        name: Quadra do Itaquanduba
+        status: Fila · 2 grupos
+        tone: rose
+        distance: 2,8 km
+        detail: Chegada 18h30
+        sports: [Basquete]
+  group:
+    subtitle: Seu grupo
+    title: Pelada do Perequê
+    eventTime: Hoje · 19h30
+    eventTitle: Arena do Perequê · society
+    playerCount: 8
+    playerCountLabel: confirmados
+    players: [DC, AN, LP, MR, JS, TB, CS, VC]
+    checklistTitle: Material do jogo
+    checklist:
+      - id: rede
+        label: Rede
+        owner: Diego
+        checked: true
+      - id: bola
+        label: Bola
+        owner: Ana
+        checked: true
+      - id: coletes
+        label: Coletes
+        owner: Léo
+        checked: false
+      - id: agua
+        label: Água
+        owner: Você
+        checked: false
+    confirmedLabel: Presença confirmada ✓
+    confirmLabel: Confirmar presença
+  discover:
+    subtitle: Match por nível
+    title: Encontrar grupo
+    filters: [Basquete, Iniciante, Hoje à noite]
+    extraFilterLabel: + filtro
+    groupsCountSuffix: grupos no seu horário
+    joinedLabel: Solicitação enviada ✓
+    joinLabel: Entrar no grupo
+    footer: Ninguém fica de fora por não conhecer o grupo.
+    groups:
+      - id: g1
+        name: Basquete da Ilha
+        spot: Quadra do Itaquanduba
+        level: Iniciante · aberto
+        time: Hoje · 19h
+        spots: 3 vagas
+        color: "#1C424A"
+      - id: g2
+        name: Roda de Vôlei
+        spot: Praia Grande
+        level: Todos os níveis
+        time: Amanhã · 7h
+        spots: 6 vagas
+        color: "#FF8800"
+
+# Slide 4.3: UX tags beside the prototype.
+uxTags:
+  - label: Status antes da viagem
+    note: a quadra livre aparece antes de sair de casa
+  - label: Time completo em 2 toques
+    note: convidar quem joga no mesmo horário
+  - label: Confiança de quem é de fora
+    note: nível e convites abertos, sem panelinha
+
+# Slide 2.3: controller fields for the live persona exercise.
+personaFields:
+  - key: name
+    label: Nome
+  - key: sport
+    label: Esporte
+  - key: frequency
+    label: Frequência
+  - key: barreira
+    label: Principal barreira
+
+# Controller navigation for all slides in acts 0–4.
+epics:
+  - id: 0
+    label: Ato 0
+    title: Apresentações e agradecimentos
+    subtitle: Abertura & reconhecimento
+    scenes:
+      - id: "1.1"
+        code: "1.1"
+        title: Tela de Abertura
+        hint: Standby · mapa de Ilhabela
+      - id: "0.1"
+        code: "0.1"
+        title: Leonardo
+        hint: Apresentação
+      - id: "0.2"
+        code: "0.2"
+        title: Vitória
+        hint: Apresentação
+      - id: "0.3"
+        code: "0.3"
+        title: SESC
+        hint: Agradecimento
+      - id: "0.4"
+        code: "0.4"
+        title: Instituto Joga Junto
+        hint: Agradecimento
+      - id: "0.5"
+        code: "0.5"
+        title: Prefeitura de Ilhabela
+        hint: Estabelecimento IETEC · agradecimento
+  - id: 1
+    label: Ato 1
+    title: O que é UX?
+    subtitle: Experiência & problema
+    scenes:
+      - id: "1.2"
+        code: "1.2"
+        title: O que é UX?
+        hint: Pergunta de abertura · explicação da palestrante
+      - id: "1.3"
+        code: "1.3"
+        title: UX além das telas
+        hint: Quatro exemplos do cotidiano
+        steps: 4
+        revealLabels: [o carro, esta apresentação, a praça, o café]
+      - id: "1.4"
+        code: "1.4"
+        title: Dificuldades vividas
+        hint: Experiências da Vitória como esportista na ilha
+      - id: "1.5"
+        code: "1.5"
+        title: A Hipótese
+        hint: Foto + fala da Vitória
+      - id: "1.6"
+        code: "1.6"
+        title: A Realidade em Dados
+        hint: Big numbers sob comando
+        steps: 3
+  - id: 2
+    label: Ato 2
+    title: Quem Entra em Quadra?
+    subtitle: Síntese, respostas, dados brutos & personas
+    scenes:
+      - id: "2.1"
+        code: "2.1"
+        title: Dados e padrões
+        hint: Sinais soltos → padrões de comportamento
+      - id: "2.2"
+        code: "2.2"
+        title: Perfis de atletas
+        hint: Três histórias individuais
+      - id: "2.3"
+        code: "2.3"
+        title: Pessoas na sala
+        hint: Total de participantes para calcular os gráficos
+  - id: 3
+    label: Ato 3
+    title: Da Arquibancada ao App
+    subtitle: Histórias de Usuário & Telas
+    scenes:
+      - id: "3.1"
+        code: "3.1"
+        title: Não perder a viagem
+        hint: Pergunta → resposta → história de usuário → funcionalidade · Camila
+        steps: 4
+        revealLabels: [pergunta, resposta, história de usuário, funcionalidade]
+      - id: "3.2"
+        code: "3.2"
+        title: Organizar a pelada
+        hint: Pergunta → resposta → história de usuário → funcionalidade · Diego
+        steps: 4
+        revealLabels: [pergunta, resposta, história de usuário, funcionalidade]
+      - id: "3.3"
+        code: "3.3"
+        title: Encontrar companhia
+        hint: Pergunta → resposta → história de usuário → funcionalidade · Rafa
+        steps: 4
+        revealLabels: [pergunta, resposta, história de usuário, funcionalidade]
+  - id: 4
+    label: Ato 4
+    title: Mão na Massa
+    subtitle: Wireframe & Protótipo
+    scenes:
+      - id: "4.1"
+        code: "4.1"
+        title: Papel e Caneta
+        hint: Mesa de rascunhos
+      - id: "4.2"
+        code: "4.2"
+        title: Antes e Depois
+        hint: Papel × tela final
+      - id: "4.3"
+        code: "4.3"
+        title: Protótipo em Palco
+        hint: Celular em destaque
+
+# Per-slide copy and labels; each key below is the affected slide ID.
+sceneContent:
+  # Slide 1.1: opening screen.
+  "1.1":
+    eyebrow: Palestra ao vivo · UX Design
+    brandStart: Ilh
+    brandEnd: Ativa
+    subtitle: UX Design aplicado à experiência do esportista nos espaços públicos de Ilhabela.
+    actLabel: Ato 0 · Apresentações e agradecimentos
+    mappedSpacesValue: "9"
+    mappedSpacesLabel: espaços públicos mapeados
+  # Slide 0.1: Leonardo's presenter card.
+  "0.1":
+    presentationLabel: Apresentação
+    photoPlaceholder: Carregar uma imagem
+    photoAreaLabel: "Espaço reservado para foto de {name}"
+    photoAltPrefix: Foto de
+    fieldLabels:
+      age: Idade
+      role: Função atual
+      education: Escolaridade
+      empty: A preencher
+  # Slide 0.2: Vitória's presenter card.
+  "0.2":
+    presentationLabel: Apresentação
+    photoPlaceholder: Carregar uma imagem
+    photoAreaLabel: "Espaço reservado para foto de {name}"
+    photoAltPrefix: Foto de
+    fieldLabels:
+      age: Idade
+      role: Função atual
+      education: Escolaridade
+      empty: A preencher
+  # Slides 0.3–0.5: acknowledgment cards.
+  "0.3":
+    heading: Agradecimentos
+    establishmentLabel: "Estabelecimento:"
+  "0.4":
+    heading: Agradecimentos
+    establishmentLabel: "Estabelecimento:"
+  "0.5":
+    heading: Agradecimentos
+    establishmentLabel: "Estabelecimento:"
+  # Slide 1.2: UX question.
+  "1.2":
+    title: O que é
+    emphasis: UX?
+  # Slide 1.3: everyday UX examples.
+  "1.3":
+    eyebrow: UX além do software
+    title: Experiências do cotidiano
+    countLabel: exemplos
+    pendingLabel: Próximo exemplo
+    examples:
+      - title: O carro
+        copy: "O carro que vocês usam foi pensado para entregar uma experiência: conforto, segurança e controles ao alcance."
+      - title: Esta apresentação
+        copy: "Esta apresentação foi pensada para apresentar uma experiência: ritmo, imagens e participação conduzem a atenção."
+      - title: A praça
+        copy: Uma praça bem sinalizada ajuda você a encontrar a quadra e chegar com mais tranquilidade.
+      - title: O café
+        copy: Em um café, o caminho da fila ao pedido pode ser simples e acolhedor — e muda como você se sente no lugar.
+  # Slide 1.4: Vitória's experiences.
+  "1.4":
+    eyebrow: Vitória · esportista em Ilhabela
+    title: Dificuldades que vivi no esporte
+    difficulties:
+      - title: Disponibilidade
+        copy: Eu saía de casa sem saber se a quadra estaria livre e só descobria ao chegar.
+        context: Vitória · experiência pessoal
+        image: assets/hero-court.svg
+        imageAlt: Ilustração de uma quadra de areia ao entardecer
+      - title: Organização do jogo
+        copy: Mesmo com o jogo combinado, eu ainda precisava alinhar o horário e quem levaria o material.
+        context: Vitória · experiência pessoal
+        image: assets/sketch-flow.svg
+        imageAlt: Esboço de etapas para organizar uma atividade
+        reverse: true
+      - title: Começar a jogar
+        copy: Encontrar pessoas disponíveis para jogar no mesmo horário também era um desafio para mim.
+        context: Vitória · experiência pessoal
+        image: assets/sketch-phones.svg
+        imageAlt: Esboço de telas para encontrar atividades e grupos
+  # Slide 1.5: research hypothesis.
+  "1.5":
+    eyebrow: Polo Vitória · vivência real
+    quote: “Chego com a bola debaixo do braço e a quadra tá tomada. Ou tá sem rede, sem luz, sem ninguém pra dividir o jogo.”
+    attribution: Camila, 29 · vôlei de areia · Praia Grande
+    takeaway: A dor não é a falta de espaço. É chegar sem saber o que vai encontrar.
+    image: assets/hero-court.svg
+    imageAlt: Quadra de areia pública vazia em Ilhabela no fim da tarde
+  # Slide 1.6: research metrics.
+  "1.6":
+    eyebrow: Pesquisa quantitativa · Ilhabela 2025
+    title: A realidade em dados
+    revealedLabel: revelados
+    waitingLabel: Aguardando
+  # Slide 2.1: signals and patterns.
+  "2.1":
+    eyebrow: Ato 2 · Síntese de dados
+    title: Dos dados aos padrões
+    summary: Os sinais se repetem e revelam necessidades comuns.
+    signalsLabel: Dados soltos
+    patternsLabel: Padrões de comportamento
+  # Slide 2.2: athlete profiles.
+  "2.2":
+    eyebrow: Ato 2 · Perfis de atletas
+    title: Quem entra em quadra?
+    summary: Três atletas, cada um com sua própria história.
+    athleteLabel: Atleta
+    photoMissingLabel: Foto não configurada
+    missingNameLabel: Nome não definido
+    missingAgeLabel: Idade —
+    missingSportLabel: Esporte não definido
+    missingPersonaLabel: Frase da persona não definida
+    photoAltPrefix: Foto de
+    yearsSuffix: anos
+  # Slide 2.3: live audience persona exercise.
+  "2.3":
+    eyebrow: Dinâmica com a plateia · ao vivo
+    title: Quem entra em quadra
+    summary: Duas fichas de atleta em branco. A plateia dita, o telão preenche.
+    profileLabel: Perfil
+    emptyStatus: ficha em branco
+    liveStatus: ao vivo
+    frustrationLabel: Barra de frustração
+    emptyFieldValue: —
+    sentStatus: no telão
+    draftStatus: vazio
+    clearButtonLabel: Limpar personas
+    fieldPlaceholders:
+      name: Camila
+      sport: Vôlei de areia
+      frequency: 3x por semana
+      barreira: Chegar e a quadra estar cheia
+    frustrationControlLabel: Frustração
+  # Slides 3.1–3.3: shared story-scene labels.
+  "3.1":
+    questionLabel: Pergunta da pesquisa · Vitória
+    responseLabel: Resposta da pesquisa · Vitória
+    storyLabel: História de usuário · Leo
+    featureLabel: Funcionalidade · Leo
+  # Slide 4.1: sketchbook.
+  "4.1":
+    eyebrow: Ato 4 · Wireframe
+    title: Papel e caneta
+    summary: "Antes de qualquer pixel: rascunho, teste com quem joga e correção no traço."
+  # Slide 4.2: before and after.
+  "4.2":
+    eyebrow: Ato 4 · Do esboço à tela
+    title: Antes e depois
+    summary: "O que sobreviveu do papel: hierarquia, um toque por decisão e a fala da comunidade."
+    beforeLabel: Antes · papel
+    beforeImageAlt: Wireframes desenhados à mão no papel
+    afterLabel: Depois · tela final
+    sketchImage: assets/sketch-phones.svg
+  # Slide 4.3: embedded prototype.
+  "4.3":
+    eyebrow: Ato 4 · MVP 4.3
+    title: Protótipo em palco
+    summary: Navegação livre. O telão acompanha a tela do protótipo enquanto a conversa acontece.
+    emptyRouteLabel: Sem rota de protótipo
+    productEyebrow: Experiência do esportista
+    productTitle: O que está em jogo
+
+# Slides 2.4–2.11; responses feed the dashboard 2.12 and personas 2.13.
+audience:
+  topics:
+    - id: age-profile
+      title: Faixa Etária (Perfil do Participante)
+      questions:
+        - id: under-18
+          variable: q_1_1
+          text: "Quem aqui tem menos de 18 anos?"
+        - id: age-18-25
+          variable: q_1_2
+          text: "Quem aqui tem entre 18 e 25 anos?"
+        - id: age-26-35
+          variable: q_1_3
+          text: "Quem aqui tem entre 26 e 35 anos?"
+        - id: age-36-50
+          variable: q_1_4
+          text: "Quem aqui tem entre 36 e 50 anos?"
+        - id: over-50
+          variable: q_1_5
+          text: "Quem aqui tem mais de 50 anos?"
+    - id: sport-frequency
+      title: Frequência de Prática Esportiva
+      questions:
+        - id: occasional
+          variable: q_2_1
+          text: "Quem pratica atividade física 1 vez por semana ou menos?"
+        - id: regular
+          variable: q_2_2
+          text: "Quem pratica atividade física de 2 a 3 vezes por semana?"
+        - id: intense
+          variable: q_2_3
+          text: "Quem pratica atividade física 4 vezes por semana ou mais?"
+    - id: preferred-modality
+      title: Modalidade e Espaço Preferido
+      questions:
+        - id: court-sports
+          variable: q_3_a
+          text: "Quem prefere esportes coletivos e de quadra (futsal, basquete, vôlei)?"
+        - id: outdoor-individual
+          variable: q_3_b
+          text: "Quem prefere atividades ao ar livre e individuais (caminhada, corrida, trilha, yoga, academia ao ar livre)?"
+        - id: both-modalities
+          variable: q_3_c
+          text: "Quem pratica ambos os tipos com frequência?"
+    - id: travel-uncertainty
+      title: Incerteza Logística (Perder a Viagem)
+      questions:
+        - id: lost-trip
+          variable: q_4
+          text: "Quem aqui já saiu de casa e, ao chegar no local público, encontrou o espaço lotado, ocupado ou sem condições de uso?"
+    - id: groups-whatsapp
+      title: Gestão de Grupos e WhatsApp
+      questions:
+        - id: organizer
+          variable: q_5
+          text: "Quem aqui costuma ser o 'organizador' do grupo — aquele que sofre cobrando presença e montando lista?"
+    - id: cancellations
+      title: Cancelamentos e Faltas de Compromisso (W.O.)
+      questions:
+        - id: cancelled-last-minute
+          variable: q_6
+          text: "Quem aqui já teve uma partida ou treino cancelado em cima da hora por falta de gente?"
+    - id: company-safety
+      title: Companhia, Segurança e Filtros
+      questions:
+        - id: skipped-without-company
+          variable: q_7
+          text: "Quem aqui já deixou de se exercitar ou fazer uma atividade ao ar livre por falta de companhia?"
+    - id: public-infrastructure
+      title: Infraestrutura e Comunicação com o Poder Público
+      questions:
+        - id: found-damaged-space
+          variable: q_8_a
+          text: "Quem já encontrou um espaço público com defeito (falta de luz, tabela sem aro, piso escorregadio, banheiro ruim)?"
+        - id: knows-reporting-channel
+          variable: q_8_b
+          text: "Quem sabia exatamente por QUAL CANAL cobrar a prefeitura de forma rápida para resolver o problema?"
+
+# Controller test data; applying a set changes audience slides 2.4–2.13.
+audienceTestSets:
+  sets:
+    - id: racha-de-quadra
+      nome: "Racha de quadra"
+      descricao: "Frequência alta, esporte coletivo e dores de organização."
+      total_pessoas: 100
+      respostas:
+        q_1_1: 8
+        q_1_2: 28
+        q_1_3: 34
+        q_1_4: 22
+        q_1_5: 8
+        q_2_1: 18
+        q_2_2: 42
+        q_2_3: 40
+        q_3_a: 56
+        q_3_b: 18
+        q_3_c: 26
+        q_4: 55
+        q_5: 62
+        q_6: 48
+        q_7: 29
+        q_8_a: 36
+        q_8_b: 22
+
+    - id: outdoor-zeladoria
+      nome: "Outdoor e zeladoria"
+      descricao: "Atividades ao ar livre, manutenção e dificuldade para cobrar reparos."
+      total_pessoas: 80
+      respostas:
+        q_1_1: 4
+        q_1_2: 14
+        q_1_3: 24
+        q_1_4: 24
+        q_1_5: 14
+        q_2_1: 24
+        q_2_2: 30
+        q_2_3: 26
+        q_3_a: 15
+        q_3_b: 42
+        q_3_c: 23
+        q_4: 48
+        q_5: 8
+        q_6: 14
+        q_7: 46
+        q_8_a: 59
+        q_8_b: 12
+
+    - id: perfil-equilibrado
+      nome: "Perfil equilibrado"
+      descricao: "Respostas distribuídas entre modalidades, frequência e dores."
+      total_pessoas: 120
+      respostas:
+        q_1_1: 10
+        q_1_2: 28
+        q_1_3: 36
+        q_1_4: 32
+        q_1_5: 14
+        q_2_1: 30
+        q_2_2: 54
+        q_2_3: 36
+        q_3_a: 42
+        q_3_b: 44
+        q_3_c: 34
+        q_4: 50
+        q_5: 28
+        q_6: 25
+        q_7: 42
+        q_8_a: 48
+        q_8_b: 78
+
+# Slide 2.13: fallback archetypes for calculated audience personas.
+arquetipos:
+  - id: capitao_quadra
+    nome: "O Capitão de Quadra"
+    subtitulo: "O Organizador de Grupos"
+    eixo: "coletivo"
+    descricao_base: "Centraliza os grupos de WhatsApp, sofre cobrando confirmação da galera e se frustra quando o jogo cai em cima da hora."
+    foco_solucao: "Gestão automática de lista de presença e status da quadra em tempo real."
+    pesos:
+      q_3_a: 1.5
+      q_3_c: 1.0
+      q_5: 2.5
+      q_6: 2.0
+    dores_associadas:
+      - variavel: "q_5"
+        texto: "Sofre organizando lista e cobrando presença"
+      - variavel: "q_6"
+        texto: "Já teve partida cancelada por W.O."
+      - variavel: "q_4"
+        texto: "Já perdeu viagem por quadra ocupada"
+
+  - id: atleta_racha
+    nome: "O Atleta de Racha"
+    subtitulo: "Frequente e Competitivo"
+    eixo: "coletivo"
+    descricao_base: "Pratica esportes coletivos várias vezes na semana e perde a paciência ao chegar no local e encontrá-lo lotado ou sem condições de jogo."
+    foco_solucao: "Saber previamente a lotação e as condições da quadra antes de sair de casa."
+    pesos:
+      q_2_3: 2.0
+      q_3_a: 1.5
+      q_3_c: 1.5
+      q_4: 2.5
+    dores_associadas:
+      - variavel: "q_4"
+        texto: "Já deu viagem perdida por espaço lotado/sem uso"
+      - variavel: "q_8_a"
+        texto: "Encontrou quadra com defeito (luz, aro, piso)"
+      - variavel: "q_6"
+        texto: "Já teve treino cancelado por falta de gente"
+
+  - id: jogador_avulso
+    nome: "O Jogador Avulso"
+    subtitulo: "Ocasional e Sem Grupo Fixo"
+    eixo: "coletivo"
+    descricao_base: "Quer jogar ou voltar à ativa, mas não faz parte de uma panelinha fixa e acaba desistindo por falta de companhia."
+    foco_solucao: "Encontrar partidas abertas na região precisando de mais um jogador."
+    pesos:
+      q_2_1: 2.0
+      q_3_a: 1.5
+      q_3_c: 1.0
+      q_7: 2.5
+    dores_associadas:
+      - variavel: "q_7"
+        texto: "Deixou de praticar por falta de companhia"
+      - variavel: "q_6"
+        texto: "Sofre com cancelamentos em cima da hora"
+      - variavel: "q_4"
+        texto: "Já encontrou o espaço ocupado ao chegar"
+
+  - id: explorador_outdoor
+    nome: "O Explorador Outdoor"
+    subtitulo: "Corrida, Trilha e Ar Livre"
+    eixo: "outdoor_infra"
+    descricao_base: "Prefere atividades individuais ao ar livre, mas trava na constância quando não tem companhia ou segurança no trajeto."
+    foco_solucao: "Conectar-se com parceiros de treino e ver locais movimentados e seguros."
+    pesos:
+      q_2_2: 1.5
+      q_2_3: 1.5
+      q_3_b: 2.0
+      q_7: 2.5
+    dores_associadas:
+      - variavel: "q_7"
+        texto: "Já deixou de treinar ao ar livre por falta de companhia"
+      - variavel: "q_8_a"
+        texto: "Encontrou espaços públicos com problemas de manutenção"
+      - variavel: "q_4"
+        texto: "Já perdeu viagem por local lotado ou sem condições"
+
+  - id: fiscal_cidadao
+    nome: "O Fiscal Cidadão"
+    subtitulo: "Usuário Crítico de Zeladoria"
+    eixo: "outdoor_infra"
+    descricao_base: "Usa os espaços públicos com frequência, esbarra constantemente em problemas de infraestrutura, mas não sabe por qual canal cobrar a prefeitura."
+    foco_solucao: "Canal direto e rápido para reportar defeitos e acompanhar reparos públicos."
+    pesos:
+      q_2_2: 1.0
+      q_2_3: 2.0
+      q_8_a: 2.5
+      dor_q_8_b: 2.5
+    dores_associadas:
+      - variavel: "q_8_a"
+        texto: "Encontrou espaço público com defeito estrutural"
+      - variavel: "dor_q_8_b"
+        texto: "Não sabia por qual canal cobrar a prefeitura"
+      - variavel: "q_4"
+        texto: "Encontrou o espaço sem condições de uso"
+
+  - id: esportista_fim_semana
+    nome: "O Esportista de Fim de Semana"
+    subtitulo: "Ocasional e Pragmático"
+    eixo: "outdoor_infra"
+    descricao_base: "Tem pouco tempo livre na semana; quando sai para caminhar ou usar equipamentos públicos, quer garantir espaço livre e bem cuidado."
+    foco_solucao: "Previsibilidade de horários vazios e garantia de infraestrutura funcionando."
+    pesos:
+      q_2_1: 2.5
+      q_3_b: 2.0
+      q_4: 2.0
+      q_8_a: 1.5
+    dores_associadas:
+      - variavel: "q_4"
+        texto: "Já perdeu o pouco tempo livre com local lotado"
+      - variavel: "q_8_a"
+        texto: "Encontrou equipamento ou espaço danificado"
+      - variavel: "dor_q_8_b"
+        texto: "Não sabia onde reportar problemas do espaço"
+
+# Controller timers for acts 0–4; this config does not change slide content.
+acts:
+  - id: 0
+    plannedSeconds: 600
+  - id: 1
+    plannedSeconds: 1200
+  - id: 2
+    plannedSeconds: 1200
+  - id: 3
+    plannedSeconds: 1200
+  - id: 4
+    plannedSeconds: 1200

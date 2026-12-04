@@ -1,0 +1,117 @@
+# Slide 4.3 and the /prototipo demo routes: shell, spaces, groups, and discovery.
+prototype:
+  shell:
+    time: "9:41"
+    navigation:
+      - id: home
+        label: Início
+      - id: spaces
+        label: Espaços
+      - id: groups
+        label: Grupos
+      - id: profile
+        label: Perfil
+  spaces:
+    subtitle: Ilhabela · Praia Grande
+    title: Espaços ao vivo
+    nearbyLabel: Perto de você
+    nearbyDetail: espaços em 3 km
+    bookedLabel: Reservado ✓
+    reserveLabel: Reservar
+    footer: Status atualizado por quem está na quadra.
+    spaces:
+      - id: praia-grande
+        name: Quadra de Areia · Praia Grande
+        status: Livre agora
+        tone: green
+        distance: 350 m
+        detail: Livre até 21h
+        sports: [Vôlei, Futevôlei]
+      - id: pereque
+        name: Arena do Perequê
+        status: Ocupado · libera 19h
+        tone: amber
+        distance: 1,2 km
+        detail: 2 grupos na fila
+        sports: [Society]
+      - id: itaquanduba
+        name: Quadra do Itaquanduba
+        status: Fila · 2 grupos
+        tone: rose
+        distance: 2,8 km
+        detail: Chegada 18h30
+        sports: [Basquete]
+  group:
+    subtitle: Seu grupo
+    title: Pelada do Perequê
+    eventTime: Hoje · 19h30
+    eventTitle: Arena do Perequê · society
+    playerCount: 8
+    playerCountLabel: confirmados
+    players: [DC, AN, LP, MR, JS, TB, CS, VC]
+    checklistTitle: Material do jogo
+    checklist:
+      - id: rede
+        label: Rede
+        owner: Diego
+        checked: true
+      - id: bola
+        label: Bola
+        owner: Ana
+        checked: true
+      - id: coletes
+        label: Coletes
+        owner: Léo
+        checked: false
+      - id: agua
+        label: Água
+        owner: Você
+        checked: false
+    confirmedLabel: Presença confirmada ✓
+    confirmLabel: Confirmar presença
+  discover:
+    subtitle: Match por nível
+    title: Encontrar grupo
+    filters: [Basquete, Iniciante, Hoje à noite]
+    extraFilterLabel: + filtro
+    groupsCountSuffix: grupos no seu horário
+    joinedLabel: Solicitação enviada ✓
+    joinLabel: Entrar no grupo
+    footer: Ninguém fica de fora por não conhecer o grupo.
+    groups:
+      - id: g1
+        name: Basquete da Ilha
+        spot: Quadra do Itaquanduba
+        level: Iniciante · aberto
+        time: Hoje · 19h
+        spots: 3 vagas
+        color: "#1C424A"
+      - id: g2
+        name: Roda de Vôlei
+        spot: Praia Grande
+        level: Todos os níveis
+        time: Amanhã · 7h
+        spots: 6 vagas
+        color: "#FF8800"
+
+# Slide 4.3: UX tags displayed beside the prototype.
+
+uxTags:
+  - label: Status antes da viagem
+    note: a quadra livre aparece antes de sair de casa
+  - label: Time completo em 2 toques
+    note: convidar quem joga no mesmo horário
+  - label: Confiança de quem é de fora
+    note: nível e convites abertos, sem panelinha
+
+# Slide 4.3: prototype scene labels.
+
+sceneContent:
+  # Slide 4.3: embedded prototype.
+  "4.3":
+    eyebrow: Ato 4 · MVP 4.3
+    title: Protótipo em palco
+    summary: Navegação livre. O telão acompanha a tela do protótipo enquanto a conversa acontece.
+    emptyRouteLabel: Sem rota de protótipo
+    productEyebrow: Experiência do esportista
+    productTitle: O que está em jogo

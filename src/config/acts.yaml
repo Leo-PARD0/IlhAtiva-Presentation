@@ -1,0 +1,12 @@
+# Controller timers for acts 0–4; this config does not change slide content.
+acts:
+  - id: 0
+    plannedSeconds: 600
+  - id: 1
+    plannedSeconds: 1200
+  - id: 2
+    plannedSeconds: 1200
+  - id: 3
+    plannedSeconds: 1200
+  - id: 4
+    plannedSeconds: 1200

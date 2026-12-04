@@ -1,92 +1,339 @@
-import { motion } from "framer-motion";
-import { useStageAnimationsEnabled } from "@/components/stage/StageAnimationContext";
+import { useEffect, useRef, useState } from "react";
+import "maplibre-gl/dist/maplibre-gl.css";
+import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
+import useOpenFreeMapStatus from "@/hooks/useOpenFreeMapStatus";
+import { OPENFREEMAP_TILEJSON_URL } from "@/lib/openFreeMap";
 import { cn } from "@/lib/utils";
+import { createTopographicCanvas } from "@/utils/topographicRelief";
+import { IMAGES } from "@/utils/presentationData";
 
-const ISLAND_PATH =
-  "M292 34 C340 44 372 82 366 126 C360 168 322 190 316 226 C310 262 336 292 330 330 C324 368 288 392 282 428 C276 464 300 494 274 530 C248 566 196 582 158 560 C120 538 112 492 128 452 C144 412 178 388 176 348 C174 308 138 284 146 240 C154 196 196 176 200 134 C204 92 244 24 292 34 Z";
+export const THEME_CONFIG = {
+  islandFill: "#F2D665",
+  landcoverFill: "#C6D9B6",
+  coastline: "#E86A24",
+  coastlineWidth: 1.8,
+  coastlineBlur: 0.4,
+  coastlineOpacity: 0.9,
+  seaGlow: "#8CCEEA",
+  seaWaves: [
+    { width: 7, blur: 2, opacity: 0.22 },
+    { width: 12, blur: 4, opacity: 0.13 },
+    { width: 18, blur: 6, opacity: 0.07 },
+  ],
+};
 
-const PINS = [
-  { x: 292, y: 130, label: "Barra Velha" },
-  { x: 240, y: 206, label: "Itaquanduba" },
-  { x: 200, y: 312, label: "Perequê" },
-  { x: 232, y: 430, label: "Praia Grande" },
+const MAP_CENTER = [-45.355, -23.825];
+const MAP_BOUNDS = [
+  [-45.805, -24.4],
+  [-44.905, -23.25],
 ];
 
-export default function IlhaMap({ color = "#FF8800", className }) {
-  const animationsEnabled = useStageAnimationsEnabled();
+// Simplified coastline from OSM relation 2021025.
+const ISLAND_BOUNDARY = {
+  type: "Feature",
+  properties: {},
+  geometry: {
+    type: "Polygon",
+    coordinates: [
+      [
+        [-45.462051, -23.888361],
+        [-45.459363, -23.898463],
+        [-45.460629, -23.90899],
+        [-45.455815, -23.919977],
+        [-45.445274, -23.931527],
+        [-45.427901, -23.939303],
+        [-45.404661, -23.934765],
+        [-45.380911, -23.929894],
+        [-45.357432, -23.927917],
+        [-45.345141, -23.923493],
+        [-45.339098, -23.92413],
+        [-45.325846, -23.911827],
+        [-45.309556, -23.912418],
+        [-45.301644, -23.912829],
+        [-45.289917, -23.916164],
+        [-45.280009, -23.930129],
+        [-45.283016, -23.945169],
+        [-45.27321, -23.959842],
+        [-45.264034, -23.966367],
+        [-45.235055, -23.949954],
+        [-45.235418, -23.944285],
+        [-45.234819, -23.931985],
+        [-45.237925, -23.922728],
+        [-45.238211, -23.908857],
+        [-45.226593, -23.90218],
+        [-45.240728, -23.893872],
+        [-45.249706, -23.90217],
+        [-45.261534, -23.892273],
+        [-45.277619, -23.885092],
+        [-45.270096, -23.880383],
+        [-45.276297, -23.872719],
+        [-45.290521, -23.86939],
+        [-45.285527, -23.863185],
+        [-45.281737, -23.849585],
+        [-45.265327, -23.83857],
+        [-45.247058, -23.83831],
+        [-45.226792, -23.837076],
+        [-45.243832, -23.837029],
+        [-45.240559, -23.830142],
+        [-45.242643, -23.82191],
+        [-45.236887, -23.810517],
+        [-45.237361, -23.801104],
+        [-45.230793, -23.778413],
+        [-45.238566, -23.767431],
+        [-45.257503, -23.762085],
+        [-45.267156, -23.743326],
+        [-45.27686, -23.734902],
+        [-45.293377, -23.733115],
+        [-45.314666, -23.726149],
+        [-45.341518, -23.727885],
+        [-45.347968, -23.748529],
+        [-45.352271, -23.768045],
+        [-45.358401, -23.784934],
+        [-45.370267, -23.814576],
+        [-45.394159, -23.832981],
+        [-45.41364, -23.847789],
+        [-45.423789, -23.859925],
+        [-45.432386, -23.867352],
+        [-45.443173, -23.87525],
+        [-45.451765, -23.884854],
+        [-45.462051, -23.888361],
+      ],
+    ],
+  },
+};
+
+function createMapStyle(relief, coastlineColor) {
+  return {
+    version: 8,
+    sources: {
+      "ilha-boundary": {
+        type: "geojson",
+        data: ISLAND_BOUNDARY,
+        attribution: "© OpenStreetMap contributors",
+      },
+      openfreemap: {
+        type: "vector",
+        url: OPENFREEMAP_TILEJSON_URL,
+        attribution:
+          '<a href="https://openfreemap.org">© OpenFreeMap</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>',
+      },
+      "relief-canvas": {
+        type: "canvas",
+        canvas: relief.canvas,
+        coordinates: relief.coordinates,
+        animate: false,
+      },
+    },
+    layers: [
+      {
+        id: "ilhabela-landcover",
+        type: "fill",
+        source: "openfreemap",
+        "source-layer": "landcover",
+        filter: ["within", ISLAND_BOUNDARY.geometry],
+        paint: {
+          "fill-color": THEME_CONFIG.landcoverFill,
+          "fill-opacity": 0.55,
+        },
+      },
+      {
+        id: "ilhabela-fill",
+        type: "fill",
+        source: "ilha-boundary",
+        paint: {
+          "fill-color": THEME_CONFIG.islandFill,
+          "fill-opacity": 1,
+        },
+      },
+      ...THEME_CONFIG.seaWaves.map((wave, index) => ({
+        id: `ilhabela-sea-wave-${index + 1}`,
+        type: "line",
+        source: "ilha-boundary",
+        paint: {
+          "line-color": THEME_CONFIG.seaGlow,
+          "line-width": wave.width,
+          "line-blur": wave.blur,
+          "line-opacity": wave.opacity,
+        },
+      })),
+      {
+        id: "ilhabela-relief-raster",
+        type: "raster",
+        source: "relief-canvas",
+        paint: {
+          "raster-opacity": 1,
+          "raster-fade-duration": 0,
+        },
+      },
+      {
+        id: "ilhabela-coastline",
+        type: "line",
+        source: "ilha-boundary",
+        paint: {
+          "line-color": coastlineColor,
+          "line-color-transition": { duration: 900 },
+          "line-width": THEME_CONFIG.coastlineWidth,
+          "line-blur": THEME_CONFIG.coastlineBlur,
+          "line-opacity": THEME_CONFIG.coastlineOpacity,
+        },
+      },
+    ],
+  };
+}
+
+export default function IlhaMap({
+  className,
+  coastlineColor = THEME_CONFIG.coastline,
+}) {
+  const containerRef = useRef(null);
+  const mapRef = useRef(null);
+  const coastlineColorRef = useRef(coastlineColor);
+  const status = useOpenFreeMapStatus();
+  const isConnected = status.state === "connected";
+  const [mapReady, setMapReady] = useState(false);
+  const [mapFailed, setMapFailed] = useState(false);
+  const [mapFailure, setMapFailure] = useState("");
+
+  useEffect(() => {
+    coastlineColorRef.current = coastlineColor;
+    const map = mapRef.current;
+    if (map?.isStyleLoaded() && map.getLayer("ilhabela-coastline")) {
+      map.setPaintProperty("ilhabela-coastline", "line-color", coastlineColor);
+    }
+  }, [coastlineColor]);
+
+  useEffect(() => {
+    if (!isConnected || !containerRef.current) {
+      setMapReady(false);
+      setMapFailed(false);
+      return undefined;
+    }
+
+    let active = true;
+    let map;
+    setMapReady(false);
+    setMapFailed(false);
+    setMapFailure("");
+
+    const initializeMap = async () => {
+      try {
+        const {
+          Map: MapLibreMap,
+          setWorkerUrl,
+        } = await import("maplibre-gl");
+        if (!active || !containerRef.current) return;
+
+        const contoursResponse = await fetch("/data/ilhabela-contours.geojson");
+        if (!contoursResponse.ok) {
+          throw new Error(
+            `Falha ao carregar as curvas de nível (${contoursResponse.status}).`,
+          );
+        }
+        const contours = await contoursResponse.json();
+        const relief = createTopographicCanvas(contours, ISLAND_BOUNDARY);
+        if (!active || !containerRef.current) return;
+
+        setWorkerUrl(maplibreWorkerUrl);
+
+        map = new MapLibreMap({
+          container: containerRef.current,
+          style: createMapStyle(relief, coastlineColorRef.current),
+          center: MAP_CENTER,
+          zoom: 9.5,
+          minZoom: 8.5,
+          maxZoom: 14.5,
+          maxBounds: MAP_BOUNDS,
+          attributionControl: false,
+          interactive: false,
+          canvasContextAttributes: { alpha: true, antialias: true },
+          dragRotate: false,
+          pitchWithRotate: false,
+          touchPitch: false,
+        });
+        mapRef.current = map;
+
+        map.getCanvas().style.backgroundColor = "transparent";
+        map.on("load", () => {
+          if (!active) return;
+          map.setPaintProperty(
+            "ilhabela-coastline",
+            "line-color",
+            coastlineColorRef.current,
+          );
+          map.resize();
+          map.fitBounds(
+            [
+              [-45.47, -23.972],
+              [-45.221, -23.721],
+            ],
+            { padding: 15, duration: 0 },
+          );
+          setMapReady(true);
+        });
+        map.on("error", (event) => {
+          if (!active) return;
+          setMapReady(false);
+          setMapFailed(true);
+          setMapFailure(
+            event.error?.message || "Erro ao carregar o mapa interativo.",
+          );
+          mapRef.current = null;
+          map.remove();
+        });
+      } catch (error) {
+        if (!active) return;
+        setMapFailed(true);
+        setMapFailure(
+          error instanceof Error
+            ? error.message
+            : "Não foi possível iniciar o mapa interativo.",
+        );
+      }
+    };
+
+    void initializeMap();
+
+    return () => {
+      active = false;
+      if (mapRef.current === map) mapRef.current = null;
+      map?.remove();
+    };
+  }, [isConnected]);
+
+  const showMap = isConnected && mapReady && !mapFailed;
 
   return (
-    <svg
-      viewBox="0 0 520 640"
-      className={cn("drop-shadow-xl ring-4 ring-white/80", className)}
-      fill="none"
-      role="img"
-      aria-label="Mapa estilizado de Ilhabela com os espaços esportivos mapeados"
+    <div
+      className={cn(
+        "pointer-events-none relative h-full w-full max-w-full overflow-hidden bg-transparent",
+        className,
+      )}
+      role="region"
+      aria-label="Mapa topográfico interativo de Ilhabela"
+      title={mapFailure ? `Exibindo imagem local: ${mapFailure}` : undefined}
     >
-      <defs>
-        <linearGradient id="ilha-fill" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#1C424A" />
-          <stop offset="100%" stopColor="#1C424A" />
-        </linearGradient>
-      </defs>
-
-      <path d={ISLAND_PATH} fill="url(#ilha-fill)" stroke="#0C2127" strokeOpacity="0.35" strokeWidth="2" />
-      <path
-        d={ISLAND_PATH}
-        fill="none"
-        stroke="#F5F5F0"
-        strokeOpacity="0.24"
-        strokeWidth="1"
-        transform="translate(250 300) scale(0.82) translate(-250 -300)"
-      />
-      <path
-        d={ISLAND_PATH}
-        fill="none"
-        stroke="#F5F5F0"
-        strokeOpacity="0.18"
-        strokeWidth="1"
-        transform="translate(250 300) scale(0.64) translate(-250 -300)"
-      />
-
-      <polyline
-        points={PINS.map((pin) => `${pin.x},${pin.y}`).join(" ")}
-        stroke={color}
-        strokeOpacity="0.65"
-        strokeWidth="2"
-      />
-
-      {PINS.map((pin, index) => (
-        <g key={pin.label}>
-          <motion.circle
-            cx={pin.x}
-            cy={pin.y}
-            r={18}
-            fill={color}
-            fillOpacity="0.2"
-            animate={
-              animationsEnabled
-                ? { r: [12, 22, 12], opacity: [0.45, 0.08, 0.45] }
-                : { r: 12, opacity: 0.45 }
-            }
-            transition={{
-              duration: animationsEnabled ? 3 : 0,
-              repeat: animationsEnabled ? Infinity : 0,
-              delay: animationsEnabled ? index * 0.35 : 0,
-              ease: "easeInOut",
-            }}
-          />
-          <circle cx={pin.x} cy={pin.y} r={6} fill="#FFB200" stroke="#0C2127" strokeWidth="2" />
-          <text
-            x={pin.x + 14}
-            y={pin.y + 5}
-            fill="#F5F5F0"
-            fontSize="16"
-            fontFamily="Inter, sans-serif"
-          >
-            {pin.label}
-          </text>
-        </g>
-      ))}
-    </svg>
+      {isConnected && !mapFailed ? (
+        <div
+          ref={containerRef}
+          className="pointer-events-none absolute inset-0 bg-transparent"
+          style={{
+            opacity: showMap ? 1 : 0,
+          }}
+          aria-hidden={!showMap}
+        />
+      ) : null}
+      {!showMap ? (
+        <img
+          src={IMAGES.topographicFallback}
+          alt="Ilustração topográfica de Ilhabela"
+          className="absolute inset-0 h-full w-full object-contain"
+        />
+      ) : null}
+      {mapFailure ? (
+        <span className="sr-only" role="status" aria-live="polite">
+          Mapa interativo indisponível. Exibindo a ilustração local.
+        </span>
+      ) : null}
+    </div>
   );
 }

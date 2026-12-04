@@ -20,7 +20,7 @@ export default function StageCanvas({ children }) {
   }, []);
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center overflow-hidden bg-surface-light">
+    <div className="fixed inset-0 flex items-center justify-center overflow-hidden bg-surface-base">
       <div
         className="relative shrink-0 origin-center"
         style={{

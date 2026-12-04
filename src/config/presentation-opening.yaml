@@ -1,0 +1,11 @@
+# Slide 1.1: opening screen and presentation identity.
+sceneContent:
+  # Slide 1.1: opening screen.
+  "1.1":
+    eyebrow: UX Design · A expêriencia por trás da realidade
+    brandStart: Ilh
+    brandEnd: Ativa
+    subtitle: UX Design aplicado à experiência do esportista nos espaços públicos de Ilhabela.
+    actLabel: Ato 0 · Apresentações e agradecimentos
+    mappedSpacesValue: "Ilhabela"
+    mappedSpacesLabel: Fonte dos dados

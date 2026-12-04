@@ -1,0 +1,70 @@
+# Controller-only test data; applying a set changes the audience slides 2.4–2.13.
+sets:
+  - id: racha-de-quadra
+    nome: "Racha de quadra"
+    descricao: "Frequência alta, esporte coletivo e dores de organização."
+    total_pessoas: 100
+    respostas:
+      q_1_1: 8
+      q_1_2: 28
+      q_1_3: 34
+      q_1_4: 22
+      q_1_5: 8
+      q_2_1: 18
+      q_2_2: 42
+      q_2_3: 40
+      q_3_a: 56
+      q_3_b: 18
+      q_3_c: 26
+      q_4: 55
+      q_5: 62
+      q_6: 48
+      q_7: 29
+      q_8_a: 36
+      q_8_b: 22
+
+  - id: outdoor-zeladoria
+    nome: "Outdoor e zeladoria"
+    descricao: "Atividades ao ar livre, manutenção e dificuldade para cobrar reparos."
+    total_pessoas: 80
+    respostas:
+      q_1_1: 4
+      q_1_2: 14
+      q_1_3: 24
+      q_1_4: 24
+      q_1_5: 14
+      q_2_1: 24
+      q_2_2: 30
+      q_2_3: 26
+      q_3_a: 15
+      q_3_b: 42
+      q_3_c: 23
+      q_4: 48
+      q_5: 8
+      q_6: 14
+      q_7: 46
+      q_8_a: 59
+      q_8_b: 12
+
+  - id: perfil-equilibrado
+    nome: "Perfil equilibrado"
+    descricao: "Respostas distribuídas entre modalidades, frequência e dores."
+    total_pessoas: 120
+    respostas:
+      q_1_1: 10
+      q_1_2: 28
+      q_1_3: 36
+      q_1_4: 32
+      q_1_5: 14
+      q_2_1: 30
+      q_2_2: 54
+      q_2_3: 36
+      q_3_a: 42
+      q_3_b: 44
+      q_3_c: 34
+      q_4: 50
+      q_5: 28
+      q_6: 25
+      q_7: 42
+      q_8_a: 48
+      q_8_b: 78

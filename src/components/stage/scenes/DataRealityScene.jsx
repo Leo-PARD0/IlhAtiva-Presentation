@@ -1,11 +1,11 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import KineticCard from "@/utils/KineticCard";
-import { METRICS, POLOS } from "@/utils/presentationData";
+import { METRICS, POLOS, SCENE_CONTENT } from "@/utils/presentationData";
 import { spring } from "@/utils/motion";
 import { useStageAnimationsEnabled } from "@/components/stage/StageAnimationContext";
 
-function MetricSlot({ metric, active, accent }) {
+function MetricSlot({ metric, active, accent, waitingLabel }) {
   const animationsEnabled = useStageAnimationsEnabled();
 
   return (
@@ -51,7 +51,7 @@ function MetricSlot({ metric, active, accent }) {
             <div className="flex flex-col items-center gap-3 text-slate-700">
               <span className="font-display text-3xl tracking-[0.3em]">•••</span>
               <span className="text-sm font-bold uppercase tracking-[0.12em] text-slate-800">
-                Aguardando
+                {waitingLabel}
               </span>
             </div>
           </motion.div>
@@ -63,6 +63,7 @@ function MetricSlot({ metric, active, accent }) {
 
 export default function DataRealityScene({ reveal = 0, polo }) {
   const accent = POLOS[polo]?.color ?? POLOS.leo.color;
+  const content = SCENE_CONTENT["1.6"];
 
   return (
     <div className="flex h-full flex-col px-20 pb-2">
@@ -70,14 +71,15 @@ export default function DataRealityScene({ reveal = 0, polo }) {
         <div>
           <p className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.12em] text-slate-800 [text-shadow:0_1px_2px_rgba(255,255,255,1)]">
             <span className="h-1.5 w-1.5 rounded-full" style={{ background: accent }} />
-            Pesquisa quantitativa · Ilhabela 2025
+            {content.eyebrow}
           </p>
           <h2 className="mt-3 font-display text-[3.4rem] font-extrabold leading-none tracking-[-0.03em] drop-shadow-[0_1px_8px_rgba(255,255,255,0.95)]">
-            A realidade em dados
+            {content.title}
           </h2>
         </div>
         <p className="text-right text-sm text-slate-700 [text-shadow:0_1px_10px_rgba(255,255,255,0.95)]">
-          {Math.min(reveal, METRICS.length)} de {METRICS.length} revelados
+          {Math.min(reveal, METRICS.length)} de {METRICS.length}{" "}
+          {content.revealedLabel}
         </p>
       </div>
 
@@ -87,6 +89,7 @@ export default function DataRealityScene({ reveal = 0, polo }) {
             key={metric.label}
             metric={metric}
             accent={accent}
+            waitingLabel={content.waitingLabel}
             active={index < reveal}
           />
         ))}

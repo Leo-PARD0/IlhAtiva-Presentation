@@ -1,0 +1,102 @@
+# Slide 2.3: live persona exercise. Slides 2.4–2.11: audience-question slides; responses feed 2.12–2.13.
+# A ordem dos tópicos define as cenas do Ato 2 a partir da 2.4.
+# Cada pergunta vira um card com contagem independente no controller.
+topics:
+  - id: age-profile
+    title: Faixa Etária (Perfil do Participante)
+    questions:
+      - id: under-18
+        variable: q_1_1
+        text: "Quem aqui tem menos de 18 anos?"
+      - id: age-18-25
+        variable: q_1_2
+        text: "Quem aqui tem entre 18 e 25 anos?"
+      - id: age-26-35
+        variable: q_1_3
+        text: "Quem aqui tem entre 26 e 35 anos?"
+      - id: age-36-50
+        variable: q_1_4
+        text: "Quem aqui tem entre 36 e 50 anos?"
+      - id: over-50
+        variable: q_1_5
+        text: "Quem aqui tem mais de 50 anos?"
+  - id: sport-frequency
+    title: Frequência de Prática Esportiva
+    questions:
+      - id: occasional
+        variable: q_2_1
+        text: "Quem pratica atividade física 1 vez por semana ou menos?"
+      - id: regular
+        variable: q_2_2
+        text: "Quem pratica atividade física de 2 a 3 vezes por semana?"
+      - id: intense
+        variable: q_2_3
+        text: "Quem pratica atividade física 4 vezes por semana ou mais?"
+  - id: preferred-modality
+    title: Modalidade e Espaço Preferido
+    questions:
+      - id: court-sports
+        variable: q_3_a
+        text: "Quem prefere esportes coletivos e de quadra (futsal, basquete, vôlei)?"
+      - id: outdoor-individual
+        variable: q_3_b
+        text: "Quem prefere atividades ao ar livre e individuais (caminhada, corrida, trilha, yoga, academia ao ar livre)?"
+      - id: both-modalities
+        variable: q_3_c
+        text: "Quem pratica ambos os tipos com frequência?"
+  - id: travel-uncertainty
+    title: Incerteza Logística (Perder a Viagem)
+    questions:
+      - id: lost-trip
+        variable: q_4
+        text: "Quem aqui já saiu de casa e, ao chegar no local público, encontrou o espaço lotado, ocupado ou sem condições de uso?"
+  - id: groups-whatsapp
+    title: Gestão de Grupos e WhatsApp
+    questions:
+      - id: organizer
+        variable: q_5
+        text: "Quem aqui costuma ser o 'organizador' do grupo — aquele que sofre cobrando presença e montando lista?"
+  - id: cancellations
+    title: Cancelamentos e Faltas de Compromisso (W.O.)
+    questions:
+      - id: cancelled-last-minute
+        variable: q_6
+        text: "Quem aqui já teve uma partida ou treino cancelado em cima da hora por falta de gente?"
+  - id: company-safety
+    title: Companhia, Segurança e Filtros
+    questions:
+      - id: skipped-without-company
+        variable: q_7
+        text: "Quem aqui já deixou de se exercitar ou fazer uma atividade ao ar livre por falta de companhia?"
+  - id: public-infrastructure
+    title: Infraestrutura e Comunicação com o Poder Público
+    questions:
+      - id: found-damaged-space
+        variable: q_8_a
+        text: "Quem já encontrou um espaço público com defeito (falta de luz, tabela sem aro, piso escorregadio, banheiro ruim)?"
+      - id: knows-reporting-channel
+        variable: q_8_b
+        text: "Quem sabia exatamente por QUAL CANAL cobrar a prefeitura de forma rápida para resolver o problema?"
+
+# Slide 2.3: live audience persona exercise copy.
+
+sceneContent:
+  # Slide 2.3: live audience persona exercise.
+  "2.3":
+    eyebrow: Dinâmica com a plateia · ao vivo
+    title: Quem entra em quadra
+    summary: Duas fichas de atleta em branco. A plateia dita, o telão preenche.
+    profileLabel: Perfil
+    emptyStatus: ficha em branco
+    liveStatus: ao vivo
+    frustrationLabel: Barra de frustração
+    emptyFieldValue: —
+    sentStatus: no telão
+    draftStatus: vazio
+    clearButtonLabel: Limpar personas
+    fieldPlaceholders:
+      name: Camila
+      sport: Vôlei de areia
+      frequency: 3x por semana
+      barreira: Chegar e a quadra estar cheia
+    frustrationControlLabel: Frustração

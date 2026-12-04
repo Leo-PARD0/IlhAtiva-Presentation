@@ -1,0 +1,79 @@
+# All slides use the configured polo identity; presenter and acknowledgment cards are slides 0.1-0.5.
+polos:
+  vitoria:
+    id: vitoria
+    name: Vitória
+    role: Experiência da Comunidade
+    color: "#FF8800"
+    to: "#FFB200"
+    gradient: "linear-gradient(135deg, #FF8800, #FFB200)"
+    soft: "rgba(255, 136, 0, 0.14)"
+    foreground: "#EDF5F7"
+  leo:
+    id: leo
+    name: Leo
+    role: Solução Tecnológica & UX
+    color: "#19E6CE"
+    to: "#1C424A"
+    gradient: "linear-gradient(135deg, #19E6CE, #1C424A)"
+    soft: "rgba(25, 230, 206, 0.14)"
+    foreground: "#0C2127"
+# Slides 0.1-0.2: presenter cards.
+presenters:
+  - sceneId: "0.1"
+    name: Leonardo Ezequiel Blanco Pagliari
+    polo: leo
+    photo: assets/Leo-Perfil.jpg
+    age: '25 anos'
+    role: 'Facilitador de QA e Análise de Dados'
+    education: 'Bacharelado em tecnologia da informação (cursando)'
+  - sceneId: "0.2"
+    name: Vitória
+    polo: vitoria
+    photo: ""
+    age: null
+    role: null
+    education: null
+# Slides 0.3-0.5: acknowledgment cards.
+acknowledgments:
+  - sceneId: "0.3"
+    name: SESC
+  - sceneId: "0.4"
+    name: Instituto Joga Junto
+  - sceneId: "0.5"
+    name: Prefeitura de Ilhabela
+    establishment: IETEC
+# Slide-specific labels for presenter and acknowledgment cards.
+sceneContent:
+  # Slide 0.1: Leonardo's presenter card.
+  "0.1":
+    presentationLabel: Apresentação
+    photoPlaceholder: Carregar uma imagem
+    photoAreaLabel: "Espaço reservado para foto de {name}"
+    photoAltPrefix: Foto de
+    fieldLabels:
+      age: Idade
+      role: Função atual
+      education: Escolaridade
+      empty: A preencher
+  # Slide 0.2: Vitória's presenter card.
+  "0.2":
+    presentationLabel: Apresentação
+    photoPlaceholder: Carregar uma imagem
+    photoAreaLabel: "Espaço reservado para foto de {name}"
+    photoAltPrefix: Foto de
+    fieldLabels:
+      age: Idade
+      role: Função atual
+      education: Escolaridade
+      empty: A preencher
+  # Slides 0.3–0.5: acknowledgment cards.
+  "0.3":
+    heading: Agradecimentos
+    establishmentLabel: "Estabelecimento:"
+  "0.4":
+    heading: Agradecimentos
+    establishmentLabel: "Estabelecimento:"
+  "0.5":
+    heading: Agradecimentos
+    establishmentLabel: "Estabelecimento:"

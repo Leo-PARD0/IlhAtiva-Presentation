@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import KineticCard from "@/utils/KineticCard";
 import PhoneMockup from "@/utils/PhoneMockup";
-import { POLOS, STORIES } from "@/utils/presentationData";
+import { POLOS, SCENE_CONTENT, STORIES } from "@/utils/presentationData";
 import { spring } from "@/utils/motion";
 import { useStageAnimationsEnabled } from "@/components/stage/StageAnimationContext";
 
@@ -29,6 +29,7 @@ function Card({ children, accent, animationsEnabled }) {
 export default function VoiceBridgeScene({ story = 0, reveal = 0 }) {
   const animationsEnabled = useStageAnimationsEnabled();
   const current = STORIES[story] ?? STORIES[0];
+  const content = SCENE_CONTENT["3.1"];
   const coral = POLOS.vitoria.color;
   const cyan = POLOS.leo.color;
   const [phoneVisible, setPhoneVisible] = useState(false);
@@ -56,7 +57,7 @@ export default function VoiceBridgeScene({ story = 0, reveal = 0 }) {
             {reveal >= 1 ? (
               <Card key="question" accent={coral} animationsEnabled={animationsEnabled}>
                 <p className="text-sm font-bold uppercase tracking-[0.12em] text-orange-800">
-                  Pergunta da pesquisa · Vitória
+                  {content.questionLabel}
                 </p>
                 <p className="mt-3 font-display text-[1.6rem] font-semibold leading-snug">
                   “{current.question}”
@@ -67,7 +68,7 @@ export default function VoiceBridgeScene({ story = 0, reveal = 0 }) {
             {reveal >= 2 ? (
               <Card key="response" accent={coral} animationsEnabled={animationsEnabled}>
                 <p className="text-sm font-bold uppercase tracking-[0.12em] text-orange-800">
-                  Resposta da pesquisa · Vitória
+                  {content.responseLabel}
                 </p>
                 <p className="mt-3 font-display text-[1.6rem] font-semibold leading-snug">
                   “{current.response}”
@@ -81,7 +82,7 @@ export default function VoiceBridgeScene({ story = 0, reveal = 0 }) {
             {reveal >= 3 ? (
               <Card key="story" accent={cyan} animationsEnabled={animationsEnabled}>
                 <p className="text-sm font-bold uppercase tracking-[0.12em] text-teal-700">
-                  História de usuário · Leo
+                  {content.storyLabel}
                 </p>
                 <p className="mt-2.5 text-lg leading-snug text-slate-700">
                   {current.story}
@@ -92,7 +93,7 @@ export default function VoiceBridgeScene({ story = 0, reveal = 0 }) {
             {reveal >= 4 ? (
               <Card key="feature" accent={cyan} animationsEnabled={animationsEnabled}>
                 <p className="text-sm font-bold uppercase tracking-[0.12em] text-teal-700">
-                  Funcionalidade · Leo
+                  {content.featureLabel}
                 </p>
                 <p className="mt-2.5 font-display text-xl font-semibold text-teal-700">
                   {current.feature}

@@ -1,18 +1,16 @@
 import { BatteryMedium, Home, MapPin, User, Users, Wifi, Signal } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { PROTOTYPE_DATA } from "@/utils/presentationData";
 
-const NAV = [
-  { id: "home", label: "Início", icon: Home },
-  { id: "spaces", label: "Espaços", icon: MapPin },
-  { id: "groups", label: "Grupos", icon: Users },
-  { id: "profile", label: "Perfil", icon: User },
-];
+const NAV_ICONS = { home: Home, spaces: MapPin, groups: Users, profile: User };
 
 export default function PrototypeShell({ subtitle, title, activeTab = "spaces", children }) {
+  const { shell } = PROTOTYPE_DATA;
+
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-surface-light font-body text-petrol">
       <div className="flex shrink-0 items-center justify-between px-5 pb-1 pt-3 text-sm font-semibold text-slate-800">
-        <span>9:41</span>
+        <span>{shell.time}</span>
         <span className="flex items-center gap-1">
           <Signal className="h-3 w-3" />
           <Wifi className="h-3 w-3" />
@@ -33,15 +31,16 @@ export default function PrototypeShell({ subtitle, title, activeTab = "spaces", 
 
       <nav className="shrink-0 rounded-t-control bg-surface-menu px-3 pb-3 pt-2 shadow-menu">
         <div className="flex items-center justify-around">
-          {NAV.map((item) => {
+          {shell.navigation.map((item) => {
             const isActive = item.id === activeTab;
+            const Icon = NAV_ICONS[item.id];
             return (
               <span
                 key={item.id}
                 className={cn("flex flex-col items-center gap-1")}
                 style={{ color: isActive ? "#19E6CE" : "#CBD5E1" }}
               >
-                <item.icon className="h-4 w-4" />
+                <Icon className="h-4 w-4" />
                 <span className="text-sm font-semibold">{item.label}</span>
               </span>
             );

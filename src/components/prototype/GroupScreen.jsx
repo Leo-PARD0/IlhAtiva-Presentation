@@ -2,18 +2,13 @@ import { useState } from "react";
 import { Check, Clock, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 import PrototypeShell from "@/components/prototype/PrototypeShell";
-
-const INITIAL_ITEMS = [
-  { id: "rede", label: "Rede", owner: "Diego" },
-  { id: "bola", label: "Bola", owner: "Ana" },
-  { id: "coletes", label: "Coletes", owner: "Léo" },
-  { id: "agua", label: "Água", owner: "Você" },
-];
-
-const PLAYERS = ["DC", "AN", "LP", "MR", "JS", "TB", "CS", "VC"];
+import { PROTOTYPE_DATA } from "@/utils/presentationData";
 
 export default function GroupScreen() {
-  const [items, setItems] = useState(["rede", "bola"]);
+  const content = PROTOTYPE_DATA.group;
+  const [items, setItems] = useState(() =>
+    content.checklist.filter((item) => item.checked).map((item) => item.id),
+  );
   const [confirmed, setConfirmed] = useState(false);
 
   const toggle = (id) =>
@@ -22,18 +17,18 @@ export default function GroupScreen() {
     );
 
   return (
-    <PrototypeShell subtitle="Seu grupo" title="Pelada do Perequê" activeTab="groups">
+    <PrototypeShell subtitle={content.subtitle} title={content.title} activeTab="groups">
       <div className="rounded-card bg-surface-menu p-4 text-text-inverse shadow-card">
         <div className="flex items-center gap-1.5 text-sm font-bold uppercase tracking-[0.1em] text-white">
           <Clock className="h-3 w-3" />
-          Hoje · 19h30
+          {content.eventTime}
         </div>
         <p className="mt-2 font-display text-lg font-bold leading-tight">
-          Arena do Perequê · society
+          {content.eventTitle}
         </p>
         <div className="mt-3 flex items-center gap-2">
           <div className="flex -space-x-2">
-            {PLAYERS.slice(0, 5).map((player) => (
+            {content.players.slice(0, 5).map((player) => (
               <span
                 key={player}
                 className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#F5F5F0] bg-[#F5F5F0]/10 text-sm font-bold"
@@ -44,22 +39,22 @@ export default function GroupScreen() {
           </div>
           <span className="flex items-center gap-1 text-sm font-semibold text-white">
             <Users className="h-3 w-3" />
-            8 confirmados
+            {content.playerCount} {content.playerCountLabel}
           </span>
         </div>
       </div>
 
       <p className="mt-4 text-sm font-bold uppercase tracking-[0.1em] text-slate-800">
-        Material do jogo
+        {content.checklistTitle}
       </p>
       <div className="mt-2 space-y-1.5">
-        {INITIAL_ITEMS.map((item) => {
+        {content.checklist.map((item) => {
           const checked = items.includes(item.id);
           return (
             <button
               key={item.id}
               onClick={() => toggle(item.id)}
-              className="flex w-full items-center justify-between rounded-xl border border-[#0C2127]/10 bg-white px-3 py-2.5 text-left shadow-sm"
+              className="flex w-full items-center justify-between rounded-xl border border-[#0C2127]/10 bg-surface-base px-3 py-2.5 text-left shadow-sm"
             >
               <span className="flex items-center gap-2.5">
                 <span
@@ -89,7 +84,7 @@ export default function GroupScreen() {
             : "bg-victoria text-slate-900",
         )}
       >
-        {confirmed ? "Presença confirmada ✓" : "Confirmar presença"}
+        {confirmed ? content.confirmedLabel : content.confirmLabel}
       </button>
     </PrototypeShell>
   );
