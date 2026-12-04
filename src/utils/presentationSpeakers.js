@@ -1,8 +1,11 @@
-import { parse } from "yaml";
-import speakerYaml from "@/config/presentation-speakers.yaml?raw";
+import { mergeConfig, readYamlConfig } from "@/utils/presentationConfig";
 import { POLOS } from "@/utils/presentationData";
 
-const configuration = parse(speakerYaml);
+const mockSpeakers = readYamlConfig("presentation-mock.yaml").speakers;
+const configuration = mergeConfig(
+  mockSpeakers,
+  readYamlConfig("presentation-speakers.yaml"),
+);
 
 function isValidSpeaker(speaker) {
   return (
@@ -13,7 +16,7 @@ function isValidSpeaker(speaker) {
 
 export const DEFAULT_SPEAKER = isValidSpeaker(configuration?.defaultSpeaker)
   ? configuration.defaultSpeaker
-  : "vitoria";
+  : mockSpeakers.defaultSpeaker;
 
 export function getConfiguredSpeaker(epicId, sceneId, currentSpeaker) {
   const configuredSpeaker =

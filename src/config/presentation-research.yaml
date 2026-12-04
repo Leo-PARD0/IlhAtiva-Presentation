@@ -1,0 +1,41 @@
+# Slides 1.6 and 2.1: research metrics, signals, and synthesis.
+# Slide 1.6: quantitative metrics.
+metrics:
+  - value: "78%"
+    label: já perderam viagem até a quadra
+    foot: espaço ocupado ao chegar
+  - value: "64%"
+    label: têm dificuldade para fechar time
+    foot: grupos incompletos
+  - value: "82%"
+    label: não sabem a agenda oficial dos espaços
+    foot: informação só no WhatsApp
+# Slide 2.1: raw research signals.
+rawSignals:
+  - 312 respostas
+  - 84 falas na qualitativa
+  - 9 espaços mapeados
+  - 5 modalidades
+  - 27 grupos de WhatsApp
+# Slide 2.1: synthesized patterns.
+patterns:
+  - title: Informação fragmentada
+    copy: Cada grupo guarda um pedaço da verdade sobre a quadra.
+  - title: Ocupação invisível
+    copy: Quem chega não sabe quem está lá, nem até quando.
+  - title: Grupos fechados
+    copy: Quem é de fora não encontra com quem jogar.
+sceneContent:
+  # Slide 1.6: research metrics.
+  "1.6":
+    eyebrow: Pesquisa quantitativa · Ilhabela 2025
+    title: A realidade em dados
+    revealedLabel: revelados
+    waitingLabel: Aguardando
+  # Slide 2.1: signals and patterns.
+  "2.1":
+    eyebrow: Ato 2 · Síntese de dados
+    title: Dos dados aos padrões
+    summary: Os sinais se repetem e revelam necessidades comuns.
+    signalsLabel: Dados soltos
+    patternsLabel: Padrões de comportamento

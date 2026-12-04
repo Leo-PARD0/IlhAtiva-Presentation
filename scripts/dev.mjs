@@ -1,4 +1,5 @@
 import { access } from "node:fs/promises";
+import { networkInterfaces } from "node:os";
 import { spawn } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,6 +11,15 @@ const appDir = process.env.ILHA_ATIVA_PROJECT_DIR
 const appPort = 5174;
 const appViteCli = path.join(appDir, "node_modules", "vite", "bin", "vite.js");
 const presentationViteCli = path.join(rootDir, "node_modules", "vite", "bin", "vite.js");
+const hostFlag = process.argv.find((argument) => argument.startsWith("--host="));
+const hostIndex = process.argv.indexOf("--host");
+const viteHost = hostFlag
+  ? hostFlag.slice("--host=".length)
+  : hostIndex < 0
+    ? "127.0.0.1"
+    : process.argv[hostIndex + 1] && !process.argv[hostIndex + 1].startsWith("--")
+      ? process.argv[hostIndex + 1]
+      : "0.0.0.0";
 const children = [];
 let stopping = false;
 
@@ -47,9 +57,9 @@ function startVite(cwd, cliPath, args, label, env = process.env) {
   return child;
 }
 
-async function appServerIsReady(port) {
+async function appServerIsReady(port, host = "127.0.0.1") {
   try {
-    const response = await fetch(`http://127.0.0.1:${port}/ilha-ativa/`, {
+    const response = await fetch(`http://${host}:${port}/ilha-ativa/`, {
       signal: AbortSignal.timeout(500),
     });
     if (!response.ok) return false;
@@ -61,9 +71,29 @@ async function appServerIsReady(port) {
   }
 }
 
+function getAppServerProbeHosts() {
+  if (viteHost === "127.0.0.1" || viteHost === "localhost") {
+    return ["127.0.0.1"];
+  }
+
+  const hosts = Object.values(networkInterfaces())
+    .flatMap((interfaces) => interfaces ?? [])
+    .filter(
+      (networkInterface) =>
+        !networkInterface.internal &&
+        (networkInterface.family === "IPv4" || networkInterface.family === 4),
+    )
+    .map((networkInterface) => networkInterface.address);
+
+  return hosts.length > 0 ? [...new Set(hosts)] : ["127.0.0.1"];
+}
+
 async function findAppServerPort() {
+  const probeHosts = getAppServerProbeHosts();
   for (const port of [appPort, 5173]) {
-    if (await appServerIsReady(port)) return port;
+    for (const host of probeHosts) {
+      if (await appServerIsReady(port, host)) return port;
+    }
   }
   return null;
 }
@@ -103,7 +133,7 @@ async function main() {
       const appServer = startVite(
         appDir,
         appViteCli,
-        ["--host", "127.0.0.1", "--port", String(appPort), "--strictPort"],
+        ["--host", viteHost, "--port", String(appPort), "--strictPort"],
         "o servidor ilha-ativa",
       );
       await waitForAppServer(appServer);
@@ -116,7 +146,7 @@ async function main() {
       ...process.env,
       VITE_ILHA_ATIVA_BASE_URL: `http://127.0.0.1:${activeAppPort}/ilha-ativa`,
     };
-    startVite(rootDir, presentationViteCli, ["--host", "127.0.0.1"], "a apresentação", env);
+    startVite(rootDir, presentationViteCli, ["--host", viteHost], "a apresentação", env);
   } catch (error) {
     console.error(error.message);
     stop(1);

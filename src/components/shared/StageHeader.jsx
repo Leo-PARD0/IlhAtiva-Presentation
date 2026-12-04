@@ -14,7 +14,7 @@ export default function StageHeader({ epic, scene, polo = "vitoria" }) {
           </span>
         </span>
         <span className="h-5 w-px bg-[#0C2127]/15" />
-        <span className="rounded-full border border-slate-200/80 bg-white/90 px-4 py-1.5 text-sm font-bold uppercase tracking-[0.12em] text-slate-900 shadow-xs backdrop-blur-sm">
+        <span className="rounded-full border border-slate-200/80 bg-surface-base/90 px-4 py-1.5 text-sm font-bold uppercase tracking-[0.12em] text-slate-900 shadow-xs backdrop-blur-sm">
           {epic.label} · {epic.title}
         </span>
         <span className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.12em] text-slate-900 [text-shadow:0_1px_2px_rgba(255,255,255,1)]">

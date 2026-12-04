@@ -1,15 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Eye, EyeOff } from "lucide-react";
 import { actions, usePresentation } from "@/lib/presentationStore";
-import { EPICS, POLOS, findEpic, findScene } from "@/utils/presentationData";
+import {
+  AUDIENCE_TOPICS,
+  AUDIENCE_TOTAL_SCENE,
+  EPICS,
+  POLOS,
+  findEpic,
+  findScene,
+} from "@/utils/presentationData";
 import TopographicBackground from "@/components/shared/TopographicBackground";
 import ControllerHeader from "@/components/controller/ControllerHeader";
 import PoloSwitch from "@/components/controller/PoloSwitch";
 import SceneGrid from "@/components/controller/SceneGrid";
 import RevealPanel from "@/components/controller/RevealPanel";
-import PersonaForm from "@/components/controller/PersonaForm";
-import StoryPicker from "@/components/controller/StoryPicker";
+import AudienceResponsesControl from "@/components/controller/AudienceResponsesControl";
+import AudienceTestSetsControl from "@/components/controller/AudienceTestSetsControl";
+import AudienceTotalControl from "@/components/controller/AudienceTotalControl";
 import ControllerFooter from "@/components/controller/ControllerFooter";
+import OpenFreeMapStatus from "@/components/controller/OpenFreeMapStatus";
 
 export const Route = createFileRoute("/controller")({
   component: ControllerPage,
@@ -26,14 +35,28 @@ function ControllerPage() {
   const polo = POLOS[state.polo] ?? POLOS.vitoria;
   const epic = findEpic(state.epic);
   const scene = findScene(state.scene) ?? epic.scenes[0];
+  const audienceTopic = AUDIENCE_TOPICS.find((item) => item.sceneId === scene.id);
+  const isAudienceTotalScene = scene.id === AUDIENCE_TOTAL_SCENE.id;
+  const isAudienceEpic = String(epic.id) === "2";
+  const isStoryEpic = String(epic.id) === "3";
   const scenes = EPICS.flatMap((item) => item.scenes);
   const sceneIndex = scenes.findIndex((item) => item.id === scene.id);
   const nextScene = scenes[sceneIndex + 1];
+  const timerActId = state.timerActId ?? state.epic;
+  const timerAct = state.actTimers?.[timerActId];
+  const timerActEpic = findEpic(timerActId);
 
   return (
     <div className="relative flex h-dvh flex-col overflow-hidden bg-surface-light font-body text-petrol">
       <TopographicBackground accent={polo.color} intensity={0.8} />
-      <ControllerHeader polo={polo} startedAt={state.presentationStartedAt} />
+      <ControllerHeader
+        polo={polo}
+        startedAt={state.presentationStartedAt}
+        actId={timerActId}
+        actLabel={timerActEpic.label}
+        actTimer={timerAct}
+        scheduleBalanceSeconds={state.scheduleBalanceSeconds}
+      />
 
       <section className="relative z-10 flex h-[clamp(46px,9.4dvh,72px)] shrink-0 items-center justify-between gap-4 border-b border-border-subtle bg-surface-light/80 px-5 py-1 sm:px-8">
         <div className="flex min-w-0 items-center gap-3">
@@ -73,31 +96,36 @@ function ControllerPage() {
 
         <footer className="flex shrink-0 flex-col gap-2 border-t border-border-subtle bg-surface-light/95 py-[clamp(4px,1.56dvh,12px)] sm:flex-row sm:items-end">
           <section className="min-w-0 flex-1">
-            <div className="mb-1.5 flex items-center justify-between">
-              <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-slate-800">
-                Controles da cena
-              </h2>
+            <div className="mb-1.5 flex items-center justify-between gap-2">
+              <div className="flex min-w-0 items-center gap-2">
+                <h2 className="shrink-0 text-xs font-bold uppercase tracking-[0.12em] text-slate-800">
+                  Controles da cena
+                </h2>
+                <OpenFreeMapStatus />
+              </div>
               <span className="truncate pl-3 text-xs font-medium text-slate-600">
                 {scene.code} · {scene.title}
               </span>
             </div>
             <div className="flex h-[clamp(72px,17.2dvh,132px)] min-w-0 items-stretch gap-2 overflow-x-auto overflow-y-hidden pb-1">
-              <button
-                onClick={actions.toggleBreath}
-                aria-pressed={state.breath}
-                className={`flex h-full w-[112px] shrink-0 flex-col items-center justify-center gap-2 rounded-card border text-xs font-bold uppercase tracking-[0.08em] transition ${
-                  state.breath
-                    ? "border-transparent bg-victoria text-slate-900 shadow-card"
-                    : "border-border-subtle bg-surface-base text-slate-800 hover:border-border-default"
-                }`}
-              >
-                {state.breath ? (
-                  <Eye className="h-5 w-5" aria-hidden="true" />
-                ) : (
-                  <EyeOff className="h-5 w-5" aria-hidden="true" />
-                )}
-                Respiro
-              </button>
+              {!isStoryEpic ? (
+                <button
+                  onClick={actions.toggleBreath}
+                  aria-pressed={state.breath}
+                  className={`flex h-full w-[112px] shrink-0 flex-col items-center justify-center gap-2 rounded-card border text-xs font-bold uppercase tracking-[0.08em] transition ${
+                    state.breath
+                      ? "border-transparent bg-victoria text-slate-900 shadow-card"
+                      : "border-border-subtle bg-surface-base text-slate-800 hover:border-border-default"
+                  }`}
+                >
+                  {state.breath ? (
+                    <Eye className="h-5 w-5" aria-hidden="true" />
+                  ) : (
+                    <EyeOff className="h-5 w-5" aria-hidden="true" />
+                  )}
+                  Respiro
+                </button>
+              ) : null}
 
               {scene.steps ? (
                 <RevealPanel
@@ -114,12 +142,25 @@ function ControllerPage() {
                 />
               ) : null}
 
-              {scene.id === "2.2" ? <PersonaForm /> : null}
-              {scene.id === "3.1" ? (
-                <StoryPicker active={state.story} polo={polo} />
+              {isAudienceTotalScene ? (
+                <AudienceTotalControl
+                  total={state.audienceVariables.total_pessoas}
+                />
               ) : null}
 
-              {!scene.steps && scene.id !== "2.2" && scene.id !== "3.1" ? (
+              {audienceTopic ? (
+                <AudienceResponsesControl
+                  topic={audienceTopic}
+                  responses={state.audienceResponses?.[audienceTopic.id] ?? {}}
+                  total={state.audienceVariables.total_pessoas}
+                />
+              ) : null}
+              {isAudienceEpic ? <AudienceTestSetsControl /> : null}
+              {!scene.steps &&
+              !isAudienceTotalScene &&
+              !audienceTopic &&
+              !isStoryEpic &&
+              !isAudienceEpic ? (
                 <div className="flex h-full min-w-[220px] items-center rounded-card border border-dashed border-border-default px-4 text-sm text-slate-600">
                   Esta cena não possui ações adicionais.
                 </div>

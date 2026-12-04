@@ -1,0 +1,68 @@
+# Slides 2.2 (athlete cards) and 2.3 (live persona fields in the controller).
+# Preencha os campos de cada atleta. Fotos devem usar caminhos relativos a src/ (ex.: assets/atleta.jpg).
+
+athletes:
+  - name: Atleta 01
+    age: null
+    sport: Esporte de exemplo
+    persona: Perfil de demonstração
+    photo: ""
+  - name: Atleta 02
+    age: null
+    sport: Esporte de exemplo
+    persona: Perfil de demonstração
+    photo: ""
+  - name: Atleta 03
+    age: null
+    sport: Esporte de exemplo
+    persona: Perfil de demonstração
+    photo: ""
+
+personaFields:
+  - key: name
+    label: Nome
+  - key: sport
+    label: Esporte
+  - key: frequency
+    label: Frequência
+  - key: barreira
+    label: Principal barreira
+
+debugPersonaSets:
+  - - name: Camila
+      sport: Vôlei de areia
+      frequency: 3x por semana
+      barreira: Chegar e a quadra estar ocupada
+      frustration: 82
+    - name: Diego
+      sport: Futebol society
+      frequency: 2x por semana
+      barreira: Fechar time e levar o material
+      frustration: 64
+  - - name: Rafa
+      sport: Basquete
+      frequency: 1x por semana
+      barreira: Não conhecer grupos do meu nível
+      frustration: 71
+    - name: Marina
+      sport: Beach tennis
+      frequency: 4x por semana
+      barreira: A agenda dos espaços muda sem aviso
+      frustration: 58
+
+# Slide 2.2: profile scene copy.
+
+sceneContent:
+  # Slide 2.2: athlete profiles.
+  "2.2":
+    eyebrow: Ato 2 · Perfis de atletas
+    title: Quem entra em quadra?
+    summary: Três atletas, cada um com sua própria história.
+    athleteLabel: Atleta
+    photoMissingLabel: Foto não configurada
+    missingNameLabel: Nome não definido
+    missingAgeLabel: Idade —
+    missingSportLabel: Esporte não definido
+    missingPersonaLabel: Frase da persona não definida
+    photoAltPrefix: Foto de
+    yearsSuffix: anos

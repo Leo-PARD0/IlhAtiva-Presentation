@@ -1,0 +1,29 @@
+# Slides 4.1-4.2: sketches and wireframe-to-screen content.
+sketches:
+  - image: assets/sketch-map.svg
+    caption: Mapa de espaços
+    note: Onde a informação vive hoje
+    rotate: -1.6
+  - image: assets/sketch-flow.svg
+    caption: Fluxo de reserva
+    note: Do desejo ao check-in em 3 toques
+    rotate: 1.2
+  - image: assets/sketch-phones.svg
+    caption: Telas em papel
+    note: Testadas com 4 esportistas
+    rotate: -0.9
+sceneContent:
+  # Slide 4.1: sketchbook.
+  "4.1":
+    eyebrow: Ato 4 · Wireframe
+    title: Papel e caneta
+    summary: "Antes de qualquer pixel: rascunho, teste com quem joga e correção no traço."
+  # Slide 4.2: before and after.
+  "4.2":
+    eyebrow: Ato 4 · Do esboço à tela
+    title: Antes e depois
+    summary: "O que sobreviveu do papel: hierarquia, um toque por decisão e a fala da comunidade."
+    beforeLabel: Antes · papel
+    beforeImageAlt: Wireframes desenhados à mão no papel
+    afterLabel: Depois · tela final
+    sketchImage: assets/sketch-phones.svg

@@ -1,17 +1,21 @@
 # IlhAtiva — apresentação local
 
-Aplicação de apresentação interativa feita com React, Vite e TanStack Router. Não usa backend, conta, autenticação ou serviços remotos em tempo de execução.
+Aplicação de apresentação interativa feita com React, Vite e TanStack Router. Não usa backend, conta ou autenticação.
 
 ## Executar
 
-Instale as dependências uma vez e inicie o servidor local:
+Instale as dependências e inicie o servidor local:
 
 ```bash
 npm install
 npm run dev
 ```
 
-O Vite informa o endereço local no terminal. Depois de instaladas as dependências, a aplicação pode ser executada sem conexão com a internet.
+O Vite informa o endereço local no terminal.
+
+## Mapa topográfico
+
+O mapa interativo usa MapLibre GL JS e os tiles vetoriais públicos do OpenFreeMap, sem chave de API, apenas para a camada de cobertura terrestre. As curvas de nível ficam no arquivo local [`public/data/ilhabela-contours.geojson`](./public/data/ilhabela-contours.geojson), derivadas de elevação Terrarium da AWS em zoom 12, com intervalo de 100 m e recortadas pela silhueta local da Ilha de São Sebastião (OpenStreetMap). Ao carregar o GeoJSON, o mapa interpola uma grade contínua de elevação entre a costa (0 m) e a cota máxima, colore cada pixel do amarelo ao verde floresta e usa o contraste entre faixas de 100 m para sugerir as curvas sem desenhar linhas internas. Na cena de abertura, apenas o limite terrestre é traçado: azul para Leo e laranja para Vitória, com três ondas de halo azul voltadas para o mar, progressivamente mais largas e suaves e com opacidade decrescente; o contorno também é levemente suavizado. A grade de relevo permanece nítida, sem desfoque. O apresentador destacado alterna em intervalos aleatórios de 8 a 15 segundos apenas nessa cena, sem alterar o estado sincronizado da apresentação. O oceano e o continente ficam ocultos. A verificação de conectividade do OpenFreeMap ocorre em um Web Worker; enquanto verifica ou quando não há conexão, a cena mantém a ilustração local, e o controle mostra o estado. O mapa não exige chave e suas curvas locais não dependem de uma conexão externa. Para ajustar a paleta da grade, o halo ou a espessura do contorno, edite `THEME_CONFIG` em [`src/components/shared/IlhaMap.jsx`](./src/components/shared/IlhaMap.jsx); as cores do contorno por apresentador são definidas em `PRESENTER_ACCENTS` em [`src/components/stage/scenes/OpeningScene.jsx`](./src/components/stage/scenes/OpeningScene.jsx).
 
 ## Rotas
 
@@ -20,17 +24,21 @@ O Vite informa o endereço local no terminal. Depois de instaladas as dependênc
 - `/controller` — controle da apresentação
 - `/prototipo/$tela` — protótipos (`tela-1`, `tela-2` ou `tela-3`)
 
-O controle e o telão sincronizam o estado no mesmo navegador usando `BroadcastChannel`, com persistência e fallback via `localStorage`. Para controlar o telão de outro dispositivo na mesma rede local, inicie o Vite acessível pela rede:
+O controle e o telão sincronizam o estado no mesmo navegador usando `BroadcastChannel`, com persistência e fallback via `localStorage`. Para usar o protótipo `ilha-ativa` no telão e acessar a apresentação de outro dispositivo na mesma rede local, inicie os dois servidores acessíveis pela rede:
 
 ```bash
-npm run dev -- --host 0.0.0.0
+npm run dev:demo -- --host 0.0.0.0
 ```
 
-Abra o controle no celular e o telão no computador usando o mesmo servidor Vite; no celular, use o endereço de rede (IP do computador) mostrado no terminal, não `localhost`. Durante o desenvolvimento, um relay WebSocket local encaminha as mudanças entre eles. O relay só existe enquanto o servidor de desenvolvimento está rodando e não é incluído no build estático nem no `npm run preview`. Use essa opção apenas em uma rede confiável.
+O servidor da apresentação usa a porta `5175`; o protótipo usa a porta `5174` ou reutiliza um servidor existente na `5173`. Abra o controle no celular e o telão no computador usando o mesmo servidor Vite; no celular, use o endereço de rede (IP do computador), não `localhost` nem `0.0.0.0`. O iframe do protótipo acompanha o hostname usado para abrir a apresentação. Durante o desenvolvimento, um relay WebSocket local encaminha as mudanças entre eles. O relay só existe enquanto o servidor de desenvolvimento está rodando e não é incluído no build estático nem no `npm run preview`. Use essa opção apenas em uma rede confiável.
 
-`npm run dev` inicia somente esta apresentação; a rota `/` abre a página inicial com acesso ao Telão e ao Controle. O projeto `ilha-ativa` é usado apenas como demonstração dentro dos celulares nas cenas. Para iniciar a apresentação junto com essa demonstração, use `npm run dev:demo`. Esse comando reutiliza um servidor existente nas portas `5173` ou `5174`, ou inicia o projeto externo em `http://127.0.0.1:5174/ilha-ativa/`. O diretório esperado fica em `../../ilha-ativa`, relativo à raiz deste repositório. Para usar outro local, defina `ILHA_ATIVA_PROJECT_DIR` antes de iniciar.
+`npm run dev` inicia somente esta apresentação; a rota `/` abre a página inicial com acesso ao Telão e ao Controle, mas o protótipo embutido precisa de um servidor `ilha-ativa` ativo. `npm run dev:demo` inicia a apresentação junto com essa demonstração, reutilizando um servidor existente nas portas `5173` ou `5174`, ou iniciando o projeto externo na porta `5174`. Ele aceita `-- --host 0.0.0.0` para disponibilizar os dois servidores na rede. Encerre uma execução de desenvolvimento já ativa na porta `5175` antes de iniciar `dev:demo`. O diretório esperado fica em `../../ilha-ativa`, relativo à raiz deste repositório. Para usar outro local, defina `ILHA_ATIVA_PROJECT_DIR` antes de iniciar.
 
 As telas do celular são carregadas no iframe pelas rotas `/mapa`, `/ativos/novo` e `/` do app externo. Mantenha os dois servidores em execução enquanto usar essas demonstrações.
+
+## Dinâmica com o público
+
+No Ato 2, informe o total de pessoas no slide “Pessoas na sala” usando o controle. Esse valor e as contagens ficam sincronizados no estado compartilhado (`audienceVariables.total_pessoas`, `q_1_*` a `q_8_*`) e são usados nos gráficos dos slides de respostas, no dashboard “Dados brutos da sala” e no cálculo das duas personas exibidas no fim do ato. O botão “calcular personas -->” do dashboard avança para a cena de personas com uma transição visual de processamento. No controle, o seletor “Teste · respostas mock” carrega grupos de dados de demonstração e substitui o total e as respostas atuais; esses dados servem somente para testes. Edite as perguntas em `src/config/presentation-audience.yaml`, os grupos de teste em `src/config/presentation-audience-test-sets.yaml` e os arquétipos em `src/config/arquetipos.yaml`.
 
 ## Build local
 
@@ -46,9 +54,17 @@ O build gera os arquivos estáticos em `dist/`; `npm run preview` os serve local
 
 Edite [`src/config/presentation-speakers.yaml`](./src/config/presentation-speakers.yaml) para definir o orador (`vitoria` ou `leo`) por ato e cena. `defaultSpeaker` define o orador inicial e o usado ao reiniciar a apresentação. Quando uma cena não estiver listada ou tiver um orador inválido, o sistema mantém o orador atual.
 
+## Conteúdo e imagens das cenas
+
+Cada arquivo de configuração é a fonte principal do seu domínio. [`presentation-scenes.yaml`](./src/config/presentation-scenes.yaml) contém apenas a ordem dos atos e a navegação entre cenas. Os dados estão divididos por assunto: [`presentation-presenters.yaml`](./src/config/presentation-presenters.yaml) cobre os apresentadores e agradecimentos; [`presentation-opening.yaml`](./src/config/presentation-opening.yaml), a abertura; [`presentation-ux.yaml`](./src/config/presentation-ux.yaml), as cenas de UX; [`presentation-research.yaml`](./src/config/presentation-research.yaml), métricas e síntese da pesquisa; [`presentation-visuals.yaml`](./src/config/presentation-visuals.yaml), imagens compartilhadas; e [`presentation-wireframes.yaml`](./src/config/presentation-wireframes.yaml), sketches e wireframes. As cenas de atletas, plateia, histórias e protótipo ficam junto aos respectivos domínios em [`presentation-athletes.yaml`](./src/config/presentation-athletes.yaml), [`presentation-audience.yaml`](./src/config/presentation-audience.yaml), [`presentation-stories.yaml`](./src/config/presentation-stories.yaml) e [`presentation-prototype.yaml`](./src/config/presentation-prototype.yaml). [`presentation-speakers.yaml`](./src/config/presentation-speakers.yaml) define os oradores. Testes de respostas, arquétipos e durações ficam em [`presentation-audience-test-sets.yaml`](./src/config/presentation-audience-test-sets.yaml), [`arquetipos.yaml`](./src/config/arquetipos.yaml) e [`acts.yaml`](./src/config/acts.yaml).
+
+[`presentation-mock.yaml`](./src/config/presentation-mock.yaml) mantém os dados de demonstração como fallback para todos esses domínios. O carregador usa primeiro o YAML específico e completa campos ausentes ou vazios com o mock correspondente. Assim, os componentes não devem conter dados específicos da apresentação; erros de sintaxe nos YAMLs continuam explícitos.
+
+Guarde as imagens em `src/assets/` e informe nos YAMLs o caminho relativo a `src/`, por exemplo `assets/foto-atleta.jpg`. O build resolve esses caminhos para os arquivos locais.
+
 ## Ato de apresentações e agradecimentos
 
-O Ato 0 começa pela cena de abertura 1.1, segue com os cards de Leonardo e Vitória e termina com os agradecimentos ao SESC, ao Instituto Joga Junto e à Prefeitura de Ilhabela (estabelecimento IETEC). Atualize os dados biográficos e o caminho da foto no array `PRESENTERS` de [`src/utils/presentationData.js`](./src/utils/presentationData.js); enquanto estiverem vazios, os campos aparecem como “A preencher”.
+O Ato 0 começa pela cena de abertura 1.1, segue com os cards de apresentadores e termina com os agradecimentos configurados para as cenas 0.3 a 0.5. Atualize os dados biográficos e os caminhos das fotos em [`src/config/presentation-presenters.yaml`](./src/config/presentation-presenters.yaml).
 
 ## Backup local no Windows
 

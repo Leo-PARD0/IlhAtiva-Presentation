@@ -1,0 +1,115 @@
+# Slide 2.13: archetypes calculated from the audience responses.
+arquetipos:
+  - id: capitao_quadra
+    nome: "O Capitão de Quadra"
+    subtitulo: "O Organizador de Grupos"
+    eixo: "coletivo"
+    descricao_base: "Centraliza os grupos de WhatsApp, sofre cobrando confirmação da galera e se frustra quando o jogo cai em cima da hora."
+    foco_solucao: "Gestão automática de lista de presença e status da quadra em tempo real."
+    pesos:
+      q_3_a: 1.5
+      q_3_c: 1.0
+      q_5: 2.5
+      q_6: 2.0
+    dores_associadas:
+      - variavel: "q_5"
+        texto: "Sofre organizando lista e cobrando presença"
+      - variavel: "q_6"
+        texto: "Já teve partida cancelada por W.O."
+      - variavel: "q_4"
+        texto: "Já perdeu viagem por quadra ocupada"
+
+  - id: atleta_racha
+    nome: "O Atleta de Racha"
+    subtitulo: "Frequente e Competitivo"
+    eixo: "coletivo"
+    descricao_base: "Pratica esportes coletivos várias vezes na semana e perde a paciência ao chegar no local e encontrá-lo lotado ou sem condições de jogo."
+    foco_solucao: "Saber previamente a lotação e as condições da quadra antes de sair de casa."
+    pesos:
+      q_2_3: 2.0
+      q_3_a: 1.5
+      q_3_c: 1.5
+      q_4: 2.5
+    dores_associadas:
+      - variavel: "q_4"
+        texto: "Já deu viagem perdida por espaço lotado/sem uso"
+      - variavel: "q_8_a"
+        texto: "Encontrou quadra com defeito (luz, aro, piso)"
+      - variavel: "q_6"
+        texto: "Já teve treino cancelado por falta de gente"
+
+  - id: jogador_avulso
+    nome: "O Jogador Avulso"
+    subtitulo: "Ocasional e Sem Grupo Fixo"
+    eixo: "coletivo"
+    descricao_base: "Quer jogar ou voltar à ativa, mas não faz parte de uma panelinha fixa e acaba desistindo por falta de companhia."
+    foco_solucao: "Encontrar partidas abertas na região precisando de mais um jogador."
+    pesos:
+      q_2_1: 2.0
+      q_3_a: 1.5
+      q_3_c: 1.0
+      q_7: 2.5
+    dores_associadas:
+      - variavel: "q_7"
+        texto: "Deixou de praticar por falta de companhia"
+      - variavel: "q_6"
+        texto: "Sofre com cancelamentos em cima da hora"
+      - variavel: "q_4"
+        texto: "Já encontrou o espaço ocupado ao chegar"
+
+  - id: explorador_outdoor
+    nome: "O Explorador Outdoor"
+    subtitulo: "Corrida, Trilha e Ar Livre"
+    eixo: "outdoor_infra"
+    descricao_base: "Prefere atividades individuais ao ar livre, mas trava na constância quando não tem companhia ou segurança no trajeto."
+    foco_solucao: "Conectar-se com parceiros de treino e ver locais movimentados e seguros."
+    pesos:
+      q_2_2: 1.5
+      q_2_3: 1.5
+      q_3_b: 2.0
+      q_7: 2.5
+    dores_associadas:
+      - variavel: "q_7"
+        texto: "Já deixou de treinar ao ar livre por falta de companhia"
+      - variavel: "q_8_a"
+        texto: "Encontrou espaços públicos com problemas de manutenção"
+      - variavel: "q_4"
+        texto: "Já perdeu viagem por local lotado ou sem condições"
+
+  - id: fiscal_cidadao
+    nome: "O Fiscal Cidadão"
+    subtitulo: "Usuário Crítico de Zeladoria"
+    eixo: "outdoor_infra"
+    descricao_base: "Usa os espaços públicos com frequência, esbarra constantemente em problemas de infraestrutura, mas não sabe por qual canal cobrar a prefeitura."
+    foco_solucao: "Canal direto e rápido para reportar defeitos e acompanhar reparos públicos."
+    pesos:
+      q_2_2: 1.0
+      q_2_3: 2.0
+      q_8_a: 2.5
+      dor_q_8_b: 2.5
+    dores_associadas:
+      - variavel: "q_8_a"
+        texto: "Encontrou espaço público com defeito estrutural"
+      - variavel: "dor_q_8_b"
+        texto: "Não sabia por qual canal cobrar a prefeitura"
+      - variavel: "q_4"
+        texto: "Encontrou o espaço sem condições de uso"
+
+  - id: esportista_fim_semana
+    nome: "O Esportista de Fim de Semana"
+    subtitulo: "Ocasional e Pragmático"
+    eixo: "outdoor_infra"
+    descricao_base: "Tem pouco tempo livre na semana; quando sai para caminhar ou usar equipamentos públicos, quer garantir espaço livre e bem cuidado."
+    foco_solucao: "Previsibilidade de horários vazios e garantia de infraestrutura funcionando."
+    pesos:
+      q_2_1: 2.5
+      q_3_b: 2.0
+      q_4: 2.0
+      q_8_a: 1.5
+    dores_associadas:
+      - variavel: "q_4"
+        texto: "Já perdeu o pouco tempo livre com local lotado"
+      - variavel: "q_8_a"
+        texto: "Encontrou equipamento ou espaço danificado"
+      - variavel: "dor_q_8_b"
+        texto: "Não sabia onde reportar problemas do espaço"

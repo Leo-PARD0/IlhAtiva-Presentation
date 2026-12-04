@@ -1,15 +1,19 @@
+# `defaultSpeaker` sets the initial accent; scene mappings affect the listed slides.
 defaultSpeaker: vitoria
 
+# Speaker mapping for slides in acts 0–4.
 epics:
   "0":
+    # Slides 1.1 and 0.1–0.5.
     scenes:
-      "1.1": vitoria
+      "1.1": leo
       "0.1": leo
       "0.2": vitoria
-      "0.3": vitoria
-      "0.4": vitoria
-      "0.5": vitoria
+      "0.3": leo
+      "0.4": leo
+      "0.5": leo
   "1":
+    # Slides 1.2–1.6.
     scenes:
       "1.2": vitoria
       "1.3": vitoria
@@ -17,13 +21,19 @@ epics:
       "1.5": vitoria
       "1.6": leo
   "2":
+    # Slides 2.1–2.3.
     scenes:
       "2.1": leo
       "2.2": vitoria
+      "2.3": vitoria
   "3":
+    # Slides 3.1–3.3.
     scenes:
       "3.1": vitoria
+      "3.2": vitoria
+      "3.3": vitoria
   "4":
+    # Slides 4.1–4.3.
     scenes:
       "4.1": leo
       "4.2": leo

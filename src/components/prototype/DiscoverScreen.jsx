@@ -2,31 +2,10 @@ import { useState } from "react";
 import { MapPin, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 import PrototypeShell from "@/components/prototype/PrototypeShell";
-
-const FILTERS = ["Basquete", "Iniciante", "Hoje à noite"];
-
-const GROUPS = [
-  {
-    id: "g1",
-    name: "Basquete da Ilha",
-    spot: "Quadra do Itaquanduba",
-    level: "Iniciante · aberto",
-    time: "Hoje · 19h",
-    spots: "3 vagas",
-    color: "#1C424A",
-  },
-  {
-    id: "g2",
-    name: "Roda de Vôlei",
-    spot: "Praia Grande",
-    level: "Todos os níveis",
-    time: "Amanhã · 7h",
-    spots: "6 vagas",
-    color: "#FF8800",
-  },
-];
+import { PROTOTYPE_DATA } from "@/utils/presentationData";
 
 export default function DiscoverScreen() {
+  const content = PROTOTYPE_DATA.discover;
   const [joined, setJoined] = useState([]);
 
   const toggle = (id) =>
@@ -35,9 +14,9 @@ export default function DiscoverScreen() {
     );
 
   return (
-    <PrototypeShell subtitle="Match por nível" title="Encontrar grupo" activeTab="groups">
+    <PrototypeShell subtitle={content.subtitle} title={content.title} activeTab="groups">
       <div className="flex flex-wrap gap-1.5">
-        {FILTERS.map((filter) => (
+        {content.filters.map((filter) => (
           <span
             key={filter}
             className="rounded-full bg-[#FFB200] px-2.5 py-1.5 text-sm font-bold text-slate-900"
@@ -45,22 +24,22 @@ export default function DiscoverScreen() {
             {filter}
           </span>
         ))}
-        <span className="rounded-full border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-bold text-slate-800">
-          + filtro
+        <span className="rounded-full border border-slate-300 bg-surface-base px-2.5 py-1.5 text-sm font-bold text-slate-800">
+          {content.extraFilterLabel}
         </span>
       </div>
 
       <p className="mt-4 text-sm font-bold uppercase tracking-[0.1em] text-slate-800">
-        3 grupos no seu horário
+        {content.groups.length} {content.groupsCountSuffix}
       </p>
 
       <div className="mt-2 space-y-2.5">
-        {GROUPS.map((group) => {
+        {content.groups.map((group) => {
           const isJoined = joined.includes(group.id);
           return (
             <div
               key={group.id}
-              className="rounded-2xl border border-[#0C2127]/10 bg-white p-3.5 shadow-sm"
+              className="rounded-2xl border border-[#0C2127]/10 bg-surface-base p-3.5 shadow-sm"
             >
               <div className="flex items-start justify-between gap-2">
                 <p className="text-sm font-bold leading-tight text-slate-900">{group.name}</p>
@@ -90,7 +69,7 @@ export default function DiscoverScreen() {
                     : "bg-victoria text-slate-900",
                 )}
               >
-                {isJoined ? "Solicitação enviada ✓" : "Entrar no grupo"}
+                {isJoined ? content.joinedLabel : content.joinLabel}
               </button>
             </div>
           );
@@ -98,7 +77,7 @@ export default function DiscoverScreen() {
       </div>
 
       <p className="mt-4 text-center text-sm text-slate-800">
-        Ninguém fica de fora por não conhecer o grupo.
+        {content.footer}
       </p>
     </PrototypeShell>
   );

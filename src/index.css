@@ -41,11 +41,11 @@
 @layer base {
   :root,
   .dark {
-    --surface-light: #F5F5F0;
-    --surface-light-rgb: 245 245 240;
+    --surface-light: #EBEBE0;
+    --surface-light-rgb: 235 235 224;
     --surface-base: #FEFEFE;
     --surface-base-rgb: 254 254 254;
-    --surface-base2: #F5F5F0;
+    --surface-base2: #EBEBE0;
     --surface-menu: #1C424A;
     --surface-menu-rgb: 28 66 74;
     --container-primary: #FAF4EB;
@@ -98,7 +98,7 @@
     --sun: var(--brand-accent);
     --sun-rgb: var(--brand-accent-rgb);
 
-    --background: 60 20% 95.1%;
+    --background: 60 21.57% 90%;
     --foreground: 193.3 52.9% 10%;
     --card: 0 0% 99.6%;
     --card-foreground: 193.3 52.9% 10%;

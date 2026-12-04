@@ -1,13 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { actions, usePresentation } from "@/lib/presentationStore";
-import { PERSONA_FIELDS, POLOS } from "@/utils/presentationData";
-
-const PLACEHOLDERS = {
-  name: "Camila",
-  sport: "Vôlei de areia",
-  frequency: "3x por semana",
-  barreira: "Chegar e a quadra estar cheia",
-};
+import {
+  PERSONA_FIELDS,
+  POLOS,
+  SCENE_CONTENT,
+} from "@/utils/presentationData";
 
 const toDraft = (persona) => ({
   name: persona.name || "",
@@ -19,6 +16,7 @@ const toDraft = (persona) => ({
 
 export default function PersonaForm() {
   const { personas } = usePresentation();
+  const content = SCENE_CONTENT["2.3"];
   const [drafts, setDrafts] = useState(() => personas.map(toDraft));
   const prefilled = useRef(false);
 
@@ -59,7 +57,7 @@ export default function PersonaForm() {
                 Perfil 0{index + 1}
               </span>
               <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-slate-700">
-                {sent ? "no telão" : "vazio"}
+                {sent ? content.sentStatus : content.draftStatus}
               </span>
             </div>
 
@@ -72,7 +70,7 @@ export default function PersonaForm() {
                   <input
                     value={draft[field.key]}
                     onChange={(event) => update(index, field.key, event.target.value)}
-                    placeholder={PLACEHOLDERS[field.key]}
+                    placeholder={content.fieldPlaceholders[field.key]}
                     className="mt-0.5 h-8 w-full rounded-control border border-border-default bg-surface-base px-2 text-xs text-petrol placeholder:text-slate-500 focus:border-brand-secondary focus:outline-none"
                   />
                 </label>
@@ -82,7 +80,8 @@ export default function PersonaForm() {
             <div className="flex items-center gap-3">
               <label className="flex min-w-0 flex-1 items-center gap-2">
                 <span className="shrink-0 text-[9px] font-semibold uppercase tracking-[0.06em] text-slate-700">
-                  Frustração <b style={{ color }}>{draft.frustration}%</b>
+                  {content.frustrationControlLabel}{" "}
+                  <b style={{ color }}>{draft.frustration}%</b>
                 </span>
                 <input
                   type="range"
@@ -109,7 +108,7 @@ export default function PersonaForm() {
         onClick={actions.clearPersonas}
         className="h-full w-[112px] shrink-0 rounded-card border border-border-subtle bg-surface-base px-3 text-[10px] font-bold uppercase tracking-[0.06em] text-slate-700"
       >
-        Limpar personas
+        {content.clearButtonLabel}
       </button>
     </div>
   );

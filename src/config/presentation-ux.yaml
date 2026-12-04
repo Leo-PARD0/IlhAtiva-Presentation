@@ -1,0 +1,50 @@
+# Slides 1.2-1.5: UX concepts and lived experience.
+sceneContent:
+  # Slide 1.2: UX question.
+  "1.2":
+    title: O que é
+    emphasis: UX?
+  # Slide 1.3: everyday UX examples.
+  "1.3":
+    eyebrow: UX além do software
+    title: Experiências do cotidiano
+    countLabel: exemplos
+    pendingLabel: Próximo exemplo
+    examples:
+      - title: O carro
+        copy: "O carro que vocês usam foi pensado para entregar uma experiência: conforto, segurança e controles ao alcance."
+      - title: Esta apresentação
+        copy: "Esta apresentação foi pensada para apresentar uma experiência: ritmo, imagens e participação conduzem a atenção."
+      - title: A praça
+        copy: Uma praça bem sinalizada ajuda você a encontrar a quadra e chegar com mais tranquilidade.
+      - title: O café
+        copy: Em um café, o caminho da fila ao pedido pode ser simples e acolhedor — e muda como você se sente no lugar.
+  # Slide 1.4: Vitória's experiences.
+  "1.4":
+    eyebrow: Vitória · esportista em Ilhabela
+    title: Dificuldades que vivi no esporte
+    difficulties:
+      - title: Disponibilidade
+        copy: Eu saía de casa sem saber se a quadra estaria livre e só descobria ao chegar.
+        context: Vitória · experiência pessoal
+        image: assets/hero-court.svg
+        imageAlt: Ilustração de uma quadra de areia ao entardecer
+      - title: Organização do jogo
+        copy: Mesmo com o jogo combinado, eu ainda precisava alinhar o horário e quem levaria o material.
+        context: Vitória · experiência pessoal
+        image: assets/sketch-flow.svg
+        imageAlt: Esboço de etapas para organizar uma atividade
+        reverse: true
+      - title: Começar a jogar
+        copy: Encontrar pessoas disponíveis para jogar no mesmo horário também era um desafio para mim.
+        context: Vitória · experiência pessoal
+        image: assets/sketch-phones.svg
+        imageAlt: Esboço de telas para encontrar atividades e grupos
+  # Slide 1.5: research hypothesis.
+  "1.5":
+    eyebrow: Polo Vitória · vivência real
+    quote: “Chego com a bola debaixo do braço e a quadra tá tomada. Ou tá sem rede, sem luz, sem ninguém pra dividir o jogo.”
+    attribution: Camila, 29 · vôlei de areia · Praia Grande
+    takeaway: A dor não é a falta de espaço. É chegar sem saber o que vai encontrar.
+    image: assets/hero-court.svg
+    imageAlt: Quadra de areia pública vazia em Ilhabela no fim da tarde

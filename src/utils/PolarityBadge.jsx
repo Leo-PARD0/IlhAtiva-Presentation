@@ -10,7 +10,7 @@ export default function PolarityBadge({ active = "vitoria", size = "md", classNa
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-1 rounded-full border border-slate-200/90 bg-white/85 p-1 shadow-[0_8px_24px_-6px_rgba(15,23,42,0.08)] backdrop-blur-md",
+        "inline-flex items-center gap-1 rounded-full border border-slate-200/90 bg-surface-base/85 p-1 shadow-[0_8px_24px_-6px_rgba(15,23,42,0.08)] backdrop-blur-md",
         className,
       )}
     >

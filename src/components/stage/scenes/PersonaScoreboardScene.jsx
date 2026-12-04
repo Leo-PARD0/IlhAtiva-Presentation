@@ -1,11 +1,11 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import KineticCard from "@/utils/KineticCard";
-import { POLOS } from "@/utils/presentationData";
+import { PERSONA_FIELDS, POLOS, SCENE_CONTENT } from "@/utils/presentationData";
 import { elastic, spring } from "@/utils/motion";
 import { useStageAnimationsEnabled } from "@/components/stage/StageAnimationContext";
 
-function Field({ label, value, big }) {
+function Field({ label, value, big, emptyLabel }) {
   const animationsEnabled = useStageAnimationsEnabled();
 
   return (
@@ -30,7 +30,7 @@ function Field({ label, value, big }) {
           )}
           style={{ color: value ? "#0F172A" : "#475569" }}
         >
-          {value || "—"}
+          {value || emptyLabel}
         </motion.p>
       </AnimatePresence>
     </div>
@@ -39,6 +39,10 @@ function Field({ label, value, big }) {
 
 function PersonaCard({ persona, index, color }) {
   const animationsEnabled = useStageAnimationsEnabled();
+  const content = SCENE_CONTENT["2.3"];
+  const fieldLabels = Object.fromEntries(
+    PERSONA_FIELDS.map((field) => [field.key, field.label]),
+  );
   const level = Math.max(0, Math.min(100, Number(persona.frustration) || 0));
   const empty =
     !persona.name && !persona.sport && !persona.frequency && !persona.barreira;
@@ -50,26 +54,39 @@ function PersonaCard({ persona, index, color }) {
     >
       <div className="flex items-center justify-between">
         <span
-          className="rounded-full border border-slate-200/80 bg-white/90 px-3 py-1 text-sm font-bold uppercase tracking-[0.12em] text-slate-900 shadow-xs backdrop-blur-sm"
+          className="rounded-full border border-slate-200/80 bg-surface-base/90 px-3 py-1 text-sm font-bold uppercase tracking-[0.12em] text-slate-900 shadow-xs backdrop-blur-sm"
         >
-          Perfil 0{index + 1}
+          {content.profileLabel} 0{index + 1}
         </span>
         <span className="text-sm font-bold uppercase tracking-[0.12em] text-slate-800">
-          {empty ? "ficha em branco" : "ao vivo"}
+          {empty ? content.emptyStatus : content.liveStatus}
         </span>
       </div>
 
       <div className="mt-5 flex flex-1 flex-col gap-5">
-        <Field label="Nome" value={persona.name} big />
+        <Field
+          label={fieldLabels.name}
+          value={persona.name}
+          big
+          emptyLabel={content.emptyFieldValue}
+        />
         <div className="grid grid-cols-2 gap-4">
-          <Field label="Esporte" value={persona.sport} />
-          <Field label="Frequência" value={persona.frequency} />
+          <Field
+            label={fieldLabels.sport}
+            value={persona.sport}
+            emptyLabel={content.emptyFieldValue}
+          />
+          <Field
+            label={fieldLabels.frequency}
+            value={persona.frequency}
+            emptyLabel={content.emptyFieldValue}
+          />
         </div>
 
         <div>
           <div className="flex items-baseline justify-between">
             <p className="text-sm font-bold uppercase tracking-[0.12em] text-slate-800">
-              Barra de frustração
+              {content.frustrationLabel}
             </p>
             <span
               className="font-display text-sm font-bold"
@@ -91,7 +108,11 @@ function PersonaCard({ persona, index, color }) {
           </div>
         </div>
 
-        <Field label="Principal barreira" value={persona.barreira} />
+        <Field
+          label={fieldLabels.barreira}
+          value={persona.barreira}
+          emptyLabel={content.emptyFieldValue}
+        />
       </div>
 
       <AnimatePresence>
@@ -112,6 +133,7 @@ function PersonaCard({ persona, index, color }) {
 
 export default function PersonaScoreboardScene({ personas = [] }) {
   const list = [personas[0] ?? {}, personas[1] ?? {}];
+  const content = SCENE_CONTENT["2.3"];
 
   return (
     <div className="flex h-full flex-col px-20 pb-2">
@@ -119,14 +141,14 @@ export default function PersonaScoreboardScene({ personas = [] }) {
         <div>
           <p className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.12em] text-slate-800 [text-shadow:0_1px_2px_rgba(255,255,255,1)]">
             <span className="h-1.5 w-1.5 rounded-full" style={{ background: POLOS.vitoria.color }} />
-            Dinâmica com a plateia · ao vivo
+            {content.eyebrow}
           </p>
           <h2 className="mt-3 font-display text-[3.4rem] font-extrabold leading-none tracking-[-0.03em] drop-shadow-[0_1px_8px_rgba(255,255,255,0.95)]">
-            Quem entra em quadra
+            {content.title}
           </h2>
         </div>
         <p className="max-w-xs text-right text-sm leading-relaxed text-slate-700 [text-shadow:0_1px_10px_rgba(255,255,255,0.95)]">
-          Duas fichas de atleta em branco. A plateia dita, o telão preenche.
+          {content.summary}
         </p>
       </div>
 
