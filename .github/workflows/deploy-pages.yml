@@ -32,6 +32,8 @@ jobs:
         run: npm run lint
       - name: Build
         run: npm run build
+        env:
+          VITE_ILHA_ATIVA_BASE_URL: "https://uxporte0-sudo.github.io/ilha-ativa/"
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
