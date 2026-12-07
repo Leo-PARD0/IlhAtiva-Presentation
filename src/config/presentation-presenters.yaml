@@ -1,4 +1,4 @@
-# All slides use the configured polo identity; presenter and acknowledgment cards are slides 0.1-0.5.
+# All slides use the configured polo identity; presenter cards are slides 0.1-0.2.
 polos:
   vitoria:
     id: vitoria
@@ -28,22 +28,13 @@ presenters:
     role: 'Facilitador de QA e Análise de Dados'
     education: 'Bacharelado em tecnologia da informação (cursando)'
   - sceneId: "0.2"
-    name: Vitória
+    name: Vitoria Arcanjo
     polo: vitoria
-    photo: ""
-    age: null
-    role: null
-    education: null
-# Slides 0.3-0.5: acknowledgment cards.
-acknowledgments:
-  - sceneId: "0.3"
-    name: SESC
-  - sceneId: "0.4"
-    name: Instituto Joga Junto
-  - sceneId: "0.5"
-    name: Prefeitura de Ilhabela
-    establishment: IETEC
-# Slide-specific labels for presenter and acknowledgment cards.
+    photo: assets/Vitoria-Perfil.jpeg
+    age: '22 anos'
+    role: Atleta de basquete e Ux design
+    education: Bacharelado em Fisioterapia (cursando)
+# Slide-specific labels for presenter cards.
 sceneContent:
   # Slide 0.1: Leonardo's presenter card.
   "0.1":
@@ -67,13 +58,3 @@ sceneContent:
       role: Função atual
       education: Escolaridade
       empty: A preencher
-  # Slides 0.3–0.5: acknowledgment cards.
-  "0.3":
-    heading: Agradecimentos
-    establishmentLabel: "Estabelecimento:"
-  "0.4":
-    heading: Agradecimentos
-    establishmentLabel: "Estabelecimento:"
-  "0.5":
-    heading: Agradecimentos
-    establishmentLabel: "Estabelecimento:"

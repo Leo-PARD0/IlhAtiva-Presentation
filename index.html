@@ -8,9 +8,137 @@
       content="Apresentação interativa IlhAtiva."
     />
     <title>IlhAtiva · Apresentação</title>
+    <script>
+      const path = window.location.pathname.replace(/\/+$/, "");
+      document.documentElement.dataset.startupView =
+        path.endsWith("/stage") ? "stage" : path.endsWith("/controller") ? "controller" : "home";
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, Arial, sans-serif;
+        background: #e8eee9;
+        color: #0c2127;
+      }
+
+      * { box-sizing: border-box; }
+      body { margin: 0; min-width: 320px; min-height: 100vh; }
+      .startup-shell {
+        min-height: 100vh;
+        padding: 5vh max(5vw, 20px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background:
+          radial-gradient(ellipse at 18% 82%, rgba(25, 230, 206, .14), transparent 40%),
+          radial-gradient(ellipse at 84% 18%, rgba(255, 136, 0, .13), transparent 35%),
+          #e8eee9;
+      }
+
+      [data-startup-view="controller"] .startup-controller,
+      [data-startup-view="home"] .startup-home { display: flex; }
+
+      [data-startup-view="stage"] .startup-stage {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background: #1c424a;
+        color: #f5f5f0;
+        text-align: center;
+      }
+
+      .startup-panel {
+        width: min(100%, 980px);
+        padding: clamp(24px, 5vw, 56px);
+        border: 1px solid rgba(25, 185, 168, .35);
+        border-radius: 24px;
+        background: rgba(255, 255, 255, .92);
+        box-shadow: 0 24px 70px rgba(28, 66, 74, .12);
+      }
+
+      .startup-brand {
+        margin: 0;
+        font-size: clamp(32px, 6vw, 58px);
+        font-weight: 900;
+        letter-spacing: -.06em;
+      }
+
+      .startup-brand span { color: #c2410c; }
+      .startup-eyebrow { color: #176e67; font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+      .startup-copy { color: #475569; font-size: 14px; }
+      .startup-active {
+        margin: 28px auto 16px;
+        max-width: 620px;
+        padding: 22px;
+        border-radius: 18px;
+        background: #1c424a;
+        color: white;
+        text-align: center;
+      }
+
+      .startup-active strong { display: block; margin-bottom: 12px; }
+      .startup-bar { width: 100%; height: 8px; accent-color: #19b9a8; }
+      .startup-summary { display: block; margin-top: 8px; color: #cbd5d1; font-size: 11px; }
+      .startup-feed { max-height: 22vh; overflow: auto; padding: 0; list-style: none; text-align: left; }
+      .startup-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 2px;
+        border-bottom: 1px solid #e2e8e4;
+        color: #334155;
+        font-size: 11px;
+      }
+
+      .startup-row strong { flex: 0 0 auto; color: #176e67; text-transform: uppercase; }
+      .startup-stage { display: none; }
+      .startup-stage-brand { font-size: clamp(54px, 9vw, 112px); font-weight: 900; letter-spacing: -.06em; }
+      .startup-stage-brand span { color: #ffb200; }
+      .startup-breathe { margin-top: 22px; color: rgba(255,255,255,.8); font-size: 12px; font-weight: 800; letter-spacing: .3em; text-transform: uppercase; }
+      .startup-dots { margin-top: 24px; color: rgba(245,245,240,.7); letter-spacing: .6em; animation: startup-pulse 2.4s ease-in-out infinite; }
+
+      @keyframes startup-pulse {
+        50% { opacity: .35; transform: scale(1.04); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .startup-dots { animation: none; }
+      }
+    </style>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <main class="startup-shell startup-controller">
+        <section class="startup-panel">
+          <p class="startup-eyebrow">Apresentação ao vivo · preparação</p>
+          <h1 class="startup-brand">Ilh<span>Ativa</span></h1>
+          <p class="startup-copy">Preparando Controle, Telão e recursos da apresentação.</p>
+          <div class="startup-active">
+            <strong id="startup-active">Inicializando monitor de carregamento</strong>
+            <progress class="startup-bar" id="startup-progress" max="1" value="0"></progress>
+            <span class="startup-summary" id="startup-summary">Aguardando os primeiros recursos</span>
+          </div>
+          <ul class="startup-feed" id="startup-feed"></ul>
+        </section>
+      </main>
+      <main class="startup-shell startup-home">
+        <section class="startup-panel">
+          <p class="startup-eyebrow">Apresentação ao vivo</p>
+          <h1 class="startup-brand">Ilh<span>Ativa</span></h1>
+          <p class="startup-copy">Preparando a apresentação…</p>
+        </section>
+      </main>
+      <main class="startup-stage">
+        <div>
+          <div class="startup-stage-brand">Ilh<span>Ativa</span></div>
+          <p class="startup-breathe">Modo respiro</p>
+          <div class="startup-dots" aria-hidden="true">● &nbsp; ● &nbsp; ●</div>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/src/lib/loadingMonitor.js"></script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

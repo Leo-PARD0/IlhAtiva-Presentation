@@ -1,5 +1,3 @@
-import useOpenFreeMapStatus from "@/hooks/useOpenFreeMapStatus";
-
 const STATUS_PRESENTATION = {
   checking: {
     label: "Mapa: verificando",
@@ -23,8 +21,7 @@ const STATUS_PRESENTATION = {
   },
 };
 
-export default function OpenFreeMapStatus() {
-  const status = useOpenFreeMapStatus();
+export default function OpenFreeMapStatus({ status }) {
   const presentation =
     STATUS_PRESENTATION[status.state] ?? STATUS_PRESENTATION.unavailable;
 

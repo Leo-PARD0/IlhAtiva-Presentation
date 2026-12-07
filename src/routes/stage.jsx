@@ -1,19 +1,30 @@
+import { lazy, Suspense, useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { AnimatePresence } from "framer-motion";
-import { actions, usePresentation } from "@/lib/presentationStore";
-import { POLOS, findEpic, findScene } from "@/utils/presentationData";
+import {
+  registerScreen,
+  trackScreenImport,
+  updateScreen,
+} from "@/lib/loadingMonitor";
 import StageCanvas from "@/components/stage/StageCanvas";
-import StageScene from "@/components/stage/StageScene";
-import BreathOverlay from "@/components/stage/BreathOverlay";
-import StageHeader from "@/components/shared/StageHeader";
-import TopographicBackground from "@/components/shared/TopographicBackground";
-import CourtLines from "@/components/shared/CourtLines";
-import SportProgressBar from "@/utils/SportProgressBar";
-import BallWipeTransition from "@/utils/BallWipeTransition";
-import StageDebugBar from "@/components/stage/StageDebugBar";
+import PresentationStandby from "@/components/stage/PresentationStandby";
+import { preloadEssentialScreens } from "@/lib/preloadEssentialScreens";
+
+registerScreen(
+  "stage-presentation",
+  "Componentes do Telão",
+  "pending",
+  "Carrega em modo de preparação sem mostrar a apresentação.",
+);
+const StagePresentation = lazy(() =>
+  trackScreenImport(
+    "stage-presentation",
+    "Telão · componentes da apresentação",
+    () => import("@/components/stage/StagePresentation"),
+  ),
+);
 
 export const Route = createFileRoute("/stage")({
-  component: StagePage,
+  component: StageRoute,
   head: () => ({
     meta: [
       { title: "IlhAtiva · Telão" },
@@ -22,35 +33,36 @@ export const Route = createFileRoute("/stage")({
   }),
 });
 
-function StagePage() {
-  const state = usePresentation();
-  const polo = POLOS[state.polo] ?? POLOS.vitoria;
-  const epic = findEpic(state.epic);
-  const scene = findScene(state.scene) ?? epic.scenes[0];
-
+function StageStandby() {
   return (
     <StageCanvas>
-      <div className="relative h-full w-full overflow-hidden bg-surface-light font-body text-petrol">
-        <TopographicBackground accent={polo.color} />
-        <CourtLines accent={polo.color} />
-
-        <div className="relative flex h-full flex-col">
-          <StageHeader epic={epic} scene={scene} polo={state.polo} />
-          <main className="relative min-h-0 flex-1 pt-5">
-            <StageScene state={state} animationsEnabled={state.sceneAnimationsEnabled} />
-          </main>
-          <SportProgressBar epic={state.epic} color={polo.color} />
-        </div>
-
-        <BallWipeTransition
-          trigger={state.epicTick}
-          onCover={actions.completeTransition}
-          onExit={actions.completeSceneTransition}
-          color={polo.color}
-        />
-        <AnimatePresence>{state.breath ? <BreathOverlay key="breath" /> : null}</AnimatePresence>
-        <StageDebugBar />
-      </div>
+      <PresentationStandby />
     </StageCanvas>
+  );
+}
+
+function StageRoute() {
+  useEffect(() => {
+    updateScreen("application", "Aplicativo", "loaded", "Interface principal iniciada.");
+    updateScreen(
+      "stage",
+      "Telão · preparação",
+      "loaded",
+      "Tela de espera e abertura da apresentação preparadas.",
+    );
+
+    void Promise.allSettled([
+      preloadEssentialScreens({ includeStage: false }),
+      document.fonts?.ready ?? Promise.resolve(),
+    ]);
+    return undefined;
+  }, []);
+
+  return (
+    <div className="fixed inset-0 z-10">
+      <Suspense fallback={<StageStandby />}>
+        <StagePresentation />
+      </Suspense>
+    </div>
   );
 }

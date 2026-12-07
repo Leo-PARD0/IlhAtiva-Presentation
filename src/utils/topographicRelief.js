@@ -342,7 +342,7 @@ export function getElevationColor(elevation, maxEle) {
   return [...color];
 }
 
-export function createTopographicCanvas(contours, islandBoundary) {
+export function createTopographicRaster(contours, islandBoundary) {
   const ring = islandBoundary.geometry.coordinates[0];
   const west = Math.min(...ring.map(([longitude]) => longitude));
   const east = Math.max(...ring.map(([longitude]) => longitude));
@@ -366,27 +366,46 @@ export function createTopographicCanvas(contours, islandBoundary) {
     ),
   );
   const grid = createElevationGrid(contours, islandBoundary, width, height);
+  const pixels = new Uint8ClampedArray(width * height * 4);
+  for (let index = 0; index < grid.values.length; index += 1) {
+    if (!grid.landMask[index]) continue;
+
+    const pixel = index * 4;
+    writeElevationColor(pixels, pixel, grid.values[index], grid.maxEle);
+    pixels[pixel + 3] = 255;
+  }
+
+  return {
+    width,
+    height,
+    maxEle: grid.maxEle,
+    pixels,
+    coordinates: [
+      [west, north],
+      [east, north],
+      [east, south],
+      [west, south],
+    ],
+    boundaryRing: grid.boundaryRing,
+  };
+}
+
+export function createTopographicCanvasFromRaster(raster) {
   const sourceCanvas = document.createElement("canvas");
-  sourceCanvas.width = width;
-  sourceCanvas.height = height;
+  sourceCanvas.width = raster.width;
+  sourceCanvas.height = raster.height;
   const sourceContext = sourceCanvas.getContext("2d");
   if (!sourceContext) {
     throw new Error("Não foi possível criar o contexto do canvas topográfico.");
   }
 
-  const image = sourceContext.createImageData(width, height);
-  for (let index = 0; index < grid.values.length; index += 1) {
-    const pixel = index * 4;
-    if (!grid.landMask[index]) continue;
-
-    writeElevationColor(image.data, pixel, grid.values[index], grid.maxEle);
-    image.data[pixel + 3] = 255;
-  }
+  const image = sourceContext.createImageData(raster.width, raster.height);
+  image.data.set(raster.pixels);
   sourceContext.putImageData(image, 0, 0);
 
   const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
+  canvas.width = raster.width;
+  canvas.height = raster.height;
   const context = canvas.getContext("2d");
   if (!context) {
     throw new Error("Não foi possível criar a camada raster topográfica.");
@@ -394,7 +413,7 @@ export function createTopographicCanvas(contours, islandBoundary) {
 
   context.save();
   context.beginPath();
-  grid.boundaryRing.forEach(([x, y], index) => {
+  raster.boundaryRing.forEach(([x, y], index) => {
     if (index === 0) context.moveTo(x, y);
     else context.lineTo(x, y);
   });
@@ -405,12 +424,13 @@ export function createTopographicCanvas(contours, islandBoundary) {
 
   return {
     canvas,
-    maxEle: grid.maxEle,
-    coordinates: [
-      [west, north],
-      [east, north],
-      [east, south],
-      [west, south],
-    ],
+    maxEle: raster.maxEle,
+    coordinates: raster.coordinates,
   };
+}
+
+export function createTopographicCanvas(contours, islandBoundary) {
+  return createTopographicCanvasFromRaster(
+    createTopographicRaster(contours, islandBoundary),
+  );
 }

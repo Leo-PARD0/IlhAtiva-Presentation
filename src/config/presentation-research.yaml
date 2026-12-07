@@ -1,22 +1,33 @@
 # Slides 1.6 and 2.1: research metrics, signals, and synthesis.
 # Slide 1.6: quantitative metrics.
 metrics:
-  - value: "78%"
-    label: já perderam viagem até a quadra
-    foot: espaço ocupado ao chegar
-  - value: "64%"
-    label: têm dificuldade para fechar time
-    foot: grupos incompletos
-  - value: "82%"
-    label: não sabem a agenda oficial dos espaços
-    foot: informação só no WhatsApp
+  - title: Incerteza logística e perda de tempo
+    stat:
+      value: "83,0%"
+      percentage: 83
+      description: Encontramos pessoas que se deslocam sem saber se o espaço estará livre, gerando viagens perdidas.
+  - title: Desorganização humana e cancelamentos
+    stat:
+      value: "80,6%"
+      percentage: 80.6
+      description: Organizadores e líderes lidam com desistências de última hora, falta de compromisso e o peso de gerenciar listas no WhatsApp.
+      subset:
+        value: "20,0%"
+        percentage: 20
+        legend: desses desistem de se exercitar
+        description: Desses, 20% desistem de se exercitar ou fazer trilhas por falta de companhia confiável e segurança.
+  - title: Falta de estrutura nos espaços públicos
+    stat:
+      value: "90,3%"
+      percentage: 90.3
+      description: Praticantes frequentes dependem dos espaços públicos e enfrentam quadras sem iluminação, tabelas sem aro e falta de manutenção.
 # Slide 2.1: raw research signals.
 rawSignals:
-  - 312 respostas
-  - 84 falas na qualitativa
-  - 9 espaços mapeados
-  - 5 modalidades
-  - 27 grupos de WhatsApp
+  - 83,0% do público enfrenta incerteza logística
+  - 80,6% dos organizadores tem problema para gerênciar
+  - A maior parte dos grupos tem problema com falta de quorum
+  - 90,3% dos atletas frequentes enfrentam problemas de infraestrutura
+  - A organização é informal pelo whatsapp
 # Slide 2.1: synthesized patterns.
 patterns:
   - title: Informação fragmentada
@@ -28,8 +39,8 @@ patterns:
 sceneContent:
   # Slide 1.6: research metrics.
   "1.6":
-    eyebrow: Pesquisa quantitativa · Ilhabela 2025
-    title: A realidade em dados
+    eyebrow: Descobrimos isso · Pesquisa quantitativa · Ilhabela 2025
+    title: Dados obtidos
     revealedLabel: revelados
     waitingLabel: Aguardando
   # Slide 2.1: signals and patterns.

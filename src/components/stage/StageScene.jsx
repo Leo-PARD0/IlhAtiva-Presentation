@@ -1,99 +1,140 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import StageAnimationContext from "@/components/stage/StageAnimationContext";
-import OpeningScene from "@/components/stage/scenes/OpeningScene";
-import AudienceTotalScene from "@/components/stage/scenes/AudienceTotalScene";
-import AudiencePersonasScene from "@/components/stage/scenes/AudiencePersonasScene";
-import PresenterScene from "@/components/stage/scenes/PresenterScene";
-import AcknowledgmentScene from "@/components/stage/scenes/AcknowledgmentScene";
-import UXQuestionScene from "@/components/stage/scenes/UXQuestionScene";
-import UXExamplesScene from "@/components/stage/scenes/UXExamplesScene";
-import VitoriaExperienceScene from "@/components/stage/scenes/VitoriaExperienceScene";
-import HypothesisScene from "@/components/stage/scenes/HypothesisScene";
-import DataRealityScene from "@/components/stage/scenes/DataRealityScene";
-import SynthesisScene from "@/components/stage/scenes/SynthesisScene";
-import AthleteProfilesScene from "@/components/stage/scenes/AthleteProfilesScene";
-import AudienceAnswersScene from "@/components/stage/scenes/AudienceAnswersScene";
-import VoiceBridgeScene from "@/components/stage/scenes/VoiceBridgeScene";
-import SketchbookScene from "@/components/stage/scenes/SketchbookScene";
-import BeforeAfterScene from "@/components/stage/scenes/BeforeAfterScene";
-import PrototypeScene from "@/components/stage/scenes/PrototypeScene";
 import {
-  AUDIENCE_DASHBOARD_SCENE,
-  AUDIENCE_PERSONAS_SCENE,
   AUDIENCE_TOPICS,
-  AUDIENCE_TOTAL_SCENE,
+  EPICS,
 } from "@/utils/presentationData";
+import { getActiveSpeaker } from "@/utils/presentationSpeakers";
+import {
+  getLoadingSnapshot,
+  trackScreenImport,
+  updateScreen,
+} from "@/lib/loadingMonitor";
+import {
+  getSceneComponentKey,
+  SCENE_COMPONENTS,
+} from "@/components/stage/sceneLoaders";
 
-const AudienceDashboardScene = lazy(
-  () => import("@/components/stage/scenes/AudienceDashboardScene"),
+const SCENE_COMPONENTS_LAZY = Object.fromEntries(
+  Object.entries(SCENE_COMPONENTS).map(([id, component]) => [
+    id,
+    lazy(() =>
+      trackScreenImport(`scene-component-${id}`, component.label, component.load),
+    ),
+  ]),
 );
+const OpeningScene = SCENE_COMPONENTS_LAZY.opening;
 
-const SCENES = {
-  "1.1": OpeningScene,
-  "0.1": PresenterScene,
-  "0.2": PresenterScene,
-  "0.3": AcknowledgmentScene,
-  "0.4": AcknowledgmentScene,
-  "0.5": AcknowledgmentScene,
-  "1.2": UXQuestionScene,
-  "1.3": UXExamplesScene,
-  "1.4": VitoriaExperienceScene,
-  "1.5": HypothesisScene,
-  "1.6": DataRealityScene,
-  "2.1": SynthesisScene,
-  "2.2": AthleteProfilesScene,
-  "3.1": VoiceBridgeScene,
-  "3.2": VoiceBridgeScene,
-  "3.3": VoiceBridgeScene,
-  "4.1": SketchbookScene,
-  "4.2": BeforeAfterScene,
-  "4.3": PrototypeScene,
-};
+function SceneReady({ id, label, children }) {
+  useEffect(() => {
+    updateScreen(`scene-${id}`, label, "loaded", "Cena pronta para exibição.");
+  }, [id, label]);
 
-export default function StageScene({ state, animationsEnabled = true }) {
+  return children;
+}
+
+export default function StageScene({
+  state,
+  animationsEnabled = true,
+  mapStatusId,
+  onMapStateChange,
+}) {
   const topic = AUDIENCE_TOPICS.find((item) => item.sceneId === state.scene);
+  const activeSpeaker = getActiveSpeaker(
+    state.epic,
+    state.scene,
+    state.polo,
+  );
+  const sceneState = { ...state, polo: activeSpeaker };
   const Scene =
-    state.scene === AUDIENCE_TOTAL_SCENE.id
-      ? AudienceTotalScene
-      : state.scene === AUDIENCE_DASHBOARD_SCENE.id
-        ? AudienceDashboardScene
-        : state.scene === AUDIENCE_PERSONAS_SCENE.id
-          ? AudiencePersonasScene
-          : topic
-            ? AudienceAnswersScene
-            : SCENES[state.scene] ?? OpeningScene;
+    SCENE_COMPONENTS_LAZY[getSceneComponentKey(state.scene)] ??
+    SCENE_COMPONENTS_LAZY.opening;
+  const scene = EPICS.flatMap((epic) => epic.scenes).find(
+    (item) => item.id === state.scene,
+  );
+  const sceneLabel = `${state.scene} · ${scene?.title ?? "Cena"}`;
   const storyIndex = state.scene.startsWith("3.")
     ? Number(state.scene.slice(2)) - 1
     : undefined;
+  const isOpeningScene = state.scene === "1.1";
+  const openingScene = EPICS.flatMap((epic) => epic.scenes).find(
+    (item) => item.id === "1.1",
+  );
+  const openingLabel = `1.1 · ${openingScene?.title ?? "Abertura"}`;
+
+  useEffect(() => {
+    const existing = getLoadingSnapshot().screens.find(
+      (item) => item.id === `scene-${state.scene}`,
+    );
+    if (existing && existing.status !== "pending") return;
+
+    updateScreen(
+      `scene-${state.scene}`,
+      sceneLabel,
+      "loading",
+      "Carregando o componente e os recursos desta cena.",
+    );
+  }, [sceneLabel, state.scene]);
 
   return (
     <div className="absolute inset-0">
-      <AnimatePresence initial={false}>
-        <motion.div
-          key={state.scene}
-          className="absolute inset-0"
-          initial={{ opacity: 0, y: 14 }}
-          animate={animationsEnabled ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-          exit={{ opacity: 0, y: -14 }}
-          transition={{ duration: 0.32, ease: "easeOut" }}
-        >
-          <StageAnimationContext.Provider value={animationsEnabled}>
-            <Suspense
-              fallback={
-                <div className="flex h-full items-center justify-center text-sm font-bold text-slate-700">
-                  Preparando os gráficos da sala…
-                </div>
-              }
-            >
-              <Scene
-                {...state}
-                {...(topic ? { topic } : {})}
-                {...(storyIndex !== undefined ? { story: storyIndex } : {})}
+      <div
+        className={`absolute inset-0 transition-opacity duration-300 ${
+          isOpeningScene
+            ? "z-10 opacity-100"
+            : "pointer-events-none opacity-0"
+        }`}
+        aria-hidden={!isOpeningScene}
+      >
+        <StageAnimationContext.Provider value={animationsEnabled}>
+          <Suspense
+            fallback={
+              <div className="flex h-full items-center justify-center text-sm font-bold text-slate-700">
+                Preparando {openingScene?.title ?? "a abertura"}…
+              </div>
+            }
+          >
+            <SceneReady id="1.1" label={openingLabel}>
+              <OpeningScene
+                {...sceneState}
+                active={Boolean(state.presentationStartedAt) && isOpeningScene}
+                mapStatusId={mapStatusId}
+                onMapStateChange={onMapStateChange}
               />
-            </Suspense>
-          </StageAnimationContext.Provider>
-        </motion.div>
+            </SceneReady>
+          </Suspense>
+        </StageAnimationContext.Provider>
+      </div>
+      <AnimatePresence initial={false}>
+        {!isOpeningScene ? (
+          <motion.div
+            key={state.scene}
+            className="absolute inset-0"
+            initial={{ opacity: 0, y: 14 }}
+            animate={animationsEnabled ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+            exit={{ opacity: 0, y: -14 }}
+            transition={{ duration: 0.32, ease: "easeOut" }}
+          >
+            <StageAnimationContext.Provider value={animationsEnabled}>
+              <Suspense
+                fallback={
+                  <div className="flex h-full items-center justify-center text-sm font-bold text-slate-700">
+                    Preparando {scene?.title ?? "a cena"}…
+                  </div>
+                }
+              >
+                <SceneReady id={state.scene} label={sceneLabel}>
+                  <Scene
+                    {...sceneState}
+                    {...(topic ? { topic } : {})}
+                    {...(storyIndex !== undefined ? { story: storyIndex } : {})}
+                  />
+                </SceneReady>
+              </Suspense>
+            </StageAnimationContext.Provider>
+          </motion.div>
+        ) : null}
       </AnimatePresence>
     </div>
   );

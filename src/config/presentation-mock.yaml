@@ -42,6 +42,12 @@ presenters:
 acknowledgments:
   - sceneId: "0.3"
     name: SESC
+    logoBackground: "#00549A"
+    logos:
+      - name: SESC
+        image: assets/SescLogo_inverted.png
+        fit: cover
+        objectPosition: "center 40%"
   - sceneId: "0.4"
     name: Instituto Joga Junto
   - sceneId: "0.5"
@@ -105,15 +111,26 @@ sketches:
 
 # Slide 1.6: research metrics.
 metrics:
-  - value: "78%"
-    label: já perderam viagem até a quadra
-    foot: espaço ocupado ao chegar
-  - value: "64%"
-    label: têm dificuldade para fechar time
-    foot: grupos incompletos
-  - value: "82%"
-    label: não sabem a agenda oficial dos espaços
-    foot: informação só no WhatsApp
+  - title: Incerteza logística e perda de tempo
+    stat:
+      value: "83,0%"
+      percentage: 83
+      description: Encontramos pessoas que se deslocam sem saber se o espaço estará livre, gerando viagens perdidas.
+  - title: Desorganização humana e cancelamentos
+    stat:
+      value: "80,6%"
+      percentage: 80.6
+      description: Organizadores e líderes lidam com desistências de última hora, falta de compromisso e o peso de gerenciar listas no WhatsApp.
+      subset:
+        value: "20,0%"
+        percentage: 20
+        legend: desses desistem de se exercitar
+        description: Desses, 20% desistem de se exercitar ou fazer trilhas por falta de companhia confiável e segurança.
+  - title: Falta de estrutura nos espaços públicos
+    stat:
+      value: "90,3%"
+      percentage: 90.3
+      description: Praticantes frequentes dependem dos espaços públicos e enfrentam quadras sem iluminação, tabelas sem aro e falta de manutenção.
 
 # Slide 2.1: research signals.
 rawSignals:
@@ -466,12 +483,21 @@ sceneContent:
   # Slides 0.3–0.5: acknowledgment cards.
   "0.3":
     heading: Agradecimentos
+    greeting: "Obrigado,"
+    message: Agradecemos por fazer parte desta iniciativa.
+    logoPlaceholder: "Instituição parceira"
     establishmentLabel: "Estabelecimento:"
   "0.4":
     heading: Agradecimentos
+    greeting: "Obrigado,"
+    message: Agradecemos por fazer parte desta iniciativa.
+    logoPlaceholder: "Instituição parceira"
     establishmentLabel: "Estabelecimento:"
   "0.5":
     heading: Agradecimentos
+    greeting: "Obrigado,"
+    message: Agradecemos por fazer parte desta iniciativa.
+    logoPlaceholder: "Instituição parceira"
     establishmentLabel: "Estabelecimento:"
   # Slide 1.2: UX question.
   "1.2":
@@ -523,8 +549,8 @@ sceneContent:
     imageAlt: Quadra de areia pública vazia em Ilhabela no fim da tarde
   # Slide 1.6: research metrics.
   "1.6":
-    eyebrow: Pesquisa quantitativa · Ilhabela 2025
-    title: A realidade em dados
+    eyebrow: Descobrimos isso · Pesquisa quantitativa · Ilhabela 2025
+    title: Dados obtidos
     revealedLabel: revelados
     waitingLabel: Aguardando
   # Slide 2.1: signals and patterns.
@@ -653,7 +679,7 @@ audience:
           variable: q_5
           text: "Quem aqui costuma ser o 'organizador' do grupo — aquele que sofre cobrando presença e montando lista?"
     - id: cancellations
-      title: Cancelamentos e Faltas de Compromisso (W.O.)
+      title: Cancelamentos e Faltas de Compromisso
       questions:
         - id: cancelled-last-minute
           variable: q_6
@@ -763,7 +789,7 @@ arquetipos:
       - variavel: "q_5"
         texto: "Sofre organizando lista e cobrando presença"
       - variavel: "q_6"
-        texto: "Já teve partida cancelada por W.O."
+        texto: "Já teve partida cancelada por falta de gente"
       - variavel: "q_4"
         texto: "Já perdeu viagem por quadra ocupada"
 

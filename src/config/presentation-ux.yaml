@@ -27,24 +27,24 @@ sceneContent:
       - title: Disponibilidade
         copy: Eu saía de casa sem saber se a quadra estaria livre e só descobria ao chegar.
         context: Vitória · experiência pessoal
-        image: assets/hero-court.svg
-        imageAlt: Ilustração de uma quadra de areia ao entardecer
-      - title: Organização do jogo
-        copy: Mesmo com o jogo combinado, eu ainda precisava alinhar o horário e quem levaria o material.
+        image: assets\Quadra-Ocupada.png
+        imageAlt: Ilustração de uma quadra ao entardecer
+      - title: Quórum
+        copy: As vezes eu não conseguia encontrar pessoas para jogar no mesmo horário, e acabava desistindo de ir.
         context: Vitória · experiência pessoal
-        image: assets/sketch-flow.svg
+        image: assets\Quorum.jpg
         imageAlt: Esboço de etapas para organizar uma atividade
         reverse: true
-      - title: Começar a jogar
-        copy: Encontrar pessoas disponíveis para jogar no mesmo horário também era um desafio para mim.
+      - title: Infraestrutura
+        copy: Muitas vezes, a quadra apresentava problemas sérios de infraestrutura que impediam a prática do esporte, como falta de iluminação, rede ou manutenção.
         context: Vitória · experiência pessoal
-        image: assets/sketch-phones.svg
-        imageAlt: Esboço de telas para encontrar atividades e grupos
+        image: assets/infraestrutura.jpg
+        imageAlt: Quadra coberta de basquete com problemas de iluminação e manutenção
   # Slide 1.5: research hypothesis.
   "1.5":
     eyebrow: Polo Vitória · vivência real
     quote: “Chego com a bola debaixo do braço e a quadra tá tomada. Ou tá sem rede, sem luz, sem ninguém pra dividir o jogo.”
-    attribution: Camila, 29 · vôlei de areia · Praia Grande
+    attribution: Vitória, 22 · Basquete
     takeaway: A dor não é a falta de espaço. É chegar sem saber o que vai encontrar.
-    image: assets/hero-court.svg
-    imageAlt: Quadra de areia pública vazia em Ilhabela no fim da tarde
+    image: assets\infraestrutura.jpg
+    imageAlt: Quadra poliesportiva vazia.

@@ -47,7 +47,8 @@ export default function AthleteProfilesScene({ polo }) {
                       ? `${content.photoAltPrefix} ${athlete.name}`
                       : content.photoMissingLabel
                   }
-                  className="absolute inset-0 h-full w-full object-cover"
+                  className="absolute inset-0 h-full w-full scale-105 object-cover"
+                  style={{ objectPosition: "center -10px" }}
                 />
               ) : (
                 <div className="flex flex-col items-center gap-3 text-slate-400">
