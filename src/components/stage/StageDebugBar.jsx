@@ -11,6 +11,7 @@ import {
   findEpic,
   findScene,
 } from "@/utils/presentationData";
+import { getActiveSpeaker } from "@/utils/presentationSpeakers";
 import { spring } from "@/utils/motion";
 
 function Btn({ active, color, onClick, children }) {
@@ -55,7 +56,8 @@ export default function StageDebugBar() {
 
   const epic = findEpic(state.epic);
   const scene = findScene(state.scene) ?? epic.scenes[0];
-  const polo = POLOS[state.polo] ?? POLOS.vitoria;
+  const activeSpeaker = getActiveSpeaker(epic.id, scene.id, state.polo);
+  const polo = POLOS[activeSpeaker] ?? POLOS.vitoria;
   const audienceTopic = AUDIENCE_TOPICS.find((item) => item.sceneId === scene.id);
 
   const fillAudienceResponses = () => {
@@ -137,14 +139,14 @@ export default function StageDebugBar() {
 
             <Row label="Polo">
               <Btn
-                active={state.polo === "vitoria"}
+                active={activeSpeaker === "vitoria"}
                 color={POLOS.vitoria.color}
                 onClick={() => actions.setPolo("vitoria")}
               >
                 Vitória
               </Btn>
               <Btn
-                active={state.polo === "leo"}
+                active={activeSpeaker === "leo"}
                 color={POLOS.leo.color}
                 onClick={() => actions.setPolo("leo")}
               >

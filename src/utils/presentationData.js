@@ -6,9 +6,11 @@ import {
 import { resolvePrototypeBaseUrl } from "@/utils/prototypeUrl";
 
 const mock = readYamlConfig("presentation-mock.yaml");
+const athleteConfig = readYamlConfig("presentation-athletes.yaml");
 const presentation = [
   "presentation-scenes.yaml",
   "presentation-presenters.yaml",
+  "presentation-acknowledgments.yaml",
   "presentation-opening.yaml",
   "presentation-ux.yaml",
   "presentation-research.yaml",
@@ -19,10 +21,18 @@ const presentation = [
   "presentation-stories.yaml",
   "presentation-prototype.yaml",
 ].reduce(
-  (config, fileName) => mergeConfig(config, readYamlConfig(fileName)),
+  (config, fileName) =>
+    mergeConfig(
+      config,
+      fileName === "presentation-athletes.yaml"
+        ? athleteConfig
+        : readYamlConfig(fileName),
+    ),
   mock,
 );
-const athletesConfig = presentation.athletes;
+const athletesConfig = Array.isArray(athleteConfig.athletes)
+  ? athleteConfig.athletes
+  : presentation.athletes;
 const storiesConfig = presentation.stories;
 const prototypeConfig = presentation.prototype;
 const audienceQuestions = mergeConfig(
@@ -190,7 +200,15 @@ export const PRESENTERS = presentation.presenters.map((presenter) => ({
   ...presenter,
   photo: resolvePresentationAsset(presenter.photo, { allowMissing: true }),
 }));
-export const ACKNOWLEDGMENTS = presentation.acknowledgments;
+export const ACKNOWLEDGMENTS = presentation.acknowledgments.map(
+  (institution) => ({
+    ...institution,
+    logos: (institution.logos ?? []).map((logo) => ({
+      ...logo,
+      src: resolvePresentationAsset(logo.image),
+    })),
+  }),
+);
 export const SCENE_CONTENT = {
   ...presentation.sceneContent,
   "1.4": {

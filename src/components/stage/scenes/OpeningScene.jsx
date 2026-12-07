@@ -12,7 +12,13 @@ const PRESENTER_ACCENTS = {
 const MIN_PRESENTER_INTERVAL_SECONDS = 8;
 const MAX_PRESENTER_INTERVAL_SECONDS = 15;
 
-export default function OpeningScene({ polo }) {
+export default function OpeningScene({
+  polo,
+  active = true,
+  mapStatus,
+  mapStatusId,
+  onMapStateChange,
+}) {
   const [displayedPolo, setDisplayedPolo] = useState(() =>
     POLOS[polo] ? polo : "vitoria",
   );
@@ -20,6 +26,8 @@ export default function OpeningScene({ polo }) {
   const animationsEnabled = useStageAnimationsEnabled();
 
   useEffect(() => {
+    if (!active) return undefined;
+
     const startingPolo = POLOS[polo] ? polo : "vitoria";
     setDisplayedPolo(startingPolo);
 
@@ -43,7 +51,7 @@ export default function OpeningScene({ polo }) {
 
     scheduleNextSwitch();
     return () => window.clearTimeout(timeout);
-  }, [polo]);
+  }, [active, polo]);
 
   const activeAccent = PRESENTER_ACCENTS[displayedPolo] ?? PRESENTER_ACCENTS.vitoria;
 
@@ -150,7 +158,13 @@ export default function OpeningScene({ polo }) {
         transition={{ ...spring, delay: 0.1 }}
         className="relative flex h-[80%] min-h-[620px] min-w-0 items-center justify-end"
       >
-        <IlhaMap className="h-full w-full" coastlineColor={activeAccent} />
+        <IlhaMap
+          className="h-full w-full"
+          coastlineColor={activeAccent}
+          mapStatus={mapStatus}
+          mapStatusId={mapStatusId}
+          onMapStateChange={onMapStateChange}
+        />
         <div
           className="pointer-events-none absolute bottom-4 right-0 rounded-2xl border border-slate-200/90 border-l-4 bg-surface-base/85 px-4 py-3 text-right shadow-[0_8px_24px_-6px_rgba(15,23,42,0.08)] backdrop-blur-md"
           style={{

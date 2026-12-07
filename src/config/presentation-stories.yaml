@@ -1,26 +1,26 @@
 # Slides 3.1–3.3 and 4.2: story cards and the before/after scene.
 stories:
   - id: s1
-    question: O que pode fazer você desistir de ir até uma quadra?
-    answer: Eu saio de casa sem saber se a quadra tá livre. Quando chego, tem fila.
-    person: Camila, 29 · vôlei de areia · Praia Grande
-    userStory: Como esportista que joga depois do trabalho, quero saber em tempo real se o espaço está livre, para não perder a viagem.
+    question: Como você descobre se um espaço está disponível antes de ir?
+    answer: Simplesmente vou e tento a sorte.
+    person: Yehudi Souza, 25 a 35 anos · Basquete e Jiu Jitsu
+    userStory: Como esportista, quero saber em tempo real se o espaço está livre, para não perder a viagem.
     feature: Status ao vivo dos espaços + reserva de horário
-    route: /mapa
+    route: /mapa?localId=quadra-agua-branca
   - id: s2
-    question: O que costuma dificultar a organização de uma partida?
-    answer: A gente marca no grupo, mas ninguém sabe quem levou a rede.
-    person: Diego, 34 · futebol society · Perequê
-    userStory: Como organizador da pelada, quero combinar o jogo e dividir o material, para o grupo não desistir no meio do caminho.
-    feature: Grupos, escalação e checklist de material
+    question: Me conta da última vez que você tentou organizar ou participar de uma atividade em grupo.
+    answer: Queria montar um grupo de meninas para jogar vôlei de quadra, porém, para usar uma quadra é extremamente complicado, exige ofício da prefeitura, o que leva muito tempo para conseguir.
+    person: Natacha, 25 a 35 anos · Vôlei
+    userStory: Como organizador da partida, quero combinar o jogo, para o grupo não desistir no meio do caminho.
+    feature: Criação de Ativo
     route: /ativos/novo
   - id: s3
-    question: O que torna difícil começar a praticar um esporte novo?
-    answer: Queria começar no basquete, mas não conheço ninguém que jogue no meu horário.
-    person: Rafa, 22 · basquete · Itaquanduba
-    userStory: Como iniciante, quero encontrar grupos do meu nível e horário, para entrar em quadra sem constrangimento.
-    feature: Match por nível + convites abertos
-    route: /
+    question: Como normalmente estão as condições desses espaços (estrutura, manutenção, etc)?
+    answer: Normalmente as condições não estão muito boas. Em todas as quadras da ilha que eu já frequentei, todas as tabelas de basquete tinham algum problema ou elementos faltando, como o aro e redes.
+    person: Giovanna Larissa dos Santos, Menos de 18 anos · basquete
+    userStory: Como usuária das quadras, gostaria de poder reportar problemas de manutenção, para que a zeladoria possa agir rapidamente.
+    feature: Zeladoria comunitáira
+    route: /zeladoria/nova
 
 # Slides 3.1-3.3: shared story-scene labels.
 

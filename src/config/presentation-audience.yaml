@@ -57,7 +57,7 @@ topics:
         variable: q_5
         text: "Quem aqui costuma ser o 'organizador' do grupo — aquele que sofre cobrando presença e montando lista?"
   - id: cancellations
-    title: Cancelamentos e Faltas de Compromisso (W.O.)
+    title: Cancelamentos e Faltas de Compromisso
     questions:
       - id: cancelled-last-minute
         variable: q_6

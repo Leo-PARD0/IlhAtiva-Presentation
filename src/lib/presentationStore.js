@@ -8,6 +8,7 @@ import {
   findScene,
 } from "@/utils/presentationData";
 import { DEFAULT_SPEAKER, getConfiguredSpeaker } from "@/utils/presentationSpeakers";
+import { startPresentationTimer, transitionAct } from "@/lib/presentationTimer";
 
 export const STORAGE_KEY = "ilhativa-stage-v1";
 const CHANNEL_NAME = "ilhativa-stage";
@@ -195,12 +196,24 @@ export function hydrate() {
       const savedFields =
         savedState && typeof savedState === "object" ? { ...savedState } : {};
       delete savedFields.audienceTotal;
+      const savedEpicId = savedScene
+        ? epicOfScene(savedScene.id).id
+        : undefined;
+      const savedSpeaker = savedScene
+        ? String(savedEpicId) === "3" && savedFields.polo
+          ? savedFields.polo
+          : getConfiguredSpeaker(
+              savedEpicId,
+              savedScene.id,
+              savedFields.polo ?? DEFAULT_SPEAKER,
+            )
+        : undefined;
       state = {
         ...defaultState,
         ...savedFields,
         audienceVariables: hydrateAudienceVariables(savedState),
         ...(savedScene
-          ? { scene: savedScene.id, epic: epicOfScene(savedScene.id).id }
+          ? { scene: savedScene.id, epic: savedEpicId, polo: savedSpeaker }
           : {}),
       };
       emit();
@@ -220,51 +233,27 @@ export function setState(patch) {
   emit();
 }
 
-function transitionAct(current, actId, now = Date.now()) {
-  const isSameAct = String(current.timerActId) === String(actId);
-  const actTimers = { ...(current.actTimers ?? {}) };
-  if (isSameAct && actTimers[actId]) return {};
-
-  let scheduleBalanceSeconds = current.scheduleBalanceSeconds ?? 0;
-  const runningTimer = actTimers[current.timerActId];
-
-  if (!isSameAct && runningTimer && runningTimer.finishedAt == null) {
-    const elapsedSeconds = Math.floor((now - runningTimer.startedAt) / 1000);
-    actTimers[current.timerActId] = {
-      ...runningTimer,
-      elapsedSeconds,
-      finishedAt: now,
-    };
-    scheduleBalanceSeconds += elapsedSeconds - runningTimer.plannedSeconds;
-  }
-
-  if (!actTimers[actId]) {
-    actTimers[actId] = {
-      startedAt: now,
-      plannedSeconds: ACT_DURATIONS[actId],
-      elapsedSeconds: null,
-      finishedAt: null,
-    };
-  }
-
-  return { actTimers, timerActId: actId, scheduleBalanceSeconds };
-}
-
 export const actions = {
-  startTimer() {
+  startPresentation() {
     const now = Date.now();
-    const patch = state.presentationStartedAt ? {} : { presentationStartedAt: now };
     const actId = state.timerActId ?? state.epic;
-    const timing = transitionAct(state, actId, now);
-    if (Object.keys(patch).length || Object.keys(timing).length) {
-      setState({ ...patch, ...timing });
-    }
+    const patch = startPresentationTimer(
+      state,
+      actId,
+      ACT_DURATIONS[actId],
+      now,
+    );
+    if (patch) setState(patch);
   },
   setEpic(epicId) {
     const epic = EPICS.find((item) => item.id === epicId) ?? EPICS[0];
     const first = epic.scenes[0];
     setState((current) => ({
-      ...transitionAct(current, epic.id),
+      ...transitionAct(
+        current,
+        epic.id,
+        ACT_DURATIONS[epic.id],
+      ),
       epicTick: current.epicTick + 1,
       pendingTransition: {
         epic: epic.id,
@@ -288,7 +277,11 @@ export const actions = {
   setScene(sceneId) {
     const epic = epicOfScene(sceneId);
     setState((current) => {
-      const timing = transitionAct(current, epic.id);
+      const timing = transitionAct(
+        current,
+        epic.id,
+        ACT_DURATIONS[epic.id],
+      );
       const storyIndex = epic.scenes.findIndex((item) => item.id === sceneId);
       const target = {
         epic: epic.id,
@@ -475,34 +468,15 @@ export const actions = {
     }));
   },
   reset() {
-    const presentationStartedAt = Date.now();
-    const initialActId = defaultState.epic;
-    setState((current) => ({
-      presentationStartedAt,
-      actTimers: {
-        [initialActId]: {
-          startedAt: presentationStartedAt,
-          plannedSeconds: ACT_DURATIONS[initialActId],
-          elapsedSeconds: null,
-          finishedAt: null,
-        },
-      },
-      timerActId: initialActId,
+    setState({
+      ...defaultState,
+      presentationStartedAt: null,
+      actTimers: {},
+      timerActId: null,
       scheduleBalanceSeconds: 0,
-      epicTick: current.epicTick + 1,
-      pendingTransition: {
-        epic: defaultState.epic,
-        scene: defaultState.scene,
-        polo: defaultState.polo,
-        presentationStartedAt,
-        audienceVariables: createEmptyAudienceVariables(),
-        reveal: defaultState.reveal,
-        breath: defaultState.breath,
-        story: defaultState.story,
-        personas: [emptyPersona(), emptyPersona()],
-        audienceResponses: {},
-      },
-    }));
+      epicTick: 0,
+      pendingTransition: null,
+    });
   },
 };
 

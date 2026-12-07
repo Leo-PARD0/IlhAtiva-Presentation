@@ -2,21 +2,21 @@
 # Preencha os campos de cada atleta. Fotos devem usar caminhos relativos a src/ (ex.: assets/atleta.jpg).
 
 athletes:
-  - name: Atleta 01
-    age: null
-    sport: Esporte de exemplo
-    persona: Perfil de demonstração
-    photo: ""
-  - name: Atleta 02
-    age: null
-    sport: Esporte de exemplo
-    persona: Perfil de demonstração
-    photo: ""
-  - name: Atleta 03
-    age: null
-    sport: Esporte de exemplo
-    persona: Perfil de demonstração
-    photo: ""
+  - name: Marcelo
+    age: 19
+    sport: Basquete🏀
+    persona: Um espaço bom para jogar, a presença das pessoas que confirmaram e um bom resultado durante o exercício.
+    photo: assets/Marcelo.png
+  - name: Natacha
+    age: 35
+    sport: Vôlei🏐
+    persona: Se eu souber que vai ter jogo e a quadra tá liberada, eu consigo me organizar melhor.
+    photo: assets/Natacha.png
+  - name: Gabriela
+    age: 40
+    sport: Trilha🥾
+    persona: Tenho vontade de fazer mais trilhas, mas muitas vezes acabo desistindo porque não tenho companhia ou não sei se vai ser seguro
+    photo: assets/Gabriela.png
 
 personaFields:
   - key: name

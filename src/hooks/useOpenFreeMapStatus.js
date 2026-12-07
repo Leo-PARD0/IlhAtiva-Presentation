@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
+import { updateTrackedRequest } from "@/lib/loadingMonitor";
 
 const INITIAL_STATUS = { state: "checking", detail: "" };
 
-export default function useOpenFreeMapStatus() {
+export default function useOpenFreeMapStatus({ enabled = true } = {}) {
   const [status, setStatus] = useState(INITIAL_STATUS);
 
   useEffect(() => {
+    if (!enabled) return undefined;
+
     let worker;
     try {
       worker = new Worker(
@@ -13,6 +16,13 @@ export default function useOpenFreeMapStatus() {
         { type: "module" },
       );
     } catch (error) {
+      updateTrackedRequest(
+        "api-openfreemap",
+        "API · OpenFreeMap",
+        "https://tiles.openfreemap.org/planet/latest",
+        "failed",
+        error instanceof Error ? error.message : "Não foi possível iniciar o verificador.",
+      );
       setStatus({
         state: "unavailable",
         detail:
@@ -27,12 +37,28 @@ export default function useOpenFreeMapStatus() {
     let lastCheckConnected = false;
 
     worker.addEventListener("message", (event) => {
-      if (event.data?.requestId !== requestId) return;
+      const responseId = event.data?.requestId;
+      if (!responseId) return;
+      updateTrackedRequest(
+        `api-openfreemap-${responseId}`,
+        "API · OpenFreeMap",
+        "https://tiles.openfreemap.org/planet/latest",
+        event.data.state === "connected" ? "loaded" : "failed",
+        event.data.detail,
+      );
+      if (responseId !== requestId) return;
       lastCheckConnected = event.data.state === "connected";
       setStatus(event.data);
     });
     worker.addEventListener("error", (event) => {
       lastCheckConnected = false;
+      updateTrackedRequest(
+        `api-openfreemap-${requestId}`,
+        "API · OpenFreeMap",
+        "https://tiles.openfreemap.org/planet/latest",
+        "failed",
+        event.message || "O verificador do mapa parou inesperadamente.",
+      );
       setStatus({
         state: "unavailable",
         detail: event.message || "O verificador do mapa parou inesperadamente.",
@@ -41,6 +67,13 @@ export default function useOpenFreeMapStatus() {
 
     const checkConnection = () => {
       requestId += 1;
+      updateTrackedRequest(
+        `api-openfreemap-${requestId}`,
+        "API · OpenFreeMap",
+        "https://tiles.openfreemap.org/planet/latest",
+        "loading",
+        "Verificando disponibilidade dos tiles.",
+      );
       if (!lastCheckConnected) setStatus(INITIAL_STATUS);
       worker.postMessage({ requestId });
     };
@@ -52,7 +85,7 @@ export default function useOpenFreeMapStatus() {
       window.clearInterval(interval);
       worker.terminate();
     };
-  }, []);
+  }, [enabled]);
 
   return status;
 }

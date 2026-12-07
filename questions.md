@@ -40,7 +40,7 @@ Aqui está a estrutura das perguntas em formato **Markdown**, pronta para a sua 
 
 ---
 
-### 6. Cancelamentos e Faltas de Compromisso (W.O.)
+### 6. Cancelamentos e Faltas de Compromisso
 
 * *"Quem aqui já teve uma partida ou treino cancelado em cima da hora por falta de gente?"*
 

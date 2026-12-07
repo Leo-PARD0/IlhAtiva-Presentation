@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 import { Clock3 } from "lucide-react";
-import { actions, hydrate } from "@/lib/presentationStore";
+import { hydrate } from "@/lib/presentationStore";
+import {
+  elapsedSecondsForAct,
+  elapsedSecondsSince,
+} from "@/lib/presentationTimer";
 
 function formatDuration(seconds, signed = false) {
   const absoluteSeconds = Math.abs(seconds);
@@ -20,25 +24,19 @@ export default function ControllerHeader({
   actId,
   actLabel,
   actTimer,
+  actTimers,
   scheduleBalanceSeconds,
 }) {
   const [now, setNow] = useState(Date.now);
 
   useEffect(() => {
     hydrate();
-    actions.startTimer();
     const interval = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(interval);
   }, []);
 
-  const elapsed = startedAt
-    ? Math.max(0, Math.floor((now - startedAt) / 1000))
-    : 0;
-  const actElapsed = actTimer
-    ? actTimer.finishedAt == null
-      ? Math.max(0, Math.floor((now - actTimer.startedAt) / 1000))
-      : actTimer.elapsedSeconds
-    : 0;
+  const elapsed = elapsedSecondsSince(startedAt, now);
+  const actElapsed = elapsedSecondsForAct(actTimer, actTimers, startedAt, now);
   const actRemaining = actTimer
     ? actTimer.plannedSeconds - actElapsed
     : 0;
