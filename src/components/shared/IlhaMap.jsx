@@ -1,12 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import "maplibre-gl/dist/maplibre-gl.css";
 import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
-<<<<<<< HEAD
-=======
 import useOpenFreeMapStatus from "@/hooks/useOpenFreeMapStatus";
 import { OPENFREEMAP_TILEJSON_URL } from "@/lib/openFreeMap";
 import { updateScreen } from "@/lib/loadingMonitor";
->>>>>>> main
 import { cn } from "@/lib/utils";
 import { createTopographicCanvasFromRaster } from "@/utils/topographicRelief";
 import { loadTopographicRaster } from "@/lib/topographicMapLoader";
@@ -14,6 +11,7 @@ import { IMAGES } from "@/utils/presentationData";
 
 export const THEME_CONFIG = {
   islandFill: "#F2D665",
+  landcoverFill: "#C6D9B6",
   coastline: "#E86A24",
   coastlineWidth: 1.8,
   coastlineBlur: 0.4,
@@ -115,6 +113,12 @@ function createMapStyle(relief, coastlineColor) {
         data: ISLAND_BOUNDARY,
         attribution: "© OpenStreetMap contributors",
       },
+      openfreemap: {
+        type: "vector",
+        url: OPENFREEMAP_TILEJSON_URL,
+        attribution:
+          '<a href="https://openfreemap.org">© OpenFreeMap</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>',
+      },
       "relief-canvas": {
         type: "canvas",
         canvas: relief.canvas,
@@ -123,6 +127,17 @@ function createMapStyle(relief, coastlineColor) {
       },
     },
     layers: [
+      {
+        id: "ilhabela-landcover",
+        type: "fill",
+        source: "openfreemap",
+        "source-layer": "landcover",
+        filter: ["within", ISLAND_BOUNDARY.geometry],
+        paint: {
+          "fill-color": THEME_CONFIG.landcoverFill,
+          "fill-opacity": 0.55,
+        },
+      },
       {
         id: "ilhabela-fill",
         type: "fill",
@@ -178,13 +193,10 @@ export default function IlhaMap({
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const coastlineColorRef = useRef(coastlineColor);
-<<<<<<< HEAD
-=======
   const onMapStateChangeRef = useRef(onMapStateChange);
   const localStatus = useOpenFreeMapStatus({ enabled: !statusOverride });
   const status = statusOverride ?? localStatus;
   const isConnected = status.state === "connected";
->>>>>>> main
   const [mapReady, setMapReady] = useState(false);
   const [mapFailed, setMapFailed] = useState(false);
   const [mapFailure, setMapFailure] = useState("");
@@ -215,9 +227,6 @@ export default function IlhaMap({
   }, [coastlineColor]);
 
   useEffect(() => {
-<<<<<<< HEAD
-    if (!containerRef.current) return undefined;
-=======
     if (!isConnected) {
       setMapReady(false);
       setMapFailed(false);
@@ -231,7 +240,6 @@ export default function IlhaMap({
       );
       return undefined;
     }
->>>>>>> main
 
     if (!containerRef.current) return undefined;
 
@@ -251,18 +259,6 @@ export default function IlhaMap({
         } = await import("maplibre-gl");
         if (!active || !containerRef.current) return;
 
-<<<<<<< HEAD
-        const contoursResponse = await fetch(
-          `${import.meta.env.BASE_URL}data/ilhabela-contours.geojson`,
-        );
-        if (!contoursResponse.ok) {
-          throw new Error(
-            `Falha ao carregar as curvas de nível (${contoursResponse.status}).`,
-          );
-        }
-        const contours = await contoursResponse.json();
-        const relief = createTopographicCanvas(contours, ISLAND_BOUNDARY);
-=======
         const raster = await loadTopographicRaster(
           ISLAND_BOUNDARY,
           (details) => {
@@ -270,7 +266,6 @@ export default function IlhaMap({
           },
         );
         const relief = createTopographicCanvasFromRaster(raster);
->>>>>>> main
         if (!active || !containerRef.current) return;
 
         setWorkerUrl(maplibreWorkerUrl);
@@ -345,13 +340,9 @@ export default function IlhaMap({
       if (mapRef.current === map) mapRef.current = null;
       map?.remove();
     };
-<<<<<<< HEAD
-  }, []);
-=======
   }, [isConnected, reportMapState, status.detail, status.state]);
->>>>>>> main
 
-  const showMap = mapReady && !mapFailed;
+  const showMap = isConnected && mapReady && !mapFailed;
 
   return (
     <div
@@ -363,7 +354,7 @@ export default function IlhaMap({
       aria-label="Mapa topográfico interativo de Ilhabela"
       title={mapFailure ? `Exibindo imagem local: ${mapFailure}` : undefined}
     >
-      {!mapFailed ? (
+      {isConnected && !mapFailed ? (
         <div
           className="pointer-events-none absolute inset-0 z-10"
           style={{
