@@ -10,7 +10,6 @@ import TopographicBackground from "@/components/shared/TopographicBackground";
 import CourtLines from "@/components/shared/CourtLines";
 import SportProgressBar from "@/utils/SportProgressBar";
 import BallWipeTransition from "@/utils/BallWipeTransition";
-import StageDebugBar from "@/components/stage/StageDebugBar";
 import PresentationStandby from "@/components/stage/PresentationStandby";
 
 export default function StagePresentation() {
@@ -20,11 +19,23 @@ export default function StagePresentation() {
   const scene = findScene(state.scene) ?? epic.scenes[0];
   const activeSpeaker = getActiveSpeaker(epic.id, scene.id, state.polo);
   const polo = POLOS[activeSpeaker] ?? POLOS.vitoria;
+  const isClosingQuestionsScene = state.scene === "5.1";
+  const isFinalThanksScene = state.scene === "6.3";
+  const showStageHud =
+    presentationStarted && !isClosingQuestionsScene && !isFinalThanksScene;
 
   return (
     <StageCanvas>
-      <div className="relative h-full w-full overflow-hidden bg-surface-light font-body text-petrol">
-        {presentationStarted ? (
+      <div
+        className={`relative h-full w-full overflow-hidden font-body ${
+          isFinalThanksScene
+            ? "bg-[#1C424A] text-[#F5F5F0]"
+            : isClosingQuestionsScene
+              ? "bg-[#163A43] text-white"
+              : "bg-surface-light text-petrol"
+        }`}
+      >
+        {showStageHud ? (
           <>
             <TopographicBackground accent={polo.color} />
             <CourtLines accent={polo.color} />
@@ -32,10 +43,14 @@ export default function StagePresentation() {
         ) : null}
 
         <div className="relative flex h-full flex-col">
-          {presentationStarted ? (
-            <StageHeader epic={epic} scene={scene} polo={activeSpeaker} />
+          {showStageHud ? (
+            <StageHeader polo={activeSpeaker} />
           ) : null}
-          <main className="relative min-h-0 flex-1 pt-5">
+          <main
+            className={`relative min-h-0 flex-1 ${
+              isClosingQuestionsScene || isFinalThanksScene ? "" : "pt-5"
+            }`}
+          >
             <div
               className={
                 presentationStarted
@@ -53,7 +68,7 @@ export default function StagePresentation() {
               />
             </div>
           </main>
-          {presentationStarted ? (
+          {showStageHud ? (
             <SportProgressBar epic={state.epic} color={polo.color} />
           ) : null}
         </div>
@@ -67,9 +82,12 @@ export default function StagePresentation() {
               color={polo.color}
             />
             <AnimatePresence>
-              {state.breath ? <BreathOverlay key="breath" /> : null}
+              {state.breath &&
+              !isClosingQuestionsScene &&
+              !isFinalThanksScene ? (
+                <BreathOverlay key="breath" />
+              ) : null}
             </AnimatePresence>
-            <StageDebugBar />
           </>
         ) : (
           <div className="absolute inset-0 z-30">

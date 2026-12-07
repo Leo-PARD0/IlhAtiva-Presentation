@@ -4,9 +4,9 @@ import { ATHLETES, POLOS, SCENE_CONTENT } from "@/utils/presentationData";
 import { cardVariants, staggerContainer } from "@/utils/motion";
 import { useStageAnimationsEnabled } from "@/components/stage/StageAnimationContext";
 
-export default function AthleteProfilesScene({ polo }) {
+export default function AthleteProfilesScene({ polo, scene = "2.2" }) {
   const accent = POLOS[polo]?.color ?? POLOS.leo.color;
-  const content = SCENE_CONTENT["2.2"];
+  const content = SCENE_CONTENT[scene] ?? SCENE_CONTENT["2.2"];
   const animationsEnabled = useStageAnimationsEnabled();
 
   return (

@@ -26,12 +26,13 @@ function Card({ children, accent, animationsEnabled }) {
   );
 }
 
-export default function VoiceBridgeScene({ story = 0, reveal = 0 }) {
+export default function VoiceBridgeScene({ story = 0, reveal = 0, polo }) {
   const animationsEnabled = useStageAnimationsEnabled();
   const current = STORIES[story] ?? STORIES[0];
   const content = SCENE_CONTENT["3.1"];
   const coral = POLOS.vitoria.color;
   const cyan = POLOS.leo.color;
+  const accentColor = POLOS[polo]?.color ?? coral;
   const [phoneVisible, setPhoneVisible] = useState(false);
 
   useEffect(() => {
@@ -114,7 +115,12 @@ export default function VoiceBridgeScene({ story = 0, reveal = 0 }) {
               exit={{ opacity: 0, x: 32 }}
               transition={animationsEnabled ? spring : { duration: 0 }}
             >
-              <PhoneMockup layoutId="stage-phone" src={current.proto} width={390} />
+              <PhoneMockup
+                layoutId="stage-phone"
+                src={current.proto}
+                width={390}
+                accentColor={accentColor}
+              />
             </motion.div>
           ) : null}
         </AnimatePresence>

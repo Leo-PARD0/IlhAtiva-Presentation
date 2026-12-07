@@ -46,15 +46,19 @@ export default function PolarityBadge({ active = "vitoria", size = "md", classNa
                   : { duration: 0.2 }
               }
             />
-            <span
-              className={cn(
-                "relative font-display font-semibold tracking-tight",
-                isActive ? "text-petrol" : "text-text-secondary",
-                "text-base",
-              )}
-              style={{ color: isActive ? "#0C2127" : undefined }}
-            >
-              {polo.name}
+            <span className="relative flex flex-col leading-tight">
+              <span
+                className={cn(
+                  "font-display text-base font-semibold tracking-tight",
+                  isActive ? "text-petrol" : "text-text-secondary",
+                )}
+                style={{ color: isActive ? "#0C2127" : undefined }}
+              >
+                {polo.name}
+              </span>
+              <span className="text-[10px] font-bold uppercase tracking-[0.08em] text-text-secondary">
+                {polo.role}
+              </span>
             </span>
           </div>
         );

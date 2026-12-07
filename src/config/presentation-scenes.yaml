@@ -1,4 +1,4 @@
-# All slides in acts 0-4: controller navigation and scene ordering.
+# Controller navigation and scene ordering.
 epics:
   - id: 0
     label: Ato 0
@@ -99,18 +99,48 @@ epics:
         revealLabels: [pergunta, resposta, história de usuário, funcionalidade]
   - id: 4
     label: Ato 4
-    title: Mão na Massa
-    subtitle: Wireframe & Protótipo
+    title: Retrospectiva
+    subtitle: Problema, personas, solução e próximos passos
     scenes:
       - id: "4.1"
         code: "4.1"
-        title: Papel e Caneta
-        hint: Mesa de rascunhos
+        title: O problema até onde validamos
+        hint: Problema → hipótese → validação
       - id: "4.2"
         code: "4.2"
-        title: Antes e Depois
-        hint: Papel × tela final
+        title: Para quem estamos criando
+        hint: Personas da pesquisa
       - id: "4.3"
         code: "4.3"
-        title: Protótipo em Palco
-        hint: Celular em destaque
+        title: O que estamos construindo
+        hint: Três funcionalidades prioritárias
+      - id: "4.4"
+        code: "4.4"
+        title: Onde estamos agora
+        hint: Protótipo, desenvolvimento e parceiros
+  - id: 5
+    label: Encerramento
+    title: Perguntas
+    subtitle: Conversa aberta antes dos sorteios
+    scenes:
+      - id: "5.1"
+        code: "5.1"
+        title: Momento para perguntas
+        hint: Encerramento · protótipo IlhAtiva e QR code
+  - id: 6
+    label: Sorteios
+    title: Sorteios
+    subtitle: Momento de premiar os participantes
+    scenes:
+      - id: "6.1"
+        code: "6.1"
+        title: Momento sorteio
+        hint: Escolha o formato e prepare os participantes no controle
+      - id: "6.2"
+        code: "6.2"
+        title: Sorteio
+        hint: Resultado sincronizado com o controle
+      - id: "6.3"
+        code: "6.3"
+        title: Muito obrigado!
+        hint: Finalização da apresentação

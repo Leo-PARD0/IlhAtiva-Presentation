@@ -33,8 +33,9 @@ epics:
       "3.2": vitoria
       "3.3": vitoria
   "4":
-    # Slides 4.1–4.3.
+    # Slides 4.1–4.4.
     scenes:
       "4.1": leo
       "4.2": leo
       "4.3": leo
+      "4.4": leo

@@ -88,6 +88,7 @@ speakers:
         "4.1": leo
         "4.2": leo
         "4.3": leo
+        "4.4": leo
 
 # Slides that use shared image fallbacks.
 images:

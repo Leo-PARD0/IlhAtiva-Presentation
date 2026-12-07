@@ -13,6 +13,9 @@ export default function PhoneMockup({
   layoutId,
   enterFrom,
   className,
+  frameClassName,
+  screenClassName,
+  accentColor = "#FF8800",
   children,
 }) {
   const animationsEnabled = useStageAnimationsEnabled();
@@ -20,6 +23,7 @@ export default function PhoneMockup({
   const [scale, setScale] = useState(0);
   const initial = enterFrom ? { y: enterFrom, opacity: 0, rotate: -2 } : false;
   const visible = { y: 0, opacity: 1, rotate: 0 };
+  const bezelColor = `color-mix(in srgb, ${accentColor} 42%, #0C2127)`;
 
   useLayoutEffect(() => {
     const screen = screenRef.current;
@@ -48,11 +52,18 @@ export default function PhoneMockup({
       className={cn("relative shrink-0", className)}
     >
       <div
-        className="relative rounded-[2.7rem] border-[3px] border-[#0C2127] bg-surface-base p-2.5 shadow-card"
+        className={cn(
+          "relative rounded-[2.7rem] border-[3px] border-[#0C2127] bg-surface-base p-2.5 shadow-card",
+          frameClassName,
+        )}
+        style={{ borderColor: bezelColor, backgroundColor: bezelColor }}
       >
         <div
           ref={screenRef}
-          className="relative overflow-hidden rounded-[2.1rem] bg-surface-base"
+          className={cn(
+            "relative overflow-hidden rounded-[2.1rem] bg-surface-base",
+            screenClassName,
+          )}
           style={{ aspectRatio: "9 / 16" }}
         >
           {src ? (
@@ -79,10 +90,6 @@ export default function PhoneMockup({
           ) : (
             children
           )}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-2 h-[18px] w-24 -translate-x-1/2 rounded-full bg-[#0C2127]"
-          />
         </div>
       </div>
     </motion.div>

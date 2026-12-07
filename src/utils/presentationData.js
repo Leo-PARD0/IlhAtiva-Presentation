@@ -20,6 +20,8 @@ const presentation = [
   "presentation-audience.yaml",
   "presentation-stories.yaml",
   "presentation-prototype.yaml",
+  "presentation-act4.yaml",
+  "presentation-ending.yaml",
 ].reduce(
   (config, fileName) =>
     mergeConfig(
@@ -228,6 +230,10 @@ export const SCENE_CONTENT = {
       presentation.sceneContent["4.2"].sketchImage,
     ),
   },
+  "5.1": {
+    ...presentation.sceneContent["5.1"],
+    qrImage: resolvePresentationAsset(presentation.sceneContent["5.1"].qrImage),
+  },
 };
 export const METRICS = presentation.metrics;
 export const RAW_SIGNALS = presentation.rawSignals;
@@ -345,6 +351,28 @@ const buildPrototypeUrl = (route) => {
   return `${ILHA_ATIVA_BASE_URL}${route}${separator}embed=presentation`;
 };
 
+const qrUrl = presentation.sceneContent["5.1"].qrUrl?.trim() ?? "";
+if (qrUrl) {
+  let parsedQrUrl;
+  try {
+    parsedQrUrl = new URL(qrUrl);
+  } catch {
+    throw new Error(
+      'Invalid QR URL in presentation-ending.yaml: expected an HTTP(S) URL.',
+    );
+  }
+  if (!["http:", "https:"].includes(parsedQrUrl.protocol)) {
+    throw new Error(
+      'Invalid QR URL in presentation-ending.yaml: expected an HTTP(S) URL.',
+    );
+  }
+}
+
+export const ENDING_QR_URL = qrUrl || null;
+export const ENDING_PREVIEW_URL = buildPrototypeUrl(
+  presentation.sceneContent["5.1"].prototypeRoute ?? "/",
+);
+
 export const STORIES = storiesConfig.map((story) => ({
   ...story,
   story: story.userStory,
@@ -353,6 +381,12 @@ export const STORIES = storiesConfig.map((story) => ({
   proto: buildPrototypeUrl(story.route),
   protoRoute: story.route ?? null,
 }));
+export const ACT4_FEATURES = (presentation.sceneContent["4.3"].features ?? []).slice(0, 6).map(
+  (feature) => ({
+    ...feature,
+    proto: buildPrototypeUrl(feature.route),
+  }),
+);
 
 export const findEpic = (id) => EPICS.find((epic) => epic.id === id) ?? EPICS[0];
 

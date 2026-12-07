@@ -4,12 +4,17 @@ import { EPICS } from "@/utils/presentationData";
 import { spring } from "@/utils/motion";
 
 export default function SportProgressBar({ epic = 0, color = "#FF8800", className }) {
-  const total = EPICS.length;
-  const activeIndex = Math.max(
-    0,
-    EPICS.findIndex((item) => item.id === epic),
+  const acts = EPICS.filter(
+    (item) => Number(item.id) >= 0 && Number(item.id) <= 4,
   );
-  const progress = total > 1 ? (activeIndex / (total - 1)) * 100 : 0;
+  const activeIndex = Math.min(
+    acts.length - 1,
+    Math.max(
+      0,
+      EPICS.findIndex((item) => String(item.id) === String(epic)),
+    ),
+  );
+  const progress = (activeIndex / (acts.length - 1)) * 100;
 
   return (
     <div className={cn("relative px-20 pb-7 pt-4", className)}>
@@ -23,12 +28,12 @@ export default function SportProgressBar({ epic = 0, color = "#FF8800", classNam
           transition={spring}
         />
 
-        {EPICS.map((item, index) => {
-          const left = (index / (total - 1)) * 100;
+        {acts.map((act, index) => {
+          const left = (index / (acts.length - 1)) * 100;
           const done = index <= activeIndex;
           return (
             <span
-              key={item.id}
+              key={act.id}
               className="absolute top-7 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full"
               style={{
                 left: `${left}%`,
@@ -52,15 +57,12 @@ export default function SportProgressBar({ epic = 0, color = "#FF8800", classNam
         </motion.span>
       </div>
 
-      <div
-        className="grid"
-        style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}
-      >
-        {EPICS.map((item, index) => {
+      <div className="flex items-center justify-between">
+        {acts.map((act, index) => {
           const isActive = index === activeIndex;
           return (
             <span
-              key={item.id}
+              key={act.id}
               className={cn(
                 "inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.1em] text-slate-600 transition-colors [text-shadow:0_1px_2px_rgba(255,255,255,1)]",
               )}
@@ -70,7 +72,7 @@ export default function SportProgressBar({ epic = 0, color = "#FF8800", classNam
                 className="h-1.5 w-1.5 rounded-full"
                 style={{ background: isActive ? "#EA580C" : index % 2 === 0 ? "#C2410C" : "#0F766E" }}
               />
-              {item.label} · {item.title}
+              {String(act.id) === "0" ? "Agradecimentos" : act.title}
             </span>
           );
         })}
