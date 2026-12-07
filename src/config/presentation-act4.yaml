@@ -1,0 +1,91 @@
+# Slides 4.1-4.4: retrospective summary for Act 4.
+
+sceneContent:
+  "4.1":
+    eyebrow: Ato 4 · O que aprendemos
+    title: Hipótese do problema e validação
+    summary: A vivência da Vitória virou uma hipótese de problema e foi testada no público.
+    hypothesisLabel: Hipótese do problema
+    validatedLabel: Dados que validaram
+    hypothesis: "Vitória vivia a incerteza de chegar à quadra sem saber ocupação, companhia ou condições de uso."
+    validated:
+      - value: "83%"
+        percentage: 83
+        label: enfrentam incerteza sobre a disponibilidade dos espaços
+      - value: "80,6%"
+        percentage: 80.6
+        label: lidam com desorganização e cancelamentos
+      - value: "90,3%"
+        percentage: 90.3
+        label: encontram problemas frequentes de infraestrutura
+  "4.2":
+    eyebrow: Ato 4 · Personas
+    title: Para quem estamos criando
+    summary: As personas representam perfis do público pesquisado e diferentes formas de entrar no esporte.
+    publicLabel: Público esportista
+    personas:
+      - name: Marcelo
+        age: "19"
+        sport: Basquete
+        archetype: Atleta de Racha
+        role: Pratica com frequência
+        need: Saber lotação e condições antes de sair
+        photo: assets/Marcelo.png
+      - name: Natacha
+        age: "35"
+        sport: Vôlei
+        archetype: Capitã de Quadra
+        role: Organiza grupos e partidas
+        need: Confirmar presença e dividir responsabilidades
+        photo: assets/Natacha.png
+      - name: Gabriela
+        age: "40"
+        sport: Trilha
+        archetype: Exploradora Outdoor
+        role: Busca companhia e segurança
+        need: Encontrar parceiros e locais movimentados
+        photo: assets/Gabriela.png
+  "4.3":
+    eyebrow: Ato 4 · Funcionalidades
+    title: O que estamos construindo
+    summary: Rotas principais do aplicativo já vinculadas ao projeto.
+    features:
+      - label: Início
+        route: /
+      - label: Mapa
+        route: /mapa
+      - label: Agenda
+        route: /agenda
+      - label: Criar ativo
+        route: /ativos/novo
+      - label: Zeladoria
+        route: /zeladoria/nova
+      - label: Conta
+        route: /conta
+  "4.4":
+    eyebrow: Ato 4 · Próximos passos
+    title: Onde estamos agora
+    summary: Do aprendizado à construção de uma solução útil para comunidades esportivas.
+    statusLabel: Status
+    timeline:
+      - label: Pesquisa e hipótese
+        copy: Vivência da Vitória transformada em hipótese de produto.
+        status: Concluído
+        tone: complete
+      - label: Validação com o público
+        copy: Problemas quantificados e padrões confirmados pela pesquisa.
+        status: Concluído
+        tone: complete
+      - label: Protótipo navegável
+        copy: Fluxos principais desenhados e apresentados em telas.
+        status: Concluído
+        tone: complete
+      - label: Em desenvolvimento
+        copy: Evoluindo a experiência e conectando os recursos prioritários.
+        status: Em andamento
+        tone: active
+      - label: Cocriação e parcerias
+        copy: Instituições, comunidades e pessoas construindo junto.
+        status: Próxima etapa
+        tone: next
+    closing: Acreditamos que podemos gerar muito valor agregado às comunidades esportivas de Ilhabela.

@@ -1,0 +1,21 @@
+# Closing and raffle placeholder slides.
+sceneContent:
+  "5.1":
+    title: Momento para perguntas
+    summary: Escaneie o QR Code ao lado para testar o protótipo do IlhAtiva no seu celular.
+    qrCta: Acesse o protótipo interativo
+    prototypeRoute: /
+    qrUrl: https://uxporte0-sudo.github.io/ilha-ativa/
+    qrImage: assets\meu_qrcode.png
+  "6.1":
+    eyebrow: Sorteios
+    title: Momento sorteio
+    summary: Escolha o formato e prepare os participantes no controle.
+  "6.2":
+    eyebrow: Ganhadores
+    title: Sorteio
+    waitingTitle: Aguardando sorteio
+    waitingMessage: O apresentador iniciará o sorteio pelo controle.
+    coordinatePrefix: Fileira
+    coordinateJoiner: coluna
+    winnerCountLabel: ganhadores sorteados

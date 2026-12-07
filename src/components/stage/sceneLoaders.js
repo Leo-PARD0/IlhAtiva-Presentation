@@ -81,20 +81,45 @@ export const SCENE_COMPONENTS = {
     sceneIds: ["3.1", "3.2", "3.3"],
     load: () => import("@/components/stage/scenes/VoiceBridgeScene"),
   },
-  sketchbook: {
-    label: "Componente · caderno visual",
+  retrospective: {
+    label: "Componente · retrospectiva",
     sceneIds: ["4.1"],
-    load: () => import("@/components/stage/scenes/SketchbookScene"),
+    load: () => import("@/components/stage/scenes/RetrospectiveScene"),
   },
-  beforeAfter: {
-    label: "Componente · antes e depois",
+  actPersonas: {
+    label: "Componente · personas",
     sceneIds: ["4.2"],
-    load: () => import("@/components/stage/scenes/BeforeAfterScene"),
+    load: () => import("@/components/stage/scenes/ActPersonasScene"),
   },
-  prototype: {
-    label: "Componente · protótipo",
+  features: {
+    label: "Componente · funcionalidades",
     sceneIds: ["4.3"],
-    load: () => import("@/components/stage/scenes/PrototypeScene"),
+    load: () => import("@/components/stage/scenes/FeaturesSummaryScene"),
+  },
+  projectStatus: {
+    label: "Componente · status do projeto",
+    sceneIds: ["4.4"],
+    load: () => import("@/components/stage/scenes/ProjectStatusScene"),
+  },
+  closingQuestions: {
+    label: "Componente · encerramento e perguntas",
+    sceneIds: ["5.1"],
+    load: () => import("@/components/stage/scenes/ClosingQuestionsScene"),
+  },
+  raffleIntro: {
+    label: "Componente · abertura dos sorteios",
+    sceneIds: ["6.1"],
+    load: () => import("@/components/stage/scenes/RaffleIntroScene"),
+  },
+  raffleResults: {
+    label: "Componente · resultado do sorteio",
+    sceneIds: ["6.2"],
+    load: () => import("@/components/stage/scenes/RaffleResultsScene"),
+  },
+  finalThanks: {
+    label: "Componente · agradecimento final",
+    sceneIds: ["6.3"],
+    load: () => import("@/components/stage/scenes/FinalThanksScene"),
   },
 };
 

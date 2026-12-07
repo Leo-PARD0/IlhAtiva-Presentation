@@ -9,6 +9,13 @@ import {
 } from "@/utils/presentationData";
 import { DEFAULT_SPEAKER, getConfiguredSpeaker } from "@/utils/presentationSpeakers";
 import { startPresentationTimer, transitionAct } from "@/lib/presentationTimer";
+import {
+  drawUniqueWinners,
+  getAvailableRaffleCandidates,
+  getRaffleCandidates,
+  MAX_RAFFLE_DIMENSION,
+  RAFFLE_MODES,
+} from "@/lib/raffle";
 
 export const STORAGE_KEY = "ilhativa-stage-v1";
 const CHANNEL_NAME = "ilhativa-stage";
@@ -48,6 +55,109 @@ function normalizeAudienceCount(value, total) {
   return total == null ? count : Math.min(count, total);
 }
 
+function emptyRaffleState() {
+  return {
+    mode: null,
+    rows: null,
+    columns: null,
+    participants: [],
+    usedCandidateIds: [],
+    winnerCount: 1,
+    winners: [],
+    lastDrawWinners: [],
+    lastDrawAt: null,
+  };
+}
+
+function normalizeRaffleState(savedRaffle) {
+  const saved =
+    savedRaffle && typeof savedRaffle === "object" && !Array.isArray(savedRaffle)
+      ? savedRaffle
+      : {};
+  const mode = Object.values(RAFFLE_MODES).includes(saved.mode)
+    ? saved.mode
+    : null;
+  const rows =
+    Number.isInteger(saved.rows) &&
+    saved.rows >= 1 &&
+    saved.rows <= MAX_RAFFLE_DIMENSION
+      ? saved.rows
+      : null;
+  const columns =
+    Number.isInteger(saved.columns) &&
+    saved.columns >= 1 &&
+    saved.columns <= MAX_RAFFLE_DIMENSION
+      ? saved.columns
+      : null;
+  const participants = (Array.isArray(saved.participants) ? saved.participants : [])
+    .filter(
+      (participant) =>
+        participant &&
+        typeof participant.id === "string" &&
+        typeof participant.name === "string" &&
+        participant.name.trim(),
+    )
+    .map((participant) => ({
+      id: participant.id,
+      name: participant.name.trim(),
+      surname:
+        typeof participant.surname === "string" ? participant.surname.trim() : "",
+      phoneSuffix:
+        typeof participant.phoneSuffix === "string"
+          ? participant.phoneSuffix
+          : "",
+    }));
+  const normalized = {
+    ...emptyRaffleState(),
+    mode,
+    rows,
+    columns,
+    participants,
+  };
+  const candidates = getRaffleCandidates(normalized);
+  const candidatesById = new Map(
+    candidates.map((candidate) => [candidate.id, candidate]),
+  );
+  const winners = Array.isArray(saved.winners)
+    ? saved.winners
+        .map((winner) => candidatesById.get(winner?.id))
+        .filter(Boolean)
+    : [];
+  const winnersById = new Map(winners.map((winner) => [winner.id, winner]));
+  const lastDrawWinners = Array.isArray(saved.lastDrawWinners)
+    ? saved.lastDrawWinners
+        .map((winner) => winnersById.get(winner?.id))
+        .filter(Boolean)
+    : winners.slice(-1);
+  const savedUsedCandidateIds = Array.isArray(saved.usedCandidateIds)
+    ? saved.usedCandidateIds.filter((id) => candidatesById.has(id))
+    : winners.map((winner) => winner.id);
+  const usedCandidateIds = [
+    ...new Set([...savedUsedCandidateIds, ...winners.map((winner) => winner.id)]),
+  ];
+  const availableCount = getAvailableRaffleCandidates({
+    ...normalized,
+    usedCandidateIds,
+  }).length;
+  const savedWinnerCount =
+    Number.isInteger(saved.winnerCount) && saved.winnerCount >= 1
+      ? saved.winnerCount
+      : 1;
+  const winnerCount =
+    availableCount > 0
+      ? Math.max(1, Math.min(savedWinnerCount || 1, availableCount))
+      : savedWinnerCount;
+
+  return {
+    ...normalized,
+    usedCandidateIds,
+    winnerCount,
+    winners,
+    lastDrawWinners,
+    lastDrawAt: Number.isFinite(saved.lastDrawAt) ? saved.lastDrawAt : null,
+  };
+}
+
 function hydrateAudienceVariables(savedState) {
   const savedVariables = savedState?.audienceVariables ?? {};
   const total = normalizeAudienceTotal(
@@ -83,6 +193,7 @@ export const defaultState = {
   audienceVariables: createEmptyAudienceVariables(),
   reveal: 0,
   breath: false,
+  raffle: emptyRaffleState(),
   epicTick: 0,
   pendingTransition: null,
   sceneAnimationsEnabled: true,
@@ -92,7 +203,11 @@ export const defaultState = {
 };
 
 const hotData = import.meta.hot?.data;
-let state = hotData?.state ?? defaultState;
+let state = {
+  ...defaultState,
+  ...(hotData?.state ?? {}),
+  raffle: normalizeRaffleState(hotData?.state?.raffle),
+};
 let hydrated = hotData?.hydrated ?? false;
 let channel = null;
 let storageBound = false;
@@ -212,6 +327,7 @@ export function hydrate() {
         ...defaultState,
         ...savedFields,
         audienceVariables: hydrateAudienceVariables(savedState),
+        raffle: normalizeRaffleState(savedState?.raffle),
         ...(savedScene
           ? { scene: savedScene.id, epic: savedEpicId, polo: savedSpeaker }
           : {}),
@@ -466,6 +582,209 @@ export const actions = {
         [topicId]: {},
       },
     }));
+  },
+  setRaffleMode(mode) {
+    if (!Object.values(RAFFLE_MODES).includes(mode)) {
+      throw new Error("Choose a valid raffle mode.");
+    }
+
+    setState((current) => ({
+      raffle: {
+        ...current.raffle,
+        mode,
+        usedCandidateIds: [],
+        winnerCount: 1,
+        winners: [],
+        lastDrawWinners: [],
+        lastDrawAt: null,
+      },
+    }));
+  },
+  setRaffleGrid(rows, columns) {
+    if (
+      !Number.isInteger(rows) ||
+      rows < 1 ||
+      rows > MAX_RAFFLE_DIMENSION ||
+      !Number.isInteger(columns) ||
+      columns < 1 ||
+      columns > MAX_RAFFLE_DIMENSION
+    ) {
+      throw new Error(
+        `Raffle rows and columns must be whole numbers from 1 to ${MAX_RAFFLE_DIMENSION}.`,
+      );
+    }
+
+    setState((current) => ({
+      raffle: {
+        ...current.raffle,
+        mode: RAFFLE_MODES.COORDINATES,
+        rows,
+        columns,
+        usedCandidateIds: [],
+        winnerCount: 1,
+        winners: [],
+        lastDrawWinners: [],
+        lastDrawAt: null,
+      },
+    }));
+  },
+  addRaffleParticipant(participant) {
+    const { name, surname = "", phoneSuffix = "" } =
+      participant && typeof participant === "object" ? participant : {};
+    const normalizedName = typeof name === "string" ? name.trim() : "";
+    const normalizedSurname =
+      typeof surname === "string" ? surname.trim() : "";
+    const normalizedPhoneSuffix =
+      typeof phoneSuffix === "string" ? phoneSuffix.trim() : "";
+    if (!normalizedName) {
+      throw new Error("A participant name is required.");
+    }
+    if (
+      normalizedPhoneSuffix &&
+      !/^\d{1,15}$/.test(normalizedPhoneSuffix)
+    ) {
+      throw new Error("The phone suffix must contain digits only.");
+    }
+    if (state.raffle.mode !== RAFFLE_MODES.NAMES) {
+      throw new Error("Select the name raffle mode before adding participants.");
+    }
+
+    const id =
+      globalThis.crypto?.randomUUID?.() ??
+      `participant-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    setState((current) => ({
+      raffle: {
+        ...current.raffle,
+        participants: [
+          ...current.raffle.participants,
+          {
+            id,
+            name: normalizedName,
+            surname: normalizedSurname,
+            phoneSuffix: normalizedPhoneSuffix,
+          },
+        ],
+        usedCandidateIds: [],
+        winners: [],
+        lastDrawWinners: [],
+        lastDrawAt: null,
+      },
+    }));
+  },
+  removeRaffleParticipant(id) {
+    setState((current) => {
+      const raffle = {
+        ...current.raffle,
+        participants: current.raffle.participants.filter(
+          (participant) => participant.id !== id,
+        ),
+        usedCandidateIds: [],
+        winners: [],
+        lastDrawWinners: [],
+        lastDrawAt: null,
+      };
+      const candidateCount = getRaffleCandidates(raffle).length;
+
+      return {
+        raffle: {
+          ...raffle,
+          winnerCount: Math.max(
+            1,
+            Math.min(raffle.winnerCount, candidateCount || 1),
+          ),
+        },
+      };
+    });
+  },
+  clearRaffleParticipants() {
+    setState((current) => ({
+      raffle: {
+        ...current.raffle,
+        participants: [],
+        usedCandidateIds: [],
+        winnerCount: 1,
+        winners: [],
+        lastDrawWinners: [],
+        lastDrawAt: null,
+      },
+    }));
+  },
+  setRaffleWinnerCount(value) {
+    const count = Number(value);
+    setState((current) => {
+      const candidateCount = getAvailableRaffleCandidates(
+        current.raffle,
+      ).length;
+      if (
+        !Number.isInteger(count) ||
+        count < 1 ||
+        count > candidateCount
+      ) {
+        throw new Error("Choose a winner count within the participant total.");
+      }
+
+      return {
+        raffle: {
+          ...current.raffle,
+          winnerCount: count,
+        },
+      };
+    });
+  },
+  drawRaffle() {
+    setState((current) => {
+      const candidates = getAvailableRaffleCandidates(current.raffle);
+      const drawnWinners = drawUniqueWinners(
+        candidates,
+        current.raffle.winnerCount,
+      );
+      const usedCandidateIds = [
+        ...new Set([
+          ...(Array.isArray(current.raffle.usedCandidateIds)
+            ? current.raffle.usedCandidateIds
+            : []),
+          ...drawnWinners.map((winner) => winner.id),
+        ]),
+      ];
+      const remainingCount = getAvailableRaffleCandidates({
+        ...current.raffle,
+        usedCandidateIds,
+      }).length;
+
+      return {
+        raffle: {
+          ...current.raffle,
+          usedCandidateIds,
+          winnerCount:
+            remainingCount > 0
+              ? Math.min(current.raffle.winnerCount, remainingCount)
+              : current.raffle.winnerCount,
+          winners: [...current.raffle.winners, ...drawnWinners],
+          lastDrawWinners: drawnWinners,
+          lastDrawAt: Date.now(),
+        },
+      };
+    });
+  },
+  resetRafflePossibilities() {
+    setState((current) => {
+      const candidateCount = getRaffleCandidates(current.raffle).length;
+      const winnerCount =
+        candidateCount > 0
+          ? Math.max(1, Math.min(current.raffle.winnerCount || 1, candidateCount))
+          : 1;
+
+      return {
+        raffle: {
+          ...current.raffle,
+          usedCandidateIds: [],
+          winnerCount,
+          winners: [],
+          lastDrawWinners: [],
+          lastDrawAt: null,
+        },
+      };
+    });
   },
   reset() {
     setState({

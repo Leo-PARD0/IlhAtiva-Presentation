@@ -62,6 +62,7 @@ export default function PrototypeScene({ story = 0, polo }) {
           layoutId="stage-phone"
           src={current.proto}
           width={300}
+          accentColor={accent}
         />
       </div>
 

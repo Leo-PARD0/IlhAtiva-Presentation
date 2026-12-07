@@ -16,6 +16,8 @@ import RevealPanel from "@/components/controller/RevealPanel";
 import AudienceResponsesControl from "@/components/controller/AudienceResponsesControl";
 import AudienceTestSetsControl from "@/components/controller/AudienceTestSetsControl";
 import AudienceTotalControl from "@/components/controller/AudienceTotalControl";
+import RaffleDrawControl from "@/components/controller/RaffleDrawControl";
+import RaffleSetupControl from "@/components/controller/RaffleSetupControl";
 import ControllerFooter from "@/components/controller/ControllerFooter";
 import OpenFreeMapStatus from "@/components/controller/OpenFreeMapStatus";
 import { getActiveSpeaker } from "@/utils/presentationSpeakers";
@@ -30,6 +32,8 @@ export default function ControllerWorkspace({ mapStatus }) {
   const isAudienceTotalScene = scene.id === AUDIENCE_TOTAL_SCENE.id;
   const isAudienceEpic = String(epic.id) === "2";
   const isStoryEpic = String(epic.id) === "3";
+  const isRaffleSetupScene = scene.id === "6.1";
+  const isRaffleDrawScene = scene.id === "6.2";
   const scenes = EPICS.flatMap((item) => item.scenes);
   const sceneIndex = scenes.findIndex((item) => item.id === scene.id);
   const nextScene = scenes[sceneIndex + 1];
@@ -152,9 +156,17 @@ export default function ControllerWorkspace({ mapStatus }) {
                 />
               ) : null}
               {isAudienceEpic ? <AudienceTestSetsControl /> : null}
+              {isRaffleSetupScene ? (
+                <RaffleSetupControl raffle={state.raffle} />
+              ) : null}
+              {isRaffleDrawScene ? (
+                <RaffleDrawControl raffle={state.raffle} />
+              ) : null}
               {!scene.steps &&
               !isAudienceTotalScene &&
               !audienceTopic &&
+              !isRaffleSetupScene &&
+              !isRaffleDrawScene &&
               !isStoryEpic &&
               !isAudienceEpic ? (
                 <div className="flex h-full min-w-[220px] items-center rounded-card border border-dashed border-border-default px-4 text-sm text-slate-600">

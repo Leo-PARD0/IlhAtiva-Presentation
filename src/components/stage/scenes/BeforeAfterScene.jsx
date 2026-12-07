@@ -2,12 +2,13 @@ import { motion } from "framer-motion";
 import { MoveRight } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import PhoneMockup from "@/utils/PhoneMockup";
-import { SCENE_CONTENT, STORIES } from "@/utils/presentationData";
+import { POLOS, SCENE_CONTENT, STORIES } from "@/utils/presentationData";
 import { cardVariants, staggerContainer } from "@/utils/motion";
 import { useStageAnimationsEnabled } from "@/components/stage/StageAnimationContext";
 
-export default function BeforeAfterScene({ story = 0 }) {
+export default function BeforeAfterScene({ story = 0, polo }) {
   const animationsEnabled = useStageAnimationsEnabled();
+  const accentColor = POLOS[polo]?.color ?? POLOS.vitoria.color;
   const current = STORIES[story] ?? STORIES[0];
   const content = SCENE_CONTENT["4.2"];
 
@@ -58,6 +59,7 @@ export default function BeforeAfterScene({ story = 0 }) {
             layoutId="phone-before-after"
             src={current.proto}
             width={240}
+            accentColor={accentColor}
           />
         </motion.div>
 
