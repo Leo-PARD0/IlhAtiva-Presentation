@@ -70,7 +70,7 @@ Guarde as imagens em `src/assets/` e informe nos YAMLs o caminho relativo a `src
 
 ## Ato de apresentações e agradecimentos
 
-O Ato 0 começa pela cena de abertura 1.1, segue com os cards de apresentadores e termina com os agradecimentos configurados para as cenas 0.3 a 0.5. Atualize os dados biográficos e os caminhos das fotos em [`src/config/presentation-presenters.yaml`](./src/config/presentation-presenters.yaml), e os textos, instituições, logos e cores em [`src/config/presentation-acknowledgments.yaml`](./src/config/presentation-acknowledgments.yaml).
+O Ato 0 começa pela cena de abertura, segue com os agradecimentos nas cenas 0.1 a 0.3 e termina com os cards dos apresentadores nas cenas 0.4 e 0.5. Atualize os dados biográficos e os caminhos das fotos em [`src/config/presentation-presenters.yaml`](./src/config/presentation-presenters.yaml), e os textos, instituições, logos e cores em [`src/config/presentation-acknowledgments.yaml`](./src/config/presentation-acknowledgments.yaml).
 
 ## Backup local no Windows
 

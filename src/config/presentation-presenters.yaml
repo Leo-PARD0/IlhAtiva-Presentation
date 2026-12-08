@@ -1,4 +1,4 @@
-# All slides use the configured polo identity; presenter cards are slides 0.1-0.2.
+# All slides use the configured polo identity; presenter cards are slides 0.4-0.5.
 polos:
   vitoria:
     id: vitoria
@@ -18,16 +18,16 @@ polos:
     gradient: "linear-gradient(135deg, #19E6CE, #1C424A)"
     soft: "rgba(25, 230, 206, 0.14)"
     foreground: "#0C2127"
-# Slides 0.1-0.2: presenter cards.
+# Slides 0.4-0.5: presenter cards.
 presenters:
-  - sceneId: "0.1"
+  - sceneId: "0.4"
     name: Leonardo Ezequiel Blanco Pagliari
     polo: leo
     photo: assets/Leo-Perfil.jpg
     age: '25 anos'
     role: 'Facilitador de QA e Análise de Dados'
     education: 'Bacharelado em tecnologia da informação (cursando)'
-  - sceneId: "0.2"
+  - sceneId: "0.5"
     name: Vitoria Arcanjo
     polo: vitoria
     photo: assets/Vitoria-Perfil.jpeg
@@ -36,8 +36,8 @@ presenters:
     education: Bacharelado em Fisioterapia (cursando)
 # Slide-specific labels for presenter cards.
 sceneContent:
-  # Slide 0.1: Leonardo's presenter card.
-  "0.1":
+  # Slide 0.4: Leonardo's presenter card.
+  "0.4":
     presentationLabel: Apresentação
     photoPlaceholder: Carregar uma imagem
     photoAreaLabel: "Espaço reservado para foto de {name}"
@@ -47,8 +47,8 @@ sceneContent:
       role: Função atual
       education: Escolaridade
       empty: A preencher
-  # Slide 0.2: Vitória's presenter card.
-  "0.2":
+  # Slide 0.5: Vitória's presenter card.
+  "0.5":
     presentationLabel: Apresentação
     photoPlaceholder: Carregar uma imagem
     photoAreaLabel: "Espaço reservado para foto de {name}"
