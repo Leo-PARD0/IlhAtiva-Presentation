@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { AnimatePresence } from "framer-motion";
 import { actions, usePresentation } from "@/lib/presentationStore";
 import { POLOS, findEpic, findScene } from "@/utils/presentationData";
@@ -12,7 +13,9 @@ import SportProgressBar from "@/utils/SportProgressBar";
 import BallWipeTransition from "@/utils/BallWipeTransition";
 import PresentationStandby from "@/components/stage/PresentationStandby";
 
-export default function StagePresentation() {
+const StageDebugBar = lazy(() => import("@/components/stage/StageDebugBar"));
+
+export default function StagePresentation({ showDebugBar = false }) {
   const state = usePresentation();
   const presentationStarted = Boolean(state.presentationStartedAt);
   const epic = findEpic(state.epic);
@@ -95,6 +98,11 @@ export default function StagePresentation() {
           </div>
         )}
       </div>
+      {showDebugBar ? (
+        <Suspense fallback={null}>
+          <StageDebugBar />
+        </Suspense>
+      ) : null}
     </StageCanvas>
   );
 }

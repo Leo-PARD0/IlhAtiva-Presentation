@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { MonitorPlay, Radio, SlidersHorizontal } from "lucide-react";
+import { Bug, MonitorPlay, Radio, SlidersHorizontal } from "lucide-react";
 import TopographicBackground from "@/components/shared/TopographicBackground";
 import { spring } from "@/utils/motion";
 import { updateScreen } from "@/lib/loadingMonitor";
@@ -26,6 +26,16 @@ const cards = [
     from: "#19E6CE",
     textColor: "#0F766E",
     toColor: "#1C424A",
+  },
+  {
+    to: "/test",
+    icon: Bug,
+    label: "Teste",
+    kicker: "modo de teste · telão",
+    copy: "Visualize cenas e teste os controles do palco antes da apresentação.",
+    from: "#19E6CE",
+    textColor: "#0F766E",
+    toColor: "#CFFAFE",
   },
 ];
 
@@ -68,7 +78,7 @@ export default function LaunchPage() {
           Ilhabela — dois apresentadores, quatro atos, nenhum slide.
         </motion.p>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2">
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map((card, index) => (
             <motion.div
               key={card.to}
