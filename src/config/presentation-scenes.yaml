@@ -5,30 +5,30 @@ epics:
     title: Apresentações e agradecimentos
     subtitle: Abertura & reconhecimento
     scenes:
-      - id: "1.1"
-        code: "1.1"
+      - id: "0.0"
+        code: "0.0"
         title: Tela de Abertura
         hint: Standby · mapa de Ilhabela
       - id: "0.1"
         code: "0.1"
-        title: Leonardo
-        hint: Apresentação
-      - id: "0.2"
-        code: "0.2"
-        title: Vitória
-        hint: Apresentação
-      - id: "0.3"
-        code: "0.3"
         title: SESC
         hint: Agradecimento
-      - id: "0.4"
-        code: "0.4"
+      - id: "0.2"
+        code: "0.2"
         title: Instituto Joga Junto
         hint: Agradecimento
-      - id: "0.5"
-        code: "0.5"
+      - id: "0.3"
+        code: "0.3"
         title: Prefeitura de Ilhabela
         hint: Estabelecimento IETEC · agradecimento
+      - id: "0.4"
+        code: "0.4"
+        title: Leonardo
+        hint: Apresentação
+      - id: "0.5"
+        code: "0.5"
+        title: Vitória
+        hint: Apresentação
   - id: 1
     label: Ato 1
     title: O que é UX?
