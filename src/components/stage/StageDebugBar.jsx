@@ -95,6 +95,14 @@ export default function StageDebugBar() {
                 </p>
               </div>
               <div className="flex items-center gap-1.5">
+                {!state.presentationStartedAt ? (
+                  <button
+                    onClick={actions.startPresentation}
+                    className="rounded-lg border border-slate-200/80 bg-surface-base/90 px-2 py-1.5 text-sm font-bold uppercase tracking-[0.08em] text-slate-900 shadow-xs backdrop-blur-sm hover:border-slate-300"
+                  >
+                    iniciar
+                  </button>
+                ) : null}
                 <button
                   onClick={actions.reset}
                   className="rounded-lg border border-slate-200/80 bg-surface-base/90 px-2 py-1.5 text-sm font-bold uppercase tracking-[0.08em] text-slate-900 shadow-xs backdrop-blur-sm hover:border-slate-300"
