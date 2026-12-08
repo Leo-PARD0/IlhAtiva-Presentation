@@ -54,6 +54,20 @@ npm run preview
 
 O build gera os arquivos estáticos em `dist/`; `npm run preview` os serve localmente para conferir o resultado.
 
+## Aplicativo portátil para Windows
+
+Em um computador Windows x64 com Node.js instalado, gere o aplicativo portátil:
+
+```bash
+npm run dist:win
+```
+
+O executável fica em `release/` e inclui o runtime do Electron. O computador que vai executar o `.exe` não precisa ter Node.js nem instalar o aplicativo. A primeira geração baixa os componentes do Electron e pode demorar mais.
+
+A apresentação e os recursos empacotados abrem localmente. Os previews do app vinculado usam a versão publicada em `https://uxporte0-sudo.github.io/ilha-ativa/`; sem conexão, a apresentação continua disponível e o espaço do preview oferece a opção “Tentar novamente”. O conteúdo do app vinculado e os tiles online do mapa ainda dependem de internet; o mapa mantém sua ilustração local de fallback.
+
+O executável não é assinado digitalmente, então o Windows pode exibir um aviso do SmartScreen ao abrir.
+
 ## Publicar no GitHub Pages
 
 O workflow `.github/workflows/deploy-pages.yml` compila e publica a aplicação ao receber alterações na branch `github-pages`. Em **Settings > Pages > Build and deployment**, selecione **GitHub Actions** como origem. O workflow publica a saída compilada do Vite, não os arquivos-fonte React.
