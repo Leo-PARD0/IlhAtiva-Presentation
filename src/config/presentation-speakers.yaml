@@ -11,7 +11,7 @@ epics:
       "0.2": vitoria
       "0.3": leo
       "0.4": leo
-      "0.5": leo
+      "0.5": vitoria
   "1":
     # Slides 1.2–1.6.
     scenes:

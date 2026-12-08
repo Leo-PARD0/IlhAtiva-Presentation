@@ -21,16 +21,16 @@ polos:
     soft: "rgba(25, 230, 206, 0.14)"
     foreground: "#0C2127"
 
-# Slides 0.1–0.2: presenter cards.
+# Slides 0.4–0.5: presenter cards.
 presenters:
-  - sceneId: "0.1"
+  - sceneId: "0.4"
     name: Leonardo Ezequiel Blanco Pagliari
     polo: leo
     photo: assets/Leo-Perfil.jpg
     age: '25 anos'
     role: 'Facilitador de QA e Análise de Dados'
     education: 'Bacharelado em tecnologia da informação (cursando)'
-  - sceneId: "0.2"
+  - sceneId: "0.5"
     name: Vitória
     polo: vitoria
     photo: ""
@@ -38,9 +38,9 @@ presenters:
     role: null
     education: null
 
-# Slides 0.3–0.5: acknowledgments.
+# Slides 0.1–0.3: acknowledgments.
 acknowledgments:
-  - sceneId: "0.3"
+  - sceneId: "0.1"
     name: SESC
     logoBackground: "#00549A"
     logos:
@@ -48,9 +48,9 @@ acknowledgments:
         image: assets/SescLogo_inverted.png
         fit: cover
         objectPosition: "center 40%"
-  - sceneId: "0.4"
+  - sceneId: "0.2"
     name: Instituto Joga Junto
-  - sceneId: "0.5"
+  - sceneId: "0.3"
     name: Prefeitura de Ilhabela
     establishment: IETEC
 
@@ -63,8 +63,8 @@ speakers:
         "1.1": vitoria
         "0.1": leo
         "0.2": vitoria
-        "0.3": vitoria
-        "0.4": vitoria
+        "0.3": leo
+        "0.4": leo
         "0.5": vitoria
     "1":
       scenes:
@@ -344,24 +344,24 @@ epics:
         hint: Standby · mapa de Ilhabela
       - id: "0.1"
         code: "0.1"
-        title: Leonardo
-        hint: Apresentação
-      - id: "0.2"
-        code: "0.2"
-        title: Vitória
-        hint: Apresentação
-      - id: "0.3"
-        code: "0.3"
         title: SESC
         hint: Agradecimento
-      - id: "0.4"
-        code: "0.4"
+      - id: "0.2"
+        code: "0.2"
         title: Instituto Joga Junto
         hint: Agradecimento
-      - id: "0.5"
-        code: "0.5"
+      - id: "0.3"
+        code: "0.3"
         title: Prefeitura de Ilhabela
         hint: Estabelecimento IETEC · agradecimento
+      - id: "0.4"
+        code: "0.4"
+        title: Leonardo
+        hint: Apresentação
+      - id: "0.5"
+        code: "0.5"
+        title: Vitória
+        hint: Apresentação
   - id: 1
     label: Ato 1
     title: O que é UX?
@@ -459,42 +459,42 @@ sceneContent:
     actLabel: Ato 0 · Apresentações e agradecimentos
     mappedSpacesValue: "9"
     mappedSpacesLabel: espaços públicos mapeados
-  # Slide 0.1: Leonardo's presenter card.
-  "0.1":
-    presentationLabel: Apresentação
-    photoPlaceholder: Carregar uma imagem
-    photoAreaLabel: "Espaço reservado para foto de {name}"
-    photoAltPrefix: Foto de
-    fieldLabels:
-      age: Idade
-      role: Função atual
-      education: Escolaridade
-      empty: A preencher
-  # Slide 0.2: Vitória's presenter card.
-  "0.2":
-    presentationLabel: Apresentação
-    photoPlaceholder: Carregar uma imagem
-    photoAreaLabel: "Espaço reservado para foto de {name}"
-    photoAltPrefix: Foto de
-    fieldLabels:
-      age: Idade
-      role: Função atual
-      education: Escolaridade
-      empty: A preencher
-  # Slides 0.3–0.5: acknowledgment cards.
-  "0.3":
-    heading: Agradecimentos
-    greeting: "Obrigado,"
-    message: Agradecemos por fazer parte desta iniciativa.
-    logoPlaceholder: "Instituição parceira"
-    establishmentLabel: "Estabelecimento:"
+  # Slide 0.4: Leonardo's presenter card.
   "0.4":
+    presentationLabel: Apresentação
+    photoPlaceholder: Carregar uma imagem
+    photoAreaLabel: "Espaço reservado para foto de {name}"
+    photoAltPrefix: Foto de
+    fieldLabels:
+      age: Idade
+      role: Função atual
+      education: Escolaridade
+      empty: A preencher
+  # Slide 0.5: Vitória's presenter card.
+  "0.5":
+    presentationLabel: Apresentação
+    photoPlaceholder: Carregar uma imagem
+    photoAreaLabel: "Espaço reservado para foto de {name}"
+    photoAltPrefix: Foto de
+    fieldLabels:
+      age: Idade
+      role: Função atual
+      education: Escolaridade
+      empty: A preencher
+  # Slides 0.1–0.3: acknowledgment cards.
+  "0.1":
     heading: Agradecimentos
     greeting: "Obrigado,"
     message: Agradecemos por fazer parte desta iniciativa.
     logoPlaceholder: "Instituição parceira"
     establishmentLabel: "Estabelecimento:"
-  "0.5":
+  "0.2":
+    heading: Agradecimentos
+    greeting: "Obrigado,"
+    message: Agradecemos por fazer parte desta iniciativa.
+    logoPlaceholder: "Instituição parceira"
+    establishmentLabel: "Estabelecimento:"
+  "0.3":
     heading: Agradecimentos
     greeting: "Obrigado,"
     message: Agradecemos por fazer parte desta iniciativa.

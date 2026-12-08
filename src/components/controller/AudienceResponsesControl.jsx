@@ -39,6 +39,7 @@ export default function AudienceResponsesControl({ topic, responses = {}, total 
       <button
         type="button"
         onClick={() => actions.clearAudienceResponses(topic.id)}
+        data-keyboard-ignore
         className="h-full w-[112px] shrink-0 rounded-card border border-border-subtle bg-surface-base px-3 text-[10px] font-bold uppercase tracking-[0.06em] text-slate-700 transition hover:border-border-default"
       >
         Zerar tópico

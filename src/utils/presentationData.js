@@ -215,6 +215,7 @@ export const SCENE_CONTENT = {
   ...presentation.sceneContent,
   "1.4": {
     ...presentation.sceneContent["1.4"],
+    memeImage: resolvePresentationAsset(presentation.sceneContent["1.4"].memeImage),
     difficulties: presentation.sceneContent["1.4"].difficulties.map((item) => ({
       ...item,
       image: resolvePresentationAsset(item.image),

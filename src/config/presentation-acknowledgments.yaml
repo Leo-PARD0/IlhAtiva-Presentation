@@ -1,6 +1,6 @@
-# Slides 0.3-0.5: acknowledgment institutions and slide copy.
+# Slides 0.1-0.3: acknowledgment institutions and slide copy.
 acknowledgments:
-  - sceneId: "0.3"
+  - sceneId: "0.1"
     name: SESC
     logoBackground: "#00549A"
     logos:
@@ -8,7 +8,7 @@ acknowledgments:
         image: assets/SescLogo_inverted.png
         fit: cover
         objectPosition: "center 40%"
-  - sceneId: "0.4"
+  - sceneId: "0.2"
     name: Instituto Joga Junto
     logoBackground: "#fbd705"
     logos:
@@ -16,7 +16,7 @@ acknowledgments:
         image: assets/IJJ_Inverted.png
         fit: cover
         objectPosition: "center 40%"
-  - sceneId: "0.5"
+  - sceneId: "0.3"
     name: Prefeitura de Ilhabela
     logoBackground: "#FFFFFF"
     logos:
@@ -27,19 +27,19 @@ acknowledgments:
     establishment: IETEC
 
 sceneContent:
-  "0.3":
+  "0.1":
     heading: Agradecimentos
     greeting: "Obrigado,"
     message: Pelo convite, pela organização e por abrir as portas deste espaço para a nossa palestra.
     logoPlaceholder: "Espaço de Apresentação"
     establishmentLabel: "Estabelecimento:"
-  "0.4":
+  "0.2":
     heading: Agradecimentos
     greeting: "Obrigado,"
     message: Pelo curso de UX, pela mentoria e por ser a base que deu origem a este aplicativo.
     logoPlaceholder: "Instituição parceira"
     establishmentLabel: "Estabelecimento:"
-  "0.5":
+  "0.3":
     heading: Agradecimentos
     greeting: "Obrigado,"
     message: Por viabilizar esta formação gratuitamente em Ilhabela, por meio do IETEC, e incentivar a inovação local.

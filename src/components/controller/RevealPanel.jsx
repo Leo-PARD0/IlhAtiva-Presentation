@@ -28,6 +28,7 @@ export default function RevealPanel({ reveal, total, polo, labels, onReveal }) {
         <button
           onClick={onReveal ?? (() => actions.revealNext(total))}
           disabled={done}
+          data-keyboard-repeat
           className="mt-2 min-h-10 w-full truncate rounded-control px-3 text-xs font-bold text-slate-900 shadow-button transition disabled:cursor-not-allowed disabled:bg-slate-300"
           style={{ background: done ? "#CBD5E1" : polo.color }}
         >
@@ -38,6 +39,7 @@ export default function RevealPanel({ reveal, total, polo, labels, onReveal }) {
         onClick={actions.resetReveal}
         aria-label="Limpar revelações"
         title="Limpar revelações"
+        data-keyboard-ignore
         className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border-subtle bg-surface-base text-slate-700"
       >
         <RotateCcw className="h-4 w-4" aria-hidden="true" />

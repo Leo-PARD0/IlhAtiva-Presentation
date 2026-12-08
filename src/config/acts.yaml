@@ -3,9 +3,9 @@ acts:
   - id: 0
     plannedSeconds: 6
   - id: 1
-    plannedSeconds: 1200
+    plannedSeconds: 900
   - id: 2
-    plannedSeconds: 1200
+    plannedSeconds: 1500
   - id: 3
     plannedSeconds: 1200
   - id: 4

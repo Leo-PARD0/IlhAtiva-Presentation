@@ -106,6 +106,7 @@ export default function PersonaForm() {
       })}
       <button
         onClick={actions.clearPersonas}
+        data-keyboard-ignore
         className="h-full w-[112px] shrink-0 rounded-card border border-border-subtle bg-surface-base px-3 text-[10px] font-bold uppercase tracking-[0.06em] text-slate-700"
       >
         {content.clearButtonLabel}

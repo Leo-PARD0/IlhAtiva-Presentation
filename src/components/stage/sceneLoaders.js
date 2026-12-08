@@ -3,6 +3,8 @@ import {
   AUDIENCE_PERSONAS_SCENE,
   AUDIENCE_TOPICS,
   AUDIENCE_TOTAL_SCENE,
+  ACKNOWLEDGMENTS,
+  PRESENTERS,
 } from "@/utils/presentationData";
 
 export const SCENE_COMPONENTS = {
@@ -23,12 +25,12 @@ export const SCENE_COMPONENTS = {
   },
   presenters: {
     label: "Componente · apresentadores",
-    sceneIds: ["0.1", "0.2"],
+    sceneIds: PRESENTERS.map((presenter) => presenter.sceneId),
     load: () => import("@/components/stage/scenes/PresenterScene"),
   },
   acknowledgments: {
     label: "Componente · agradecimentos",
-    sceneIds: ["0.3", "0.4", "0.5"],
+    sceneIds: ACKNOWLEDGMENTS.map((institution) => institution.sceneId),
     load: () => import("@/components/stage/scenes/AcknowledgmentScene"),
   },
   uxQuestion: {

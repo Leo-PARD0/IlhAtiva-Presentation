@@ -124,6 +124,7 @@ export default function RaffleDrawControl({ raffle }) {
             type="button"
             onClick={actions.resetRafflePossibilities}
             disabled={usedCount === 0}
+            data-keyboard-ignore
             className="shrink-0 text-[9px] font-bold uppercase text-teal-800 underline underline-offset-2 disabled:cursor-not-allowed disabled:text-slate-400 disabled:no-underline"
           >
             Reiniciar possibilidades
