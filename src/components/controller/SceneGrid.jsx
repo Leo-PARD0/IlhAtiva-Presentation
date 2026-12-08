@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import { actions } from "@/lib/presentationStore";
 import { EPICS } from "@/utils/presentationData";
 
-export default function SceneGrid({ activeScene, polo }) {
+export default function SceneGrid({ activeScene, polo, onSceneSelect }) {
   const sceneRefs = useRef(new Map());
 
   useEffect(() => {
@@ -53,7 +53,10 @@ export default function SceneGrid({ activeScene, polo }) {
                           if (element) sceneRefs.current.set(scene.id, element);
                           else sceneRefs.current.delete(scene.id);
                         }}
-                        onClick={() => actions.setScene(scene.id)}
+                        onClick={() => {
+                          onSceneSelect?.(scene.id);
+                          actions.setScene(scene.id);
+                        }}
                         aria-current={isActive ? "step" : undefined}
                         className={cn(
                           "controller-scene-card h-[clamp(72px,19.8dvh,152px)] min-h-0 w-[216px] rounded-control border p-2.5 text-left transition duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#19E6CE] active:translate-y-0 active:shadow-sm",

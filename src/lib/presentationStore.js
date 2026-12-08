@@ -193,6 +193,7 @@ export const defaultState = {
   audienceVariables: createEmptyAudienceVariables(),
   reveal: 0,
   breath: false,
+  memeVisible: false,
   raffle: emptyRaffleState(),
   epicTick: 0,
   pendingTransition: null,
@@ -371,6 +372,7 @@ export const actions = {
         ACT_DURATIONS[epic.id],
       ),
       epicTick: current.epicTick + 1,
+      memeVisible: false,
       pendingTransition: {
         epic: epic.id,
         scene: first.id,
@@ -403,6 +405,8 @@ export const actions = {
         epic: epic.id,
         scene: sceneId,
         reveal: 0,
+        memeVisible:
+          current.scene === sceneId ? current.memeVisible : false,
         polo: getConfiguredSpeaker(epic.id, sceneId, current.polo),
         ...(String(epic.id) === "3"
           ? { story: storyIndex, breath: false }
@@ -438,6 +442,9 @@ export const actions = {
   },
   toggleBreath() {
     setState((current) => ({ breath: !current.breath }));
+  },
+  toggleMeme() {
+    setState((current) => ({ memeVisible: !current.memeVisible }));
   },
   updatePersona(index, persona) {
     setState((current) => ({

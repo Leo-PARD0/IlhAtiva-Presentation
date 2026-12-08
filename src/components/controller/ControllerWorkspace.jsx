@@ -1,10 +1,12 @@
-import { ArrowRight, Eye, EyeOff } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { ArrowRight, Eye, EyeOff, Image as ImageIcon, X } from "lucide-react";
 import { actions, usePresentation } from "@/lib/presentationStore";
 import {
   AUDIENCE_TOPICS,
   AUDIENCE_TOTAL_SCENE,
   EPICS,
   POLOS,
+  SCENE_CONTENT,
   findEpic,
   findScene,
 } from "@/utils/presentationData";
@@ -22,6 +24,8 @@ import ControllerFooter from "@/components/controller/ControllerFooter";
 import OpenFreeMapStatus from "@/components/controller/OpenFreeMapStatus";
 import { getActiveSpeaker } from "@/utils/presentationSpeakers";
 
+const ALL_SCENES = EPICS.flatMap((item) => item.scenes);
+
 export default function ControllerWorkspace({ mapStatus }) {
   const state = usePresentation();
   const epic = findEpic(state.epic);
@@ -34,12 +38,215 @@ export default function ControllerWorkspace({ mapStatus }) {
   const isStoryEpic = String(epic.id) === "3";
   const isRaffleSetupScene = scene.id === "6.1";
   const isRaffleDrawScene = scene.id === "6.2";
-  const scenes = EPICS.flatMap((item) => item.scenes);
-  const sceneIndex = scenes.findIndex((item) => item.id === scene.id);
-  const nextScene = scenes[sceneIndex + 1];
+  const isVitoriaExperienceScene = scene.id === "1.4";
+  const sceneIndex = ALL_SCENES.findIndex((item) => item.id === scene.id);
+  const previousScene = ALL_SCENES[sceneIndex - 1];
+  const nextScene = ALL_SCENES[sceneIndex + 1];
   const timerActId = state.timerActId ?? state.epic;
   const timerAct = state.actTimers?.[timerActId];
   const timerActEpic = findEpic(timerActId);
+  const keyboardCursor = useRef({
+    sceneId: state.scene,
+    focusIndex: -1,
+    completedIndex: -1,
+    afterActions: false,
+  });
+  const pendingKeyboardCursor = useRef(null);
+
+  useEffect(() => {
+    const pending = pendingKeyboardCursor.current;
+    if (pending?.sceneId === state.scene) {
+      keyboardCursor.current = pending;
+      pendingKeyboardCursor.current = null;
+      document
+        .querySelector('[aria-current="step"]')
+        ?.focus({ preventScroll: true });
+      return;
+    }
+
+    keyboardCursor.current = {
+      sceneId: state.scene,
+      focusIndex: -1,
+      completedIndex: -1,
+      afterActions: false,
+    };
+  }, [state.scene]);
+
+  useEffect(() => {
+    if (!state.presentationStartedAt) return undefined;
+
+    const handleArrowNavigation = (event) => {
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (
+        event.target instanceof Element &&
+        event.target.closest(
+          'input, textarea, select, [contenteditable="true"], [role="textbox"], [role="dialog"], [role="alertdialog"]',
+        )
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      if (event.repeat || state.pendingTransition || !state.sceneAnimationsEnabled) {
+        return;
+      }
+
+      const cursor =
+        keyboardCursor.current.sceneId === state.scene
+          ? keyboardCursor.current
+          : {
+              sceneId: state.scene,
+              focusIndex: -1,
+              completedIndex: -1,
+              afterActions: false,
+            };
+      const actionSequence = document.querySelector(
+        "[data-scene-action-sequence]",
+      );
+      const buttons = Array.from(
+        actionSequence?.querySelectorAll(
+          "button:not([data-keyboard-ignore])",
+        ) ?? [],
+      );
+      const focusCurrentSlide = () => {
+        document
+          .querySelector('[aria-current="step"]')
+          ?.focus({ preventScroll: true });
+      };
+      const goToScene = (targetScene, position) => {
+        pendingKeyboardCursor.current = {
+          sceneId: targetScene.id,
+          ...position,
+        };
+        actions.setScene(targetScene.id);
+      };
+
+      if (event.key === "ArrowRight") {
+        if (cursor.afterActions) {
+          if (nextScene) {
+            goToScene(nextScene, {
+              focusIndex: -1,
+              completedIndex: -1,
+              afterActions: false,
+            });
+          }
+          return;
+        }
+
+        const currentAction = buttons[cursor.completedIndex];
+        let nextActionIndex =
+          currentAction?.hasAttribute("data-keyboard-repeat") &&
+          !currentAction.disabled
+            ? cursor.completedIndex
+            : cursor.completedIndex + 1;
+        while (
+          nextActionIndex < buttons.length &&
+          buttons[nextActionIndex].disabled
+        ) {
+          nextActionIndex += 1;
+        }
+
+        if (nextActionIndex < buttons.length) {
+          const button = buttons[nextActionIndex];
+          keyboardCursor.current = {
+            sceneId: state.scene,
+            focusIndex: nextActionIndex,
+            completedIndex: nextActionIndex,
+            afterActions: false,
+          };
+          button.focus({ preventScroll: true });
+          button.click();
+          return;
+        }
+
+        if (nextScene) {
+          goToScene(nextScene, {
+            focusIndex: -1,
+            completedIndex: -1,
+            afterActions: false,
+          });
+        }
+        return;
+      }
+
+      if (cursor.afterActions) {
+        let previousActionIndex = buttons.length - 1;
+        while (
+          previousActionIndex >= 0 &&
+          buttons[previousActionIndex].disabled
+        ) {
+          previousActionIndex -= 1;
+        }
+
+        if (previousActionIndex >= 0) {
+          keyboardCursor.current = {
+            sceneId: state.scene,
+            focusIndex: previousActionIndex,
+            completedIndex: Number.POSITIVE_INFINITY,
+            afterActions: false,
+          };
+          buttons[previousActionIndex].focus({ preventScroll: true });
+        } else {
+          keyboardCursor.current = {
+            sceneId: state.scene,
+            focusIndex: -1,
+            completedIndex: Number.POSITIVE_INFINITY,
+            afterActions: false,
+          };
+          focusCurrentSlide();
+        }
+        return;
+      }
+
+      if (cursor.focusIndex >= 0) {
+        let previousActionIndex = Math.min(cursor.focusIndex, buttons.length) - 1;
+        while (
+          previousActionIndex >= 0 &&
+          buttons[previousActionIndex].disabled
+        ) {
+          previousActionIndex -= 1;
+        }
+
+        if (previousActionIndex >= 0) {
+          keyboardCursor.current = {
+            sceneId: state.scene,
+            focusIndex: previousActionIndex,
+            completedIndex: cursor.completedIndex,
+            afterActions: false,
+          };
+          buttons[previousActionIndex].focus({ preventScroll: true });
+        } else {
+          keyboardCursor.current = {
+            sceneId: state.scene,
+            focusIndex: -1,
+            completedIndex: cursor.completedIndex,
+            afterActions: false,
+          };
+          focusCurrentSlide();
+        }
+        return;
+      }
+
+      if (previousScene) {
+        goToScene(previousScene, {
+          focusIndex: -1,
+          completedIndex: Number.POSITIVE_INFINITY,
+          afterActions: true,
+        });
+      }
+    };
+
+    window.addEventListener("keydown", handleArrowNavigation);
+    return () => window.removeEventListener("keydown", handleArrowNavigation);
+  }, [
+    nextScene,
+    previousScene,
+    state.pendingTransition,
+    state.presentationStartedAt,
+    state.scene,
+    state.sceneAnimationsEnabled,
+  ]);
 
   return (
     <div className="relative flex h-dvh flex-col overflow-hidden bg-surface-light font-body text-petrol">
@@ -79,15 +286,27 @@ export default function ControllerWorkspace({ mapStatus }) {
                 Linha do tempo
               </h1>
               <p className="text-xs text-slate-600">
-                {scenes.length} cenas · clique para ir direto ao slide
+                {ALL_SCENES.length} cenas · setas percorrem ações e slides
               </p>
             </div>
             <span className="font-mono text-xs font-semibold tabular-nums text-slate-600">
-              {String(sceneIndex + 1).padStart(2, "0")} / {String(scenes.length).padStart(2, "0")}
+              {String(sceneIndex + 1).padStart(2, "0")} / {String(ALL_SCENES.length).padStart(2, "0")}
             </span>
           </div>
 
-          <SceneGrid activeScene={scene.id} polo={polo} />
+          <SceneGrid
+            activeScene={scene.id}
+            polo={polo}
+            onSceneSelect={() => {
+              pendingKeyboardCursor.current = null;
+              keyboardCursor.current = {
+                sceneId: state.scene,
+                focusIndex: -1,
+                completedIndex: -1,
+                afterActions: false,
+              };
+            }}
+          />
         </section>
 
         <footer className="flex shrink-0 flex-col gap-2 border-t border-border-subtle bg-surface-light/95 py-[clamp(4px,1.56dvh,12px)] sm:flex-row sm:items-end">
@@ -123,50 +342,100 @@ export default function ControllerWorkspace({ mapStatus }) {
                 </button>
               ) : null}
 
-              {scene.steps ? (
-                <RevealPanel
-                  reveal={state.reveal}
-                  total={scene.steps}
-                  labels={scene.revealLabels}
-                  polo={polo}
-                  onReveal={() => {
-                    if (isStoryEpic) {
-                      actions.revealNext(
-                        scene.steps,
-                        state.reveal >= 2 ? "leo" : "vitoria",
-                      );
-                      return;
+              <div
+                className="contents"
+                data-scene-action-sequence
+                onClickCapture={(event) => {
+                  const button =
+                    event.target instanceof Element
+                      ? event.target.closest("button")
+                      : null;
+                  if (!button || !event.currentTarget.contains(button)) return;
+
+                  const buttons = Array.from(
+                    event.currentTarget.querySelectorAll(
+                      "button:not([data-keyboard-ignore])",
+                    ),
+                  );
+                  const actionIndex = buttons.indexOf(button);
+                  if (actionIndex < 0) return;
+                  keyboardCursor.current = {
+                    sceneId: state.scene,
+                    focusIndex: actionIndex,
+                    completedIndex: actionIndex,
+                    afterActions: false,
+                  };
+                }}
+              >
+                {isVitoriaExperienceScene && SCENE_CONTENT["1.4"].memeImage ? (
+                  <button
+                    type="button"
+                    onClick={actions.toggleMeme}
+                    aria-pressed={state.memeVisible}
+                    className={`flex h-full w-[112px] shrink-0 flex-col items-center justify-center gap-2 rounded-card border text-xs font-bold uppercase tracking-[0.08em] transition ${
+                      state.memeVisible
+                        ? "border-transparent bg-victoria text-slate-900 shadow-card"
+                        : "border-border-subtle bg-surface-base text-slate-800 hover:border-border-default"
+                    }`}
+                  >
+                    {state.memeVisible ? (
+                      <X className="h-5 w-5" aria-hidden="true" />
+                    ) : (
+                      <ImageIcon className="h-5 w-5" aria-hidden="true" />
+                    )}
+                    {state.memeVisible ? "Sair do meme" : "Exibir meme"}
+                  </button>
+                ) : null}
+
+                {scene.steps ? (
+                  <RevealPanel
+                    reveal={state.reveal}
+                    total={scene.steps}
+                    labels={scene.revealLabels}
+                    polo={polo}
+                    onReveal={() => {
+                      if (isStoryEpic) {
+                        actions.revealNext(
+                          scene.steps,
+                          state.reveal >= 2 ? "leo" : "vitoria",
+                        );
+                        return;
+                      }
+                      actions.revealNext(scene.steps);
+                    }}
+                  />
+                ) : null}
+
+                {isAudienceTotalScene ? (
+                  <AudienceTotalControl
+                    total={state.audienceVariables.total_pessoas}
+                  />
+                ) : null}
+
+                {audienceTopic ? (
+                  <AudienceResponsesControl
+                    topic={audienceTopic}
+                    responses={
+                      state.audienceResponses?.[audienceTopic.id] ?? {}
                     }
-                    actions.revealNext(scene.steps);
-                  }}
-                />
-              ) : null}
+                    total={state.audienceVariables.total_pessoas}
+                  />
+                ) : null}
+                {isAudienceEpic ? <AudienceTestSetsControl /> : null}
+                {isRaffleSetupScene ? (
+                  <RaffleSetupControl raffle={state.raffle} />
+                ) : null}
+                {isRaffleDrawScene ? (
+                  <RaffleDrawControl raffle={state.raffle} />
+                ) : null}
+              </div>
 
-              {isAudienceTotalScene ? (
-                <AudienceTotalControl
-                  total={state.audienceVariables.total_pessoas}
-                />
-              ) : null}
-
-              {audienceTopic ? (
-                <AudienceResponsesControl
-                  topic={audienceTopic}
-                  responses={state.audienceResponses?.[audienceTopic.id] ?? {}}
-                  total={state.audienceVariables.total_pessoas}
-                />
-              ) : null}
-              {isAudienceEpic ? <AudienceTestSetsControl /> : null}
-              {isRaffleSetupScene ? (
-                <RaffleSetupControl raffle={state.raffle} />
-              ) : null}
-              {isRaffleDrawScene ? (
-                <RaffleDrawControl raffle={state.raffle} />
-              ) : null}
               {!scene.steps &&
               !isAudienceTotalScene &&
               !audienceTopic &&
               !isRaffleSetupScene &&
               !isRaffleDrawScene &&
+              !isVitoriaExperienceScene &&
               !isStoryEpic &&
               !isAudienceEpic ? (
                 <div className="flex h-full min-w-[220px] items-center rounded-card border border-dashed border-border-default px-4 text-sm text-slate-600">

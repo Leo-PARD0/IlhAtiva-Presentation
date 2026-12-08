@@ -23,6 +23,7 @@ sceneContent:
   "1.4":
     eyebrow: Vitória · esportista em Ilhabela
     title: Dificuldades que vivi no esporte
+    memeImage: assets/01-meme.png
     difficulties:
       - title: Disponibilidade
         copy: Eu saía de casa sem saber se a quadra estaria livre e só descobria ao chegar.

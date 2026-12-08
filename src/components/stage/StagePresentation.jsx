@@ -1,7 +1,12 @@
 import { lazy, Suspense } from "react";
 import { AnimatePresence } from "framer-motion";
 import { actions, usePresentation } from "@/lib/presentationStore";
-import { POLOS, findEpic, findScene } from "@/utils/presentationData";
+import {
+  POLOS,
+  SCENE_CONTENT,
+  findEpic,
+  findScene,
+} from "@/utils/presentationData";
 import { getActiveSpeaker } from "@/utils/presentationSpeakers";
 import StageCanvas from "@/components/stage/StageCanvas";
 import StageScene from "@/components/stage/StageScene";
@@ -12,6 +17,7 @@ import CourtLines from "@/components/shared/CourtLines";
 import SportProgressBar from "@/utils/SportProgressBar";
 import BallWipeTransition from "@/utils/BallWipeTransition";
 import PresentationStandby from "@/components/stage/PresentationStandby";
+import MemeOverlay from "@/components/stage/MemeOverlay";
 
 const StageDebugBar = lazy(() => import("@/components/stage/StageDebugBar"));
 
@@ -89,6 +95,14 @@ export default function StagePresentation({ showDebugBar = false }) {
               !isClosingQuestionsScene &&
               !isFinalThanksScene ? (
                 <BreathOverlay key="breath" />
+              ) : null}
+            </AnimatePresence>
+            <AnimatePresence>
+              {state.memeVisible && state.scene === "1.4" ? (
+                <MemeOverlay
+                  key="vitoria-court-meme"
+                  image={SCENE_CONTENT["1.4"].memeImage}
+                />
               ) : null}
             </AnimatePresence>
           </>
